@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://katro-anime.github.io/fudan_shop/</loc></url>
-  <url><loc>https://katro-anime.github.io/fudan_shop/game.html</loc></url>
+  <url><loc>https://katro-anime.github.io/fudan_shop/game.html?group=all</loc></url>
+  <url><loc>https://katro-anime.github.io/fudan_shop/wallet.html</loc></url>
+  <url><loc>https://katro-anime.github.io/fudan_shop/orders.html</loc></url>
   <url><loc>https://katro-anime.github.io/fudan_shop/mobile-topup.html</loc></url>
   <url><loc>https://katro-anime.github.io/fudan_shop/contact.html</loc></url>
 </urlset>

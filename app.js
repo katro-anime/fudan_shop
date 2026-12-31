@@ -231,23 +231,41 @@ import { supabase } from "./supabase-config.js";
       if(use)selectPaymentAccount(use.dataset.usePayment);
     });
     $("paymentAccount").addEventListener("change",()=>selectPaymentAccount($("paymentAccount").value));
+    $("topupReceipt")?.addEventListener("change",()=>{
+      const file=$("topupReceipt").files?.[0],preview=$("receiptPreview");
+      if(!preview)return;
+      if(!file){preview.hidden=true;preview.innerHTML="";return;}
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){$("topupReceipt").value="";preview.hidden=true;preview.innerHTML="";setMsg($("topupMessage"),"اختر صورة JPG أو PNG أو WEBP لا تتجاوز 5 ميجابايت.",true);return;}
+      preview.innerHTML='<img src="'+URL.createObjectURL(file)+'" alt="معاينة إشعار التحويل">';
+      preview.hidden=false;
+    });
     form.addEventListener("submit",async e=>{
       e.preventDefault();
       const submit=$("topupSubmit"),account=window.FUDAN_PAYMENT_ACCOUNTS.find(a=>String(a.id)===$("paymentAccount").value);
-      const amount=Number($("topupAmount").value),reference=$("paymentReference").value.trim();
+      const amount=Number($("topupAmount").value),reference=$("paymentReference").value.trim(),receipt=$("topupReceipt").files?.[0];
       if(!account||amount<=0||!reference){setMsg($("topupMessage"),"اختر وسيلة الدفع وأدخل مبلغاً صحيحاً ورقم العملية.",true);return;}
-      submit.disabled=true;submit.textContent="جارٍ إرسال طلبك...";
+      if(!$("topupTerms").checked){setMsg($("topupMessage"),"يجب الموافقة على الشروط والأحكام قبل إرسال الطلب.",true);return;}
+      if(!receipt){setMsg($("topupMessage"),"ارفع صورة إشعار التحويل أولاً.",true);return;}
+      if(!["image/jpeg","image/png","image/webp"].includes(receipt.type)||receipt.size>5*1024*1024){setMsg($("topupMessage"),"الصورة يجب أن تكون JPG أو PNG أو WEBP وألا يتجاوز حجمها 5 ميجابايت.",true);return;}
+      submit.disabled=true;submit.textContent="جارٍ رفع الإشعار وإرسال الطلب...";
+      let uploadedPath="";
       try{
         const {data:{session:current},error:authError}=await supabase.auth.getSession();if(authError)throw authError;
         if(!current){location.href="login.html?next=mobile-topup.html";return;}
+        const ext=receipt.type==="image/png"?"png":receipt.type==="image/webp"?"webp":"jpg";
+        uploadedPath=current.user.id+"/"+crypto.randomUUID()+"."+ext;
+        const {error:uploadError}=await supabase.storage.from("topup-receipts").upload(uploadedPath,receipt,{contentType:receipt.type,upsert:false});
+        if(uploadError)throw new Error("تعذر رفع الإشعار: "+uploadError.message);
         const fee=Number((amount*Number(account.fee_percent||0)/100).toFixed(2));
-        const {error:insertError}=await supabase.from("topup_requests").insert({user_id:current.user.id,payment_account_id:account.id,provider:account.provider,amount,fee,reference_number:reference,customer_note:$("topupNote").value.trim(),status:"pending"});
+        const {error:insertError}=await supabase.from("topup_requests").insert({user_id:current.user.id,payment_account_id:account.id,provider:account.provider,amount,fee,reference_number:reference,customer_note:$("topupNote").value.trim(),receipt_path:uploadedPath,terms_accepted:true,terms_accepted_at:new Date().toISOString(),status:"pending"});
         if(insertError)throw insertError;
-        form.reset();$("paymentAccount").value=account.id;selectPaymentAccount(account.id);
-        setMsg($("topupMessage"),"تم استلام طلب الشحن بنجاح. سيظهر في محفظتك بحالة قيد المراجعة، ويضاف الرصيد بعد اعتماد التحويل.");
+        form.reset();$("paymentAccount").value=account.id;selectPaymentAccount(account.id);$("receiptPreview").hidden=true;$("receiptPreview").innerHTML="";
+        setMsg($("topupMessage"),"تم استلام طلب الشحن وإرفاق إشعار التحويل. سيظهر الطلب قيد المراجعة، ويضاف الرصيد بعد اعتماد التحويل.");
         $("topupMessage").scrollIntoView({behavior:"smooth",block:"center"});
-      }catch(err){setMsg($("topupMessage"),"تعذر إرسال الطلب: "+err.message,true);}
-      finally{submit.disabled=false;submit.textContent="إرسال طلب الشحن";}
+      }catch(err){
+        if(uploadedPath)await supabase.storage.from("topup-receipts").remove([uploadedPath]).catch(()=>{});
+        setMsg($("topupMessage"),"تعذر إرسال الطلب: "+err.message,true);
+      }finally{submit.disabled=false;submit.textContent="إرسال طلب الشحن";}
     });
   }
   async function init(){

@@ -76,6 +76,13 @@ import { supabase } from "./supabase-config.js";
     };
     filters?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;active=b.dataset.filter;selected=null;draw();});
     draw();
+    const search=$("serviceSearch"),results=$("searchResults");
+    search?.addEventListener("input",()=>{
+      const q=search.value.trim().toLowerCase();if(!results)return;
+      if(!q){results.hidden=true;return;}
+      const matches=products.filter(p=>(p.name+" "+p.description+" "+p.game_key).toLowerCase().includes(q)).slice(0,8);
+      results.innerHTML=matches.map(p=>'<button class="search-result" data-details="'+esc(p.id)+'"><img src="'+esc(img(p))+'" alt=""><span>'+esc(p.name)+'<small>'+money(p.price)+'</small></span></button>').join("")||'<div class="empty-state">لا توجد نتائج مطابقة.</div>';results.hidden=false;
+    });
     if(single){const p=product(single);if(p)openProduct(p.id);}
   }
   function openProduct(id){
@@ -84,6 +91,9 @@ import { supabase } from "./supabase-config.js";
     $("detailImage").src=img(p);$("detailName").textContent=p.name;$("detailDescription").textContent=p.description||"خدمة رقمية من FUDAN SHOP.";
     $("detailPrice").textContent=money(p.price);$("detailMethod").textContent=methodLabel(p.delivery_method);
     $("detailQuantity").value=1;$("detailDelivery").value="";$("detailNote").value="";
+    const deliveryLabel=$("detailDelivery")?.closest("label");
+    if(deliveryLabel)deliveryLabel.hidden=["auto","redeem_code"].includes(p.delivery_method);
+    $("detailDelivery").placeholder=methodLabel(p.delivery_method);
     $("productModal").classList.add("open");
   }
   function methodLabel(m){return ({player_id:"معرّف اللاعب / Player ID",phone:"رقم الهاتف",email:"البريد الإلكتروني",redeem_code:"كود رقمي",account_only:"اسم الحساب",account_credentials:"بيانات الحساب المطلوبة",auto:"تسليم تلقائي"}[m]||"بيانات التسليم");}

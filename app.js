@@ -29,7 +29,7 @@ import { supabase } from "./supabase-config.js";
     if(error)throw error;walletBalance=Number(data?.balance||0);return walletBalance;
   }
   function card(p){
-    return '<article class="shop-product"><a class="shop-product-image" href="game.html?g='+encodeURIComponent(p.game_key)+'&product='+encodeURIComponent(p.id)+'"><img loading="lazy" src="'+esc(img(p))+'" alt="'+esc(p.name)+'" onerror="this.src=\'favicon.svg\'"></a><div class="shop-product-body"><span class="product-category">'+esc(groupName[groupOf(p)]||"منتج رقمي")+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||"شحن سريع وآمن عبر FUDAN SHOP.")+'</p><div class="shop-product-bottom"><strong>'+money(p.price)+'</strong><button class="shop-add" data-details="'+esc(p.id)+'">اختر الباقة</button></div></div></article>';
+    return '<article class="shop-product"><a class="shop-product-image" href="game.html?g='+encodeURIComponent(p.game_key)+'&product='+encodeURIComponent(p.id)+'"><img loading="eager" fetchpriority="high" decoding="async" src="'+esc(img(p))+'" alt="'+esc(p.name)+'" onerror="this.src=\'favicon.svg\'"></a><div class="shop-product-body"><span class="product-category">'+esc(groupName[groupOf(p)]||"منتج رقمي")+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||"شحن سريع وآمن عبر FUDAN SHOP.")+'</p><div class="shop-product-bottom"><strong>'+money(p.price)+'</strong><button class="shop-add" data-details="'+esc(p.id)+'">اختر الباقة</button></div></div></article>';
   }
   function renderHome(){
     const mapping={games:"gameServices",cards:"cardServices",subscriptions:"subscriptionServices",telecom:"telecomServices"};
@@ -209,7 +209,7 @@ import { supabase } from "./supabase-config.js";
   }
   function paymentIconMarkup(provider){
     const src=paymentProviderIcon(provider);
-    return src?'<img class="payment-provider-icon" src="'+src+'" alt="'+esc(provider||"وسيلة الدفع")+'" loading="lazy">':'<span class="payment-provider-icon payment-provider-icon-fallback" aria-hidden="true">▣</span>';
+    return src?'<img class="payment-provider-icon" src="'+src+'" alt="'+esc(provider||"وسيلة الدفع")+'" loading="eager" fetchpriority="high" decoding="async">':'<span class="payment-provider-icon payment-provider-icon-fallback" aria-hidden="true">▣</span>';
   }
   function renderPaymentMethods(accounts){
     const grid=$("paymentMethodsGrid");if(!grid)return;
@@ -226,8 +226,15 @@ import { supabase } from "./supabase-config.js";
   async function initTopup(){
     const form=$("topupForm");if(!form)return;
     // عرض أرقام الدفع متاح للجميع؛ تسجيل الدخول مطلوب فقط عند إرسال طلب الشحن.
+    const grid=$("paymentMethodsGrid");
+    if(grid)grid.innerHTML='<div class="empty-state">جارٍ تحميل وسائل الدفع الآن...</div>';
     const {data,error}=await supabase.from("payment_accounts").select("id,provider,account_name,account_number,instructions,fee_percent,active,sort_order").eq("active",true).order("sort_order",{ascending:true});
-    if(error)throw new Error("تعذر تحميل أرقام المحافظ. تحقق من صلاحية قراءة حسابات الدفع في قاعدة البيانات: "+error.message);
+    if(error){
+      window.FUDAN_PAYMENT_ACCOUNTS=[];
+      if(grid)grid.innerHTML='<div class="empty-state payment-load-error"><b>لم نتمكن من تحميل أرقام الدفع.</b><p>غالباً صلاحية القراءة العامة غير مفعّلة في Supabase. شغّل ملف enable-public-payment-accounts.sql مرة واحدة من SQL Editor ثم أعد المحاولة.</p><small>'+esc(error.message)+'</small><button type="button" class="primary-button" data-retry-payments>إعادة تحميل طرق الدفع</button></div>';
+      if(grid&&!grid.dataset.retryBound){grid.dataset.retryBound="1";grid.addEventListener("click",e=>{if(e.target.closest("[data-retry-payments]")){e.target.closest("button").disabled=true;e.target.closest("button").textContent="جارٍ إعادة التحميل...";initTopup();}});}
+      return;
+    }
     window.FUDAN_PAYMENT_ACCOUNTS=data||[];
     $("paymentAccount").innerHTML='<option value="">اختر وسيلة الدفع من البطاقات أعلاه</option>'+window.FUDAN_PAYMENT_ACCOUNTS.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.provider)+' — '+esc(a.account_name)+'</option>').join("");
     renderPaymentMethods(window.FUDAN_PAYMENT_ACCOUNTS);
@@ -282,11 +289,29 @@ import { supabase } from "./supabase-config.js";
   }
   async function init(){
     const page=document.body.dataset.page;
-    if(page==="home"||page==="service")await loadProducts();
+    if(page==="home"||page==="service"){
+      try{await loadProducts();}
+      catch(e){
+        console.error("FUDAN products load failed:",e);
+        const el=page==="home"?$("featuredProducts"):$("productsGrid");
+        if(el)el.innerHTML='<div class="empty-state load-error"><b>تعذر تحميل المنتجات حالياً.</b><p>تحقق من اتصال الإنترنت وصلاحية قراءة المنتجات في قاعدة البيانات.</p><small>'+esc(e.message)+'</small><button type="button" class="primary-button" onclick="location.reload()">إعادة تحميل المتجر</button></div>';
+        setupModals();return;
+      }
+    }
     if(page==="home")renderHome();
     if(page==="service")renderService();
     if(page==="topup")await initTopup();
     setupModals();
   }
-  init().catch(e=>{console.error(e);const el=document.body.dataset.page==="topup"?$("topupMessage"):($("productsGrid")||$("gameServices"));if(el)setMsg(el,document.body.dataset.page==="topup"?e.message:"تعذر تحميل المتجر: "+e.message,true);});
+  init().catch(e=>{
+    console.error(e);
+    if(document.body.dataset.page==="topup"){
+      const grid=$("paymentMethodsGrid");
+      if(grid)grid.innerHTML='<div class="empty-state payment-load-error"><b>تعذر تحميل طرق الدفع.</b><p>'+esc(e.message)+'</p><button type="button" class="primary-button" onclick="location.reload()">إعادة المحاولة</button></div>';
+      setMsg($("topupMessage"),e.message,true);
+    }else{
+      const el=$("productsGrid")||$("featuredProducts")||$("gameServices");
+      if(el)el.innerHTML='<div class="empty-state load-error">تعذر تحميل بيانات المتجر: '+esc(e.message)+' <button type="button" class="primary-button" onclick="location.reload()">إعادة تحميل</button></div>';
+    }
+  });
 })();

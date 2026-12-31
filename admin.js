@@ -37,8 +37,14 @@ function renderCustomers(){
  const balances=new Map(wallets.map(w=>[w.user_id,Number(w.balance||0)]));
  $("adminCustomers").innerHTML=customers.map(c=>'<tr><td>'+esc(c.full_name||c.id)+'</td><td>'+esc(c.phone||"—")+'</td><td>'+esc(c.wallet_number||"—")+'</td><td>'+money(balances.get(c.id)||0)+'</td><td>'+esc(c.role||"customer")+'</td></tr>').join("")||'<tr><td colspan="5">لا يوجد عملاء بعد.</td></tr>';
 }
+function productCategoryLabel(p){
+ const service=services.find(s=>s.key===p.game_key)||services.find(s=>s.key===p.category);
+ const groups={games:"الألعاب",cards:"البطاقات",subscriptions:"الاشتراكات",telecom:"الاتصالات"};
+ const group=groups[p.category]||p.category||"غير مصنف";
+ return service?group+" — "+service.name:group;
+}
 function renderProducts(){
- $("adminProducts").innerHTML=products.map(p=>'<tr><td>'+esc(p.name)+'<br><small>'+esc(p.game_key||p.category)+'</small></td><td>'+money(p.price)+'</td><td>'+(p.active?"نشط":"مخفي")+'</td><td><div class="admin-row-actions"><button data-edit-product="'+esc(p.id)+'">تعديل</button><button data-toggle-product="'+esc(p.id)+'">'+(p.active?"إخفاء":"تفعيل")+'</button></div></td></tr>').join("")||'<tr><td colspan="4">لا توجد منتجات.</td></tr>';
+ $("adminProducts").innerHTML=products.map(p=>'<tr><td><strong>'+esc(p.name)+'</strong><br><small style="color:#168bff;font-weight:800">'+esc(productCategoryLabel(p))+'</small></td><td>'+money(p.price)+'</td><td>'+(p.active?"نشط":"مخفي")+'</td><td><div class="admin-row-actions"><button data-edit-product="'+esc(p.id)+'">تعديل</button><button data-toggle-product="'+esc(p.id)+'">'+(p.active?"إخفاء":"تفعيل")+'</button></div></td></tr>').join("")||'<tr><td colspan="4">لا توجد منتجات.</td></tr>';
 }
 function renderOrders(){
  $("adminOrders").innerHTML=orders.map(o=>'<tr><td>'+esc(o.order_number||String(o.id).slice(0,8))+'</td><td>'+esc(customers.find(c=>c.id===o.user_id)?.full_name||o.user_id)+'</td><td>'+money(o.total)+'</td><td>'+esc(o.status)+'</td><td><div class="admin-row-actions">'+(o.status!=="completed"?'<button data-complete-order="'+esc(o.id)+'">إكمال</button>':'')+(!["cancelled","admin_cancelled","completed"].includes(o.status)?'<button data-cancel-order="'+esc(o.id)+'">إلغاء</button>':'')+'</div></td></tr>').join("")||'<tr><td colspan="5">لا توجد طلبات.</td></tr>';

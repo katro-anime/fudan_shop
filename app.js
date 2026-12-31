@@ -132,6 +132,7 @@ import { supabase } from "./supabase-config.js";
   async function checkout(){
     const msg=$("checkoutMessage"),button=$("checkoutButton");
     if(!cart.length){setMsg(msg,"السلة فارغة.",true);return;}
+    if(!$("checkoutTerms")?.checked){setMsg(msg,"يرجى الموافقة على شروط الطلب قبل المتابعة.",true);return;}
     const {data:{session}}=await supabase.auth.getSession();
     if(!session){location.href="login.html?next="+encodeURIComponent("index.html#cart");return;}
     try{

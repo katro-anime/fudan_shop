@@ -339,3 +339,24 @@ body{background:#f6f8fb;color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-ser
  .bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#8390a0;font-size:9px}.bottom-nav a span{font-size:19px}.bottom-nav a.active{color:var(--blue);font-weight:900}
  .cart-fab{bottom:76px;left:13px}.floating-whatsapp{bottom:77px;left:14px}.product-modal{grid-template-columns:1fr;gap:10px}.product-modal>img{width:100%;max-height:160px}.modal-box{max-height:88dvh}
 }
+
+
+/* Wallet, order history and account dashboard */
+.wallet-hero{background:linear-gradient(125deg,#0d315b,#168bff);color:#fff;border-radius:15px;padding:24px;margin:12px 0 18px}
+.wallet-hero small{font-size:10px;color:#d9ecff;font-weight:900}.wallet-hero h1{font-size:23px;margin:5px 0}.wallet-hero p{font-size:11px;color:#e3efff;margin:0}
+.wallet-balance{font-size:32px;font-weight:900;margin:18px 0}
+.wallet-actions{display:flex;gap:9px;flex-wrap:wrap}.wallet-actions a{background:#fff;color:#0877e5;padding:10px 15px;border-radius:9px;font-size:10px;font-weight:900}.wallet-actions a+ a{background:#ffffff20;color:#fff;border:1px solid #ffffff50}
+.account-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:13px 0}
+.wallet-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.wallet-history-row:last-child{border-bottom:0}
+.wallet-history-row>div{display:grid;gap:4px}.wallet-history-row b{font-size:11px}.wallet-history-row small{font-size:9px;color:var(--muted)}
+.wallet-history-row strong{font-size:12px;color:#168bff;white-space:nowrap}.wallet-history-row strong.negative{color:#d04a4a}
+.order-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}
+.order-card-top,.order-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.order-card-top>div{display:grid;gap:3px}.order-card-top small{font-size:9px;color:var(--muted)}.order-card-top b{font-size:12px}
+.order-status{padding:5px 9px;border-radius:20px;background:#edf6ff;color:#0877e5;font-size:9px;font-weight:900}
+.order-card-bottom{border-top:1px solid var(--line);margin-top:11px;padding-top:10px;color:var(--muted);font-size:10px}
+.order-card-bottom strong{color:var(--blue);font-size:13px}
+.order-codes{margin-top:12px;padding:12px;background:#effaf3;border:1px solid #d5efdf;border-radius:9px;display:grid;gap:7px}
+.order-codes b{font-size:11px;color:#187344}.order-codes code{direction:ltr;text-align:left;display:block;padding:8px;background:#fff;border-radius:6px;user-select:all}
+@media(max-width:600px){.wallet-hero{padding:19px}.wallet-balance{font-size:28px}.wallet-history-row{align-items:flex-start}}

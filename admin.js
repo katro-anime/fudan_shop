@@ -31,7 +31,7 @@ async function load(){
  for(const x of [p,o,t,a,s,c,u,w])if(x.error)throw x.error;
  products=p.data||[];orders=o.data||[];topups=t.data||[];paymentAccounts=a.data||[];stocks=s.data||[];codes=c.data||[];customers=u.data||[];wallets=w.data||[];
  $("statProducts").textContent=products.length;$("statOrders").textContent=orders.length;$("statTopups").textContent=topups.filter(x=>x.status==="pending").length;$("statUsers").textContent=customers.length;$("statWallets").textContent=money(wallets.reduce((n,x)=>n+Number(x.balance||0),0));
- fillSelects();renderProducts();renderOrders();renderTopups();renderPayments();renderStock();renderCodes();renderCustomers();
+ fillSelects();renderProducts();renderOrders();await renderTopups();renderPayments();renderStock();renderCodes();renderCustomers();
 }
 function renderCustomers(){
  const balances=new Map(wallets.map(w=>[w.user_id,Number(w.balance||0)]));
@@ -43,8 +43,17 @@ function renderProducts(){
 function renderOrders(){
  $("adminOrders").innerHTML=orders.map(o=>'<tr><td>'+esc(o.order_number||String(o.id).slice(0,8))+'</td><td>'+esc(customers.find(c=>c.id===o.user_id)?.full_name||o.user_id)+'</td><td>'+money(o.total)+'</td><td>'+esc(o.status)+'</td><td><div class="admin-row-actions">'+(o.status!=="completed"?'<button data-complete-order="'+esc(o.id)+'">إكمال</button>':'')+(!["cancelled","admin_cancelled","completed"].includes(o.status)?'<button data-cancel-order="'+esc(o.id)+'">إلغاء</button>':'')+'</div></td></tr>').join("")||'<tr><td colspan="5">لا توجد طلبات.</td></tr>';
 }
-function renderTopups(){
- $("adminTopups").innerHTML=topups.map(t=>'<tr><td>'+esc(t.user_id)+'</td><td>'+money(t.amount)+'</td><td>'+esc(t.provider)+'</td><td>'+esc(t.reference_number)+'</td><td>'+esc(t.status)+'</td><td><div class="admin-row-actions">'+(t.status==="pending"?'<button data-approve-topup="'+esc(t.id)+'">اعتماد</button><button data-reject-topup="'+esc(t.id)+'">رفض</button>':'—')+'</div></td></tr>').join("")||'<tr><td colspan="6">لا توجد طلبات شحن.</td></tr>';
+async function renderTopups(){
+ const rows=await Promise.all(topups.map(async t=>{
+  let receiptLink="—";
+  if(t.receipt_path){
+   const {data,error}=await supabase.storage.from("topup-receipts").createSignedUrl(t.receipt_path,3600);
+   if(!error&&data?.signedUrl)receiptLink='<a href="'+esc(data.signedUrl)+'" target="_blank" rel="noopener">عرض الإشعار</a>';
+   else receiptLink='<span title="'+esc(error?.message||"تعذر إنشاء الرابط")+'">تعذر عرض الصورة</span>';
+  }
+  return '<tr><td>'+esc(t.user_id)+'</td><td>'+money(t.amount)+'</td><td>'+esc(t.provider)+'</td><td>'+esc(t.reference_number)+'</td><td>'+receiptLink+'</td><td>'+esc(t.status)+'</td><td><div class="admin-row-actions">'+(t.status==="pending"?'<button data-approve-topup="'+esc(t.id)+'">اعتماد</button><button data-reject-topup="'+esc(t.id)+'">رفض</button>':'—')+'</div></td></tr>';
+ }));
+ $("adminTopups").innerHTML=rows.join("")||'<tr><td colspan="7">لا توجد طلبات شحن.</td></tr>';
 }
 function renderPayments(){
  $("paymentAccounts").innerHTML=paymentAccounts.map(a=>'<tr><td>'+esc(a.provider)+'</td><td>'+esc(a.account_name)+'<br>'+esc(a.account_number)+'</td><td>'+esc(a.fee_percent)+'%</td><td>'+(a.active?"نشط":"مخفي")+'</td><td><div class="admin-row-actions"><button data-edit-payment="'+esc(a.id)+'">تعديل</button><button data-toggle-payment="'+esc(a.id)+'">'+(a.active?"إخفاء":"تفعيل")+'</button></div></td></tr>').join("")||'<tr><td colspan="5">لا توجد حسابات دفع.</td></tr>';

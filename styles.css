@@ -876,3 +876,15 @@ body{background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans
 .gem-package-name{font-size:17px;font-weight:900;line-height:1.5}
 .gem-package-price{font-size:12px;font-weight:800;color:#168bff;direction:rtl}
 @media(max-width:650px){.shop-products-grid:has(.gem-package-card){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gem-package-card{min-height:88px;border-radius:17px}.gem-package-name{font-size:16px}.gem-packages-heading{font-size:19px;margin:2px 0 3px}}
+
+
+/* Separate service choices and clean non-button package price tiles */
+.service-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin:12px 0 18px;padding:0;background:transparent;border:0}
+.service-method-card{min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:15px 13px;border:1px solid #dce5ef;border-radius:16px;background:#fff;color:#172033;cursor:pointer;box-shadow:0 4px 14px #10243b08;transition:.18s}
+.service-method-card b{font-size:15px;font-weight:900}.service-method-card small{font-size:10px;color:#8290a2;line-height:1.6}
+.service-method-card.active{border:2px solid #168bff;background:#edf6ff;box-shadow:0 5px 16px #168bff1a}
+.gem-packages-heading{grid-column:1/-1;font-size:17px;font-weight:900;color:#172033;margin:8px 0 2px}
+.gem-package-card{min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px 10px;border:1px solid #dce5ef;border-radius:17px;background:#fff;color:#24364b;text-align:center;cursor:pointer;box-shadow:0 3px 12px #10243b08;transition:.18s}
+.gem-package-card:active{border-color:#168bff;background:#edf6ff;transform:scale(.985)}
+.gem-package-name{font-size:16px;font-weight:900;line-height:1.5}.gem-package-price{font-size:13px;font-weight:900;color:#168bff;direction:rtl}
+@media(max-width:650px){.shop-products-grid:has(.gem-package-card){grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.service-mode-switch{gap:9px}.service-method-card{min-height:88px;padding:12px 9px}.service-method-card b{font-size:13px}.gem-package-card{min-height:86px}.gem-package-name{font-size:15px}}

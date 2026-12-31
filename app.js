@@ -172,9 +172,7 @@ import { supabase } from "./supabase-config.js";
   }
   async function initTopup(){
     const form=$("topupForm");if(!form)return;
-    const {data:{session},error:sessionError}=await supabase.auth.getSession();
-    if(sessionError)throw sessionError;
-    if(!session){location.href="login.html?next=mobile-topup.html";return;}
+    // عرض أرقام الدفع متاح للجميع؛ تسجيل الدخول مطلوب فقط عند إرسال طلب الشحن.
     const {data,error}=await supabase.from("payment_accounts").select("id,provider,account_name,account_number,instructions,fee_percent,active,sort_order").eq("active",true).order("sort_order",{ascending:true});
     if(error)throw new Error("تعذر تحميل أرقام المحافظ. تحقق من صلاحية قراءة حسابات الدفع في قاعدة البيانات: "+error.message);
     window.FUDAN_PAYMENT_ACCOUNTS=data||[];

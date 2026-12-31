@@ -124,6 +124,7 @@ import { supabase } from "./supabase-config.js";
     });
     document.addEventListener("click",e=>{const b=e.target.closest("[data-details]");if(b){e.preventDefault();openProduct(b.dataset.details);}});
     $("checkoutButton")?.addEventListener("click",checkout);
+    if(location.hash==="#cart"){$("cartModal")?.classList.add("open");refreshBalanceLabel();}
   }
   async function refreshBalanceLabel(){
     const el=$("checkoutBalance");if(!el)return;

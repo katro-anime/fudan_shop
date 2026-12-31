@@ -61,31 +61,31 @@ import { supabase } from "./supabase-config.js";
     $("menuBackdrop")?.addEventListener("click",()=>$("sideMenu")?.classList.remove("open"));
   }
   function gamePackageCard(p){
-    return '<button type="button" class="gem-package-card" data-details="' + esc(p.id) + '"><span class="gem-package-name">' + esc(p.name) + '</span><span class="gem-package-price">' + money(p.price) + '</span></button>';
+    return '<article class="gem-package-card" role="button" tabindex="0" data-details="' + esc(p.id) + '"><span class="gem-package-name">' + esc(p.name) + '</span><span class="gem-package-price">' + money(p.price) + '</span></article>';
   }
   function renderService(){
     const params=new URLSearchParams(location.search),key=params.get("g"),group=params.get("group"),single=params.get("product");
     const s=service(key),heading=$("serviceTitle"),desc=$("serviceDescription"),grid=$("productsGrid");
     if(heading)heading.textContent=s?.name||groupName[group]||"متجر FUDAN SHOP";
     if(desc)desc.textContent=s?"اختر طريقة الشحن أولاً، ثم اختر الباقة المناسبة.":"تصفح المنتجات واختر ما يناسبك.";
-    let active=s?s.group:(group||"all"),selected=s,mode="all";
+    let active=s?s.group:(group||"all"),selected=s,mode="";
     const filters=$("serviceFilters");
     const groups=[["all","الكل"],["games","شحن الألعاب"],["cards","بطاقات الألعاب"],["subscriptions","الاشتراكات"],["telecom","خدمات أخرى"]];
     const draw=()=>{
       const groupButtons=groups.map(([k,label])=>'<button class="'+(active===k?"active":"")+'" data-filter="'+k+'">'+label+'</button>').join("");
-      const gameModes=selected&&selected.group==="games"?'<div class="service-mode-switch"><button class="'+(mode==="account"?"active":"")+'" data-mode="account">الشحن عبر الحساب</button><button class="'+(mode==="player_id"?"active":"")+'" data-mode="player_id">الشحن عبر ID</button><button class="'+(mode==="all"?"active":"")+'" data-mode="all">عرض الكل</button></div>':"";
+      const gameModes=selected&&selected.group==="games"?'<div class="service-mode-switch"><div class="service-method-card '+(mode==="account"?"active":"")+'" data-mode="account" role="button" tabindex="0"><b>الشحن عبر الحساب</b><small>باقات الشحن باستخدام بيانات الحساب</small></div><div class="service-method-card '+(mode==="player_id"?"active":"")+'" data-mode="player_id" role="button" tabindex="0"><b>الشحن عبر ID</b><small>باقات الشحن باستخدام معرف اللاعب</small></div></div>':"";
       if(filters)filters.innerHTML=groupButtons+gameModes;
       let list=products.filter(p=>selected?p.game_key===selected.key:(active==="all"||groupOf(p)===active));
       if(selected&&selected.group==="games"&&mode==="account")list=list.filter(p=>["account_only","account_credentials"].includes(p.delivery_method));
       if(selected&&selected.group==="games"&&mode==="player_id")list=list.filter(p=>p.delivery_method==="player_id");
       if(single)list=list.filter(p=>String(p.id)===single);
-      if(grid){const empty='<div class="empty-state">'+(selected&&selected.group==="games"?(mode==="account"?"لا توجد باقات شحن عبر الحساب لهذه اللعبة حالياً.":"لا توجد باقات شحن عبر ID لهذه اللعبة حالياً."):"لا توجد باقات متاحة في هذا القسم حالياً.")+'</div>';grid.innerHTML=selected&&selected.group==="games"?(list.length?'<div class="gem-packages-heading">عدد الجواهر</div>'+list.map(gamePackageCard).join(""):empty):(list.map(card).join("")||empty);}
+      if(grid){const empty='<div class="empty-state">'+(selected&&selected.group==="games"?(mode==="account"?"لا توجد باقات شحن عبر الحساب لهذه اللعبة حالياً.":"لا توجد باقات شحن عبر ID لهذه اللعبة حالياً."):"لا توجد باقات متاحة في هذا القسم حالياً.")+'</div>';grid.innerHTML=selected&&selected.group==="games"?(mode?(list.length?'<div class="gem-packages-heading">الباقات والأسعار</div>'+list.map(gamePackageCard).join(""):empty):'<div class="empty-state">اختر طريقة الشحن لعرض الباقات والأسعار.</div>'):(list.map(card).join("")||empty);}
     };
     filters?.addEventListener("click",e=>{
       const modeButton=e.target.closest("[data-mode]");
       if(modeButton){mode=modeButton.dataset.mode;draw();return;}
       const b=e.target.closest("[data-filter]");if(!b)return;
-      active=b.dataset.filter;selected=null;mode="all";draw();
+      active=b.dataset.filter;selected=null;mode="";draw();
     });
     draw();
     const search=$("serviceSearch"),results=$("searchResults");

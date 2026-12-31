@@ -3,14 +3,21 @@ const $=id=>document.getElementById(id);
 const status=$("accountStatus"),content=$("accountContent");
 const money=v=>new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(v||0))+" ج.س";
 const safe=v=>String(v??"—");
-function rows(target,items,kind){
+async function rows(target,items,kind){
  if(!items?.length){target.textContent=kind==="orders"?"لا توجد طلبات حتى الآن.":"لا توجد طلبات شحن.";return;}
- target.innerHTML=items.map(x=>{
+ const chunks=[];
+ for(const x of items){
   const date=x.created_at?new Date(x.created_at).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"}):"";
-  const label=kind==="orders"?(x.status||"قيد المراجعة"):(x.status||"قيد المراجعة");
-  const amount=money(x.total_amount??x.amount??0);
-  return '<div class="account-row"><span>'+safe(date)+'<br><small>'+safe(label)+'</small></span><strong>'+amount+'</strong></div>';
- }).join("");
+  const label=x.status||"قيد المراجعة";
+  const amount=money(kind==="orders"?(x.total??0):(x.amount??0));
+  let codes="";
+  if(kind==="orders"&&x.status==="completed"){
+   const {data,error}=await supabase.rpc("get_my_order_codes",{p_order_id:x.id});
+   if(!error&&data?.length)codes='<div class="notice">أكواد التسليم:<br>'+data.map(row=>'<code>'+safe(row.code)+'</code>').join("<br>")+'</div>';
+  }
+  chunks.push('<div class="account-card"><div class="account-row"><span>'+safe(date)+'<br><small>'+safe(label)+'</small></span><strong>'+amount+'</strong></div>'+codes+'</div>');
+ }
+ target.innerHTML=chunks.join("");
 }
 async function load(){
  const {data:{session},error:se}=await supabase.auth.getSession();
@@ -28,7 +35,7 @@ async function load(){
  $("accountPhone").textContent=profile?.phone||user.user_metadata?.phone||"—";
  $("accountWalletNumber").textContent=profile?.wallet_number||"—";
  $("accountBalance").textContent=money(wallet?.balance);
- rows($("accountOrders"),orders,"orders");rows($("accountTopups"),topups,"topups");
+ await rows($("accountOrders"),orders,"orders");await rows($("accountTopups"),topups,"topups");
  status.hidden=true;content.hidden=false;
 }
 $("logoutButton").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){status.hidden=false;status.textContent=error.message;return;}location.href="login.html";});

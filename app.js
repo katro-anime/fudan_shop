@@ -60,6 +60,9 @@ import { supabase } from "./supabase-config.js";
     $("menuClose")?.addEventListener("click",()=>$("sideMenu")?.classList.remove("open"));
     $("menuBackdrop")?.addEventListener("click",()=>$("sideMenu")?.classList.remove("open"));
   }
+  function gamePackageCard(p){
+    return '<button type="button" class="gem-package-card" data-details="' + esc(p.id) + '"><span class="gem-package-name">' + esc(p.name) + '</span><span class="gem-package-price">' + money(p.price) + '</span></button>';
+  }
   function renderService(){
     const params=new URLSearchParams(location.search),key=params.get("g"),group=params.get("group"),single=params.get("product");
     const s=service(key),heading=$("serviceTitle"),desc=$("serviceDescription"),grid=$("productsGrid");
@@ -76,7 +79,7 @@ import { supabase } from "./supabase-config.js";
       if(selected&&selected.group==="games"&&mode==="account")list=list.filter(p=>["account_only","account_credentials"].includes(p.delivery_method));
       if(selected&&selected.group==="games"&&mode==="player_id")list=list.filter(p=>p.delivery_method==="player_id");
       if(single)list=list.filter(p=>String(p.id)===single);
-      if(grid)grid.innerHTML=list.map(card).join("")||'<div class="empty-state">'+(selected&&selected.group==="games"?(mode==="account"?"لا توجد باقات شحن عبر الحساب لهذه اللعبة حالياً.":"لا توجد باقات شحن عبر ID لهذه اللعبة حالياً."):"لا توجد باقات متاحة في هذا القسم حالياً.")+'</div>';
+      if(grid)grid.innerHTML=(selected&&selected.group==="games"?'<div class="gem-packages-heading">عدد الجواهر</div>'+list.map(gamePackageCard).join(""):list.map(card).join(""))||'<div class="empty-state">'+(selected&&selected.group==="games"?(mode==="account"?"لا توجد باقات شحن عبر الحساب لهذه اللعبة حالياً.":"لا توجد باقات شحن عبر ID لهذه اللعبة حالياً."):"لا توجد باقات متاحة في هذا القسم حالياً.")+'</div>';
     };
     filters?.addEventListener("click",e=>{
       const modeButton=e.target.closest("[data-mode]");

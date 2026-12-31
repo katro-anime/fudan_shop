@@ -535,3 +535,92 @@ body{background:#f6f8fb;color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-ser
  .wallet-history-item{gap:8px}
  .wallet-amount{font-size:10px}
 }
+
+
+/* FUDAN SHOP — storefront finishing pass */
+.shop-header{border-bottom:1px solid #e8eef5}
+.shop-header-top{height:64px}
+.shop-header .brand{font-size:24px;letter-spacing:.15px}
+.shop-header .brand b{margin-right:3px}
+.shop-search{transition:border-color .18s,box-shadow .18s}
+.shop-search:focus-within{border-color:#9bcfff;box-shadow:0 0 0 3px #168bff12;background:#fff}
+.shop-nav{gap:28px}
+.shop-nav a{font-size:11px;transition:color .18s}
+.shop-main{padding-top:22px}
+.shop-hero{min-height:290px;border-radius:18px;padding:34px 5%;box-shadow:0 12px 28px #0b4d8b1c}
+.shop-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061e3a18,transparent 65%);pointer-events:none}
+.shop-hero>div:first-child{max-width:52%}
+.hero-art img{max-height:180px;transition:transform .25s}
+.shop-benefits{gap:12px;margin:17px 0 28px}
+.shop-benefits div{border-radius:13px;padding:13px 14px;box-shadow:0 3px 12px #142b4505}
+.shop-section{margin:30px 0}
+.shop-section-title{margin-bottom:15px}
+.shop-section-title h2{font-size:19px;color:#1b2b40}
+.shop-section-title small{letter-spacing:.35px}
+.category-scroll{gap:13px;padding-bottom:14px}
+.shop-category{flex-basis:124px;padding:9px;border-radius:14px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.shop-category:hover{transform:translateY(-2px);border-color:#c5e1fb;box-shadow:0 7px 18px #142b4510}
+.shop-category-img{border-radius:10px;background:#f2f6fb}
+.shop-category b{font-size:11px;margin-top:2px}
+.shop-products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.shop-product{border-radius:14px;box-shadow:0 4px 15px #142b4508;transition:transform .2s,box-shadow .2s,border-color .2s}
+.shop-product:hover{transform:translateY(-3px);box-shadow:0 10px 24px #142b4512;border-color:#c4e0fa}
+.shop-product-image{padding:10px;background:linear-gradient(180deg,#f8fafc,#fff)}
+.shop-product-image img{aspect-ratio:1.16;transition:transform .2s}
+.shop-product:hover .shop-product-image img{transform:scale(1.025)}
+.shop-product-body{padding:12px 13px 13px}
+.shop-product h3{font-size:12px;min-height:38px;line-height:1.65;color:#24364b}
+.shop-product p{min-height:32px;font-size:10px;line-height:1.65;color:#7e8a9b}
+.shop-product-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid #f0f3f7}
+.shop-product-bottom strong{font-size:13px;color:#0878df;white-space:nowrap}
+.shop-add{border:0;border-radius:8px;padding:8px 11px;background:#168bff;color:#fff;font:800 10px Cairo,Tahoma,sans-serif;white-space:nowrap;transition:background .18s}
+.shop-add:hover{background:#0877df}
+.wallet-banner{margin:30px 0;padding:23px 25px;border:1px solid #dcecff;border-radius:16px;background:linear-gradient(110deg,#edf6ff,#fff);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wallet-banner small{font-size:9px;color:#168bff;font-weight:900}
+.wallet-banner h2{font-size:18px;margin:4px 0}
+.wallet-banner p{font-size:10px;color:#77869a;margin:0}
+.wallet-banner>a{flex:0 0 auto;padding:10px 15px;border-radius:9px;background:#168bff;color:#fff;font-size:10px;font-weight:900}
+.shop-footer{background:#fff;border-top:1px solid #e7edf4;padding:28px 0 88px;margin-top:30px}
+.shop-footer .brand{font-size:22px}
+.shop-footer p{max-width:560px;font-size:11px;line-height:1.9;color:#7c899a}
+.shop-footer .footer-links{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0;color:#586b81;font-size:10px}
+.shop-footer .footer-links a:hover{color:#168bff}
+.shop-footer .footer-copy{border-top:1px solid #edf1f5;padding-top:13px;color:#929cab;font-size:9px}
+.cart-fab{box-shadow:0 7px 20px #0877df38}
+.floating-whatsapp{box-shadow:0 7px 18px #20c86445}
+@media(max-width:760px){
+ .shop-products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .shop-product-image img{aspect-ratio:1.08}
+ .shop-hero{min-height:255px}
+ .shop-hero>div:first-child{max-width:55%}
+ .hero-art{width:45%;left:2%}
+ .shop-benefits{gap:7px}
+ .shop-benefits div{padding:10px 8px;column-gap:6px}
+ .wallet-banner{padding:18px;align-items:flex-start}
+}
+@media(max-width:480px){
+ .shop-header-top{height:58px}
+ .shop-header .brand{font-size:20px}
+ .shop-nav{height:39px;gap:21px}
+ .shop-main{padding-top:13px}
+ .shop-hero{min-height:225px;padding:20px 15px;border-radius:14px}
+ .shop-hero>div:first-child{max-width:57%}
+ .shop-hero h1{font-size:24px}
+ .shop-hero p{font-size:10px;line-height:1.8}
+ .hero-art{width:43%;left:1%}
+ .hero-art img{max-height:125px}
+ .shop-benefits div{grid-template-columns:auto 1fr;padding:9px 5px}
+ .shop-benefits b{font-size:9px}
+ .shop-benefits small{font-size:8px}
+ .shop-section{margin:24px 0}
+ .shop-section-title h2{font-size:16px}
+ .shop-category{flex-basis:112px}
+ .shop-product-body{padding:9px}
+ .shop-product h3{font-size:11px;min-height:36px}
+ .shop-product p{font-size:9px;min-height:30px}
+ .shop-product-bottom strong{font-size:11px}
+ .shop-add{padding:7px 8px;font-size:9px}
+ .wallet-banner{display:block}
+ .wallet-banner>a{display:inline-flex;margin-top:12px}
+ .shop-footer{padding-top:23px}
+}

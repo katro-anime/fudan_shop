@@ -141,15 +141,15 @@ import { supabase } from "./supabase-config.js";
       if(missing){setMsg(msg,"أكمل بيانات التسليم لكل منتج في السلة.",true);return;}
       button.disabled=true;button.textContent="جارٍ تأكيد الطلب...";
       let done=0;
-      for(const row of cart){
+      for(const row of [...cart]){
         const p=product(row.id);
         const {error}=await supabase.rpc("create_order_and_charge",{
           p_product_id:p.id,p_quantity:row.quantity,
           p_delivery_data:{customer_input:row.delivery_data||"",game_key:p.game_key,delivery_method:p.delivery_method||"player_id"},
           p_customer_note:row.customer_note||""
         });
-        if(error)throw new Error((done?"تم إنشاء "+done+" طلبات، لكن ":"")+error.message);
-        done++;
+        if(error)throw new Error((done?"تم إنشاء "+done+" طلبات، وبقيت عناصر لم تُنفّذ: ":"")+error.message);
+        cart=cart.filter(x=>x!==row);saveCart();done++;
       }
       cart=[];saveCart();setMsg(msg,"تم تسجيل طلباتك وخصم المبلغ من محفظتك بنجاح. يمكنك متابعة التنفيذ من حسابك.");
       await getBalance();setTimeout(()=>location.href="account.html",1600);

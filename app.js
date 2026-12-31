@@ -72,7 +72,7 @@ import { supabase } from "./supabase-config.js";
     const filters=$("serviceFilters");
     const groups=[["all","الكل"],["games","شحن الألعاب"],["cards","بطاقات الألعاب"],["subscriptions","الاشتراكات"],["telecom","خدمات أخرى"]];
     const draw=()=>{
-      const groupButtons=groups.map(([k,label])=>'<button class="'+(active===k?"active":"")+'" data-filter="'+k+'">'+label+'</button>').join("");
+      const groupButtons=selected?"":groups.map(([k,label])=>'<button class="'+(active===k?"active":"")+'" data-filter="'+k+'">'+label+'</button>').join("");
       const gameModes=selected&&selected.group==="games"?'<div class="service-mode-switch"><div class="service-method-card '+(mode==="account"?"active":"")+'" data-mode="account" role="button" tabindex="0"><b>الشحن عبر الحساب</b><small>باقات الشحن باستخدام بيانات الحساب</small></div><div class="service-method-card '+(mode==="player_id"?"active":"")+'" data-mode="player_id" role="button" tabindex="0"><b>الشحن عبر ID</b><small>باقات الشحن باستخدام معرف اللاعب</small></div></div>':"";
       if(filters)filters.innerHTML=groupButtons+gameModes;
       let list=products.filter(p=>selected?p.game_key===selected.key:(active==="all"||groupOf(p)===active));

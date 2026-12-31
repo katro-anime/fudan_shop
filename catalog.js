@@ -18,28 +18,5 @@ window.FUDAN_CATALOG = {
     { key:"sudani", name:"سوداني", group:"telecom", image:"sudani.jpg", icon:"س" },
     { key:"cashi", name:"Cashi", group:"telecom", image:"cashi.jpg", icon:"C" },
     { key:"starlink", name:"Starlink", group:"telecom", image:"starlink.png", icon:"S" }
-  ],
-  products: [
-    { id:1001, service:"pubg", name:"PUBG Mobile - 60 UC", price:4500, image:"pubg-uc.jpg", description:"شحن UC للعبة PUBG Mobile." },
-    { id:1002, service:"pubg", name:"PUBG Mobile - 325 UC", price:19000, image:"pubg-uc.jpg", description:"شحن UC للعبة PUBG Mobile." },
-    { id:1003, service:"pubg", name:"PUBG Mobile - 660 UC", price:37000, image:"pubg-uc.jpg", description:"شحن UC للعبة PUBG Mobile." },
-    { id:1101, service:"freefire", name:"Free Fire - 110 Diamonds", price:3500, image:"freefire.jpg", description:"باقة ألماس Free Fire." },
-    { id:1102, service:"freefire", name:"Free Fire - 231 Diamonds", price:7000, image:"freefire-weekly.jpg", description:"باقة ألماس Free Fire." },
-    { id:1103, service:"freefire", name:"Free Fire - 583 Diamonds", price:16000, image:"freefire-monthly.jpg", description:"باقة ألماس Free Fire." },
-    { id:1201, service:"codm", name:"Call of Duty Mobile - 80 CP", price:5000, image:"collofduty.jpg", description:"نقاط COD Mobile." },
-    { id:1301, service:"efootball", name:"eFootball - 130 Coins", price:6500, image:"efootball-coins.jpg", description:"كوينز eFootball." },
-    { id:1401, service:"mobilelegends", name:"Mobile Legends - Diamonds", price:7000, image:"mobileleg.jpg", description:"اشحن حساب Mobile Legends." },
-    { id:1501, service:"clash", name:"Clash of Clans - Gems", price:8000, image:"klash.jpg", description:"جواهر Clash of Clans." },
-    { id:2001, service:"googleplay", name:"Google Play - $10", price:19000, image:"googleplay.jpg", description:"بطاقة Google Play رقمية." },
-    { id:2101, service:"itunes", name:"Apple Gift Card - $10", price:19500, image:"itunes.png", description:"بطاقة Apple رقمية." },
-    { id:2201, service:"xbox", name:"Xbox Gift Card - $25", price:47000, image:"xbox.png", description:"بطاقة Xbox رقمية." },
-    { id:2301, service:"razergold", name:"Razer Gold - $10", price:19000, image:"razergold.jpg", description:"بطاقة Razer Gold." },
-    { id:3001, service:"netflix", name:"Netflix Premium - شهر", price:14000, image:"netflix.png", description:"اشتراك Netflix لمدة شهر." },
-    { id:3101, service:"tiktok", name:"TikTok Coins - باقة", price:10000, image:"tiktok.png", description:"شحن عملات TikTok." },
-    { id:4001, service:"zain", name:"شحن رصيد زين - 1,000", price:1000, image:"zain.jpg", description:"اشحن رصيد رقم زين." },
-    { id:4002, service:"mtn", name:"شحن رصيد MTN - 1,000", price:1000, image:"mtn.jpg", description:"اشحن رصيد رقم MTN." },
-    { id:4003, service:"sudani", name:"شحن رصيد سوداني - 1,000", price:1000, image:"sudani.jpg", description:"اشحن رصيد رقم سوداني." },
-    { id:4004, service:"cashi", name:"خدمة Cashi الرقمية", price:5000, image:"cashi.jpg", description:"اطلب خدمة Cashi عبر واتساب." },
-    { id:4005, service:"starlink", name:"خدمات Starlink", price:25000, image:"starlink.png", description:"استفسر عن توفر خدمة Starlink." }
   ]
 };

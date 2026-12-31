@@ -1,35 +1,44 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1677e8"><meta name="robots" content="noindex,nofollow"><title>لوحة الإدارة | FUDAN SHOP</title><link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261231-black-blue"><style>
-.admin-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:16px 0}.admin-section h2{font-size:17px;margin:0 0 12px}.admin-message{padding:10px;border-radius:9px;background:#eff7ff;margin:10px 0;font-size:12px}.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-form-grid label{display:grid;gap:5px;font-size:11px;font-weight:800}.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}.admin-form-grid textarea{min-height:70px}.admin-wide{grid-column:1/-1}.admin-row-actions{display:flex;gap:5px;flex-wrap:wrap}.admin-row-actions button{border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 9px;font-size:10px}.admin-table{min-width:680px}.admin-login{max-width:500px;margin:25px auto}.admin-login input{width:100%;height:42px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:7px 0}@media(max-width:600px){.admin-form-grid{grid-template-columns:1fr}}
-
-/* Admin dashboard: wider workspace, KATRO-style hierarchy, no storefront navigation */
-.admin-header .shop-header-top{min-height:76px}
-.admin-header .brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:900;color:#111827}
-.admin-header .brand b{color:#168bff}
-.admin-header .brand small{font-size:12px;color:#718096;border-right:1px solid #e5eaf1;padding-right:12px;font-weight:800}
-.admin-shell{width:min(1400px,96%);max-width:1400px;padding-top:28px;padding-bottom:70px}
-.admin-shell .page-intro{padding:27px 30px;border-radius:18px;margin-bottom:22px;box-shadow:0 8px 24px #10182718}
-.admin-shell .page-intro h1{font-size:27px}
-.admin-shell .page-intro p{font-size:13px}
-.admin-stat-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:18px 0 22px}
-.admin-stat{min-height:105px;padding:19px;border-radius:16px}
-.admin-stat small{font-size:12px}
-.admin-stat strong{font-size:25px;margin-top:8px}
-.admin-section{padding:24px;margin:20px 0;border-radius:17px;box-shadow:0 5px 20px #1018270a}
-.admin-section h2{font-size:19px;margin-bottom:17px;padding-right:12px;border-right:4px solid #168bff}
-.admin-form-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.admin-form-grid label{font-size:13px;gap:7px}
-.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{min-height:46px;border-radius:10px;font-size:13px;padding:10px 12px}
-.admin-form-grid textarea{min-height:92px}
-.admin-table-wrap{overflow:auto;border:1px solid #e6ebf2;border-radius:13px}
-.admin-table{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;font-size:12px}
-.admin-table th{background:#f2f7fc;color:#52647a;font-size:12px;padding:15px 13px}
-.admin-table td{padding:14px 13px;font-size:12px;vertical-align:middle}
-.admin-row-actions button{font-size:11px;padding:8px 12px;border-radius:9px}
-.admin-message{padding:13px 15px;border-radius:11px;font-size:13px}
-.admin-shell .primary-button,.admin-shell .small-button{min-height:42px;padding:10px 17px;border-radius:10px;font-size:12px;font-weight:900}
-@media(max-width:900px){.admin-stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.admin-header .shop-header-top{min-height:65px}.admin-header .brand{font-size:20px;gap:7px}.admin-header .brand small{font-size:10px;padding-right:8px}.admin-shell{width:calc(100% - 18px);padding-top:15px;padding-bottom:45px}.admin-shell .page-intro{padding:18px;margin-bottom:14px}.admin-shell .page-intro h1{font-size:20px}.admin-shell .page-intro p{font-size:10px}.admin-stat-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 15px}.admin-stat{min-height:84px;padding:12px}.admin-stat small{font-size:10px}.admin-stat strong{font-size:19px}.admin-section{padding:14px;margin:13px 0;border-radius:13px}.admin-section h2{font-size:15px;margin-bottom:13px}.admin-form-grid{grid-template-columns:1fr;gap:11px}.admin-form-grid label{font-size:11px}.admin-table{min-width:760px}.admin-table th,.admin-table td{padding:11px 9px}.admin-row-actions button{padding:7px 9px}}
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1677e8"><meta name="robots" content="noindex,nofollow"><title>لوحة الإدارة | FUDAN SHOP</title><link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261231-black-blue"><style>*{box-sizing:border-box}
+:root{--admin-blue:#168bff;--admin-dark:#0873dc;--admin-text:#202938;--admin-muted:#687386;--admin-line:#e5eaf1;--admin-bg:#f5f7fa}
+body{background:var(--admin-bg);color:var(--admin-text);font-family:'Cairo',Arial,sans-serif}
+.admin-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--admin-line);box-shadow:0 2px 10px #00000008}
+.admin-header .shop-header-top{min-height:68px;display:flex;align-items:center;justify-content:space-between}
+.admin-header .brand{display:flex;align-items:center;gap:7px;font-size:23px;font-weight:900;color:#202938}
+.admin-header .brand b{color:var(--admin-blue)}
+.admin-header .brand small{font-size:11px;color:var(--admin-muted);border-right:1px solid var(--admin-line);padding-right:11px;margin-right:5px}
+.admin-shell{width:min(1160px,94%);max-width:1160px;padding:24px 0 55px}
+.admin-shell .page-intro{background:#fff;border:1px solid var(--admin-line);border-top:4px solid var(--admin-blue);border-radius:14px;padding:21px 24px;margin:0 0 16px;box-shadow:0 3px 12px #00000005}
+.admin-shell .page-intro h1{font-size:23px;font-weight:900;color:#111827;margin:0 0 5px}
+.admin-shell .page-intro p{font-size:12px;color:var(--admin-muted);line-height:1.8;margin:0}
+.admin-message{padding:11px 14px;border:1px solid #dceaff;border-radius:9px;background:#eff7ff;margin:12px 0;font-size:12px;line-height:1.8}
+.admin-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.admin-stat{background:#fff;border:1px solid var(--admin-line);border-radius:13px;padding:16px;min-height:88px;box-shadow:0 3px 12px #00000005}
+.admin-stat small{display:block;color:var(--admin-muted);font-size:12px;font-weight:700}
+.admin-stat strong{display:block;color:var(--admin-blue);font-size:24px;font-weight:900;margin-top:5px;overflow-wrap:anywhere}
+.admin-section{background:#fff;border:1px solid var(--admin-line);border-radius:14px;padding:19px;margin:15px 0;box-shadow:0 3px 12px #00000005}
+.admin-section h2{font-size:17px;font-weight:900;color:#111827;margin:0 0 15px;padding-right:11px;border-right:3px solid var(--admin-blue)}
+.admin-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.admin-form-grid label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#526174}
+.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{width:100%;min-height:43px;border:1px solid #dce3ec;border-radius:9px;padding:9px 11px;background:#fff;color:#202938;font:inherit;font-size:12px;outline:none}
+.admin-form-grid input:focus,.admin-form-grid select:focus,.admin-form-grid textarea:focus{border-color:var(--admin-blue);box-shadow:0 0 0 3px #168bff18}
+.admin-form-grid textarea{min-height:78px;resize:vertical}
+.admin-wide{grid-column:1/-1}
+.admin-row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-row-actions button{border:1px solid var(--admin-line);border-radius:8px;background:#f7faff;color:#0873dc;padding:7px 10px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.admin-row-actions button:hover{background:#e8f3ff}
+.admin-table-wrap{width:100%;overflow:auto;border:1px solid var(--admin-line);border-radius:10px}
+.admin-table{width:100%;min-width:760px;border-collapse:collapse;font-size:12px;text-align:right}
+.admin-table th{background:#f4f8fd;color:#526174;padding:12px 11px;font-weight:900;white-space:nowrap}
+.admin-table td{padding:12px 11px;border-top:1px solid #edf0f5;vertical-align:middle}
+.admin-table tbody tr:hover td{background:#fafcff}
+.admin-shell .primary-button,.admin-shell .small-button{min-height:39px;padding:9px 15px;border-radius:9px;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.admin-shell .primary-button{background:var(--admin-blue);color:#fff;border:0}
+.admin-shell .small-button{background:#f0f3f7;color:#303b4c;border:1px solid var(--admin-line)}
+.admin-login{max-width:480px;margin:25px auto}
+.admin-login input{width:100%;height:42px;border:1px solid var(--admin-line);border-radius:8px;padding:8px;margin:7px 0}
+@media(max-width:850px){.admin-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.admin-header .shop-header-top{min-height:59px}.admin-header .brand{font-size:19px;gap:5px}.admin-header .brand small{font-size:10px;padding-right:8px}.admin-shell{width:calc(100% - 18px);padding:14px 0 35px}.admin-shell .page-intro{padding:16px;border-radius:12px}.admin-shell .page-intro h1{font-size:19px}.admin-shell .page-intro p{font-size:11px}.admin-stat-row{gap:8px;margin:12px 0 15px}.admin-stat{min-height:76px;padding:11px;border-radius:11px}.admin-stat small{font-size:10px}.admin-stat strong{font-size:19px}.admin-section{padding:13px;margin:11px 0;border-radius:12px}.admin-section h2{font-size:14px;margin-bottom:12px}.admin-form-grid{grid-template-columns:1fr;gap:10px}.admin-form-grid label{font-size:11px}.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{min-height:41px;font-size:12px}.admin-table{min-width:700px}.admin-table th,.admin-table td{padding:10px 8px}.admin-row-actions button{padding:7px 8px;font-size:10px}}
 </style></head>
 <body><header class="shop-header admin-header"><div class="shop-header-top container"><div class="brand">FUDAN <b>SHOP</b><small>لوحة الإدارة</small></div><button class="small-button" id="adminLogout">تسجيل الخروج</button></div></header>
 <main class="container admin-shell"><section class="page-intro"><h1>لوحة إدارة FUDAN SHOP</h1><p>إدارة المنتجات والطلبات وطلبات شحن المحافظ من قاعدة البيانات.</p></section>

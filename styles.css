@@ -867,3 +867,12 @@ body{background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans
 .platforms{display:flex;gap:8px;flex-wrap:wrap}
 .platform-option{border:1px solid #d7e3f5;background:#fff;color:#24364b;border-radius:10px;padding:9px 14px;font-family:inherit;font-weight:800;cursor:pointer}
 .platform-option.active{background:#e8f3ff;border-color:#168bff;color:#0873d1}
+
+
+/* Game package selector — compact gem tiles inspired by the reference */
+.gem-packages-heading{grid-column:1/-1;font-size:19px;font-weight:900;color:#172033;margin:3px 0 2px;padding:0 3px}
+.gem-package-card{min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:13px 10px;border:2px solid #dce5ef;border-radius:18px;background:linear-gradient(145deg,#fff,#f7faff);color:#24364b;font-family:inherit;text-align:center;cursor:pointer;box-shadow:0 3px 10px #10243b08;transition:border-color .18s,background .18s,transform .18s}
+.gem-package-card:active{transform:scale(.98);border-color:#168bff;background:#edf6ff}
+.gem-package-name{font-size:17px;font-weight:900;line-height:1.5}
+.gem-package-price{font-size:12px;font-weight:800;color:#168bff;direction:rtl}
+@media(max-width:650px){.shop-products-grid:has(.gem-package-card){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gem-package-card{min-height:88px;border-radius:17px}.gem-package-name{font-size:16px}.gem-packages-heading{font-size:19px;margin:2px 0 3px}}

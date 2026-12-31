@@ -155,3 +155,76 @@ button{cursor:pointer}
  .page-main{padding-top:13px}.page-intro{padding:18px}.page-intro h1{font-size:21px}
  .admin-stat-row{grid-template-columns:repeat(3,1fr);gap:6px}.admin-stat{padding:9px 7px}
 }
+
+
+/* KATRO SHOP visual language — FUDAN SHOP */
+:root{--blue:#168bff;--blue-dark:#0877e5;--ink:#172033;--muted:#8993a3;--line:#e9eef5;--bg:#f5f7fb;--card:#fff}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:#f5f7fb;color:#172033}
+.site-header{padding:13px 15px 15px;border-radius:0 0 20px 20px;box-shadow:0 3px 15px #1720330a}
+.brand{font-size:23px;font-weight:900;gap:0;letter-spacing:0;color:#172033}
+.brand b{color:#168bff}
+.brand-icon{display:none}
+.menu-toggle{width:42px;height:42px;border:1px solid #e5edf7;border-radius:13px;background:#f4f8fd;color:#168bff;font-size:22px}
+.header-contact{background:#edf6ff;color:#168bff;border:1px solid #dcecff;padding:8px 13px;border-radius:11px;font-size:12px;font-weight:800}
+.search-container{max-width:1100px;margin:13px auto 0}
+.search-box{height:46px;background:#f7f9fc;border:1px solid #edf0f5;border-radius:13px;padding:0 15px}
+.search-box:focus-within{border-color:#168bff;background:#fff}
+.home-main{padding:17px 14px 110px}
+.hero-banner{min-height:0;aspect-ratio:16/9;padding:0;border-radius:17px;margin-bottom:25px;background:#e5efff;box-shadow:none}
+.hero-banner:after{display:none}
+.hero-copy{position:absolute;z-index:3;right:5%;top:50%;transform:translateY(-50%);max-width:48%;color:#fff}
+.hero-kicker{border-color:#ffffff55;background:#ffffff16}
+.hero-copy h1{font-size:clamp(22px,4vw,39px);line-height:1.35}
+.hero-copy h1 em{color:#ffe28c}
+.hero-copy p{font-size:clamp(10px,1.3vw,13px)}
+.hero-cta{background:#fff;color:#0877e5}
+.hero-visual{inset:0 48% 0 0}
+.hero-glow{width:42%;height:90%;top:5%;right:22%}
+.hero-chip{width:22%;height:40%;border-radius:14px}
+.hero-chip img{width:75%;height:72%;object-fit:contain}
+.chip-fire{right:10%;top:8%}.chip-pubg{right:43%;top:12%}.chip-football{right:20%;top:52%}.chip-mobile{right:54%;top:54%}
+.hero-dots{bottom:9px}
+.trust-row{margin:0 0 20px}
+.trust-row div{border-radius:12px}
+.section-block{margin:25px 0 30px}
+.section-heading h2{font-size:17px}
+.category-rail{gap:12px;padding-bottom:12px}
+.category-card{flex-basis:125px;border-radius:15px;box-shadow:0 3px 12px #00000007}
+.category-image{height:auto;aspect-ratio:1/1;background:#edf5ff}
+.category-image img{object-fit:cover;padding:0}
+.category-placeholder{font-size:36px}
+.category-name{padding:8px 4px 9px;font-size:11px}
+.products-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:15px}
+.product-card{border-radius:15px;box-shadow:0 3px 12px #173c5c08;transition:.2s}
+.product-card:hover{transform:translateY(-3px);border-color:#168bff}
+.product-card img{height:210px;object-fit:contain;background:#fff}
+.product-card-content{padding:13px}
+.product-card h3{font-size:14px;color:#26384c}
+.product-card p{font-size:11px;color:#75869a}
+.sdg-price{font-size:16px;color:#168bff}
+.small-button,.primary-button{background:#168bff}
+.small-button:hover,.primary-button:hover{background:#0877e5}
+.page-intro{background:linear-gradient(120deg,#0c315b,#168bff);border-radius:15px}
+.page-intro h1{font-size:25px}
+.form-card,.info-card{border-radius:15px}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus{border-color:#168bff;outline:0}
+.site-footer{padding:24px 0 90px}
+.bottom-nav{display:flex;position:fixed;bottom:0;right:0;left:0;height:67px;background:#fff;border-top:1px solid #e8edf3;z-index:4000;box-shadow:0 -3px 13px #0000000c;padding-bottom:env(safe-area-inset-bottom);justify-content:space-around;align-items:center}
+.bottom-nav a{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#858b96;font-size:10px;font-weight:600}
+.bottom-nav a span{font-size:21px;line-height:1}
+.bottom-nav a.active{color:#168bff;font-weight:800}
+.floating-whatsapp{bottom:80px;left:16px;width:52px;height:52px;background:#25d366}
+.cart-fab{bottom:145px;left:15px}
+.side-menu{width:min(350px,88vw)}
+@media(max-width:650px){
+ .home-main{padding:14px 11px 105px}
+ .hero-banner{border-radius:13px}
+ .category-card{flex-basis:112px}
+ .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-card img{height:160px}
+ .product-card-content{padding:10px}
+ .product-card h3{font-size:12px}
+ .sdg-price{font-size:12px}
+ .small-button{font-size:10px;padding:8px 7px}
+ .footer-main{grid-template-columns:1fr}
+}

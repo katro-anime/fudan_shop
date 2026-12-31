@@ -24,7 +24,9 @@ async function load(){
   supabase.from("topup_requests").select("*").order("created_at",{ascending:false}).limit(100),
   supabase.from("payment_accounts").select("*").order("sort_order"),
   supabase.from("inventory_stock").select("*"),
-  supabase.from("inventory_codes").select("*").order("id",{ascending:false}).limit(300)
+  supabase.from("inventory_codes").select("*").order("id",{ascending:false}).limit(300),
+  supabase.from("profiles").select("id,full_name,phone,wallet_number,role,created_at").order("created_at",{ascending:false}).limit(500),
+  supabase.from("wallets").select("user_id,balance")
  ]);
  for(const x of [p,o,t,a,s,c,u,w])if(x.error)throw x.error;
  products=p.data||[];orders=o.data||[];topups=t.data||[];paymentAccounts=a.data||[];stocks=s.data||[];codes=c.data||[];customers=u.data||[];wallets=w.data||[];

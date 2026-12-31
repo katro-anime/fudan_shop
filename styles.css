@@ -888,3 +888,16 @@ body{background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans
 .gem-package-card:active{border-color:#168bff;background:#edf6ff;transform:scale(.985)}
 .gem-package-name{font-size:16px;font-weight:900;line-height:1.5}.gem-package-price{font-size:13px;font-weight:900;color:#168bff;direction:rtl}
 @media(max-width:650px){.shop-products-grid:has(.gem-package-card){grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.service-mode-switch{gap:9px}.service-method-card{min-height:88px;padding:12px 9px}.service-method-card b{font-size:13px}.gem-package-card{min-height:86px}.gem-package-name{font-size:15px}}
+
+
+/* Game top-up methods: separate image covers, no inline method tiles */
+.service-cover-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin:12px 0 20px}
+.service-cover-card{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-height:180px;padding:18px 10px 17px;overflow:hidden;border:1px solid #dce5ef;border-radius:17px;background:#101827;color:#fff;font-family:inherit;text-align:center;cursor:pointer;box-shadow:0 6px 18px #10243b16}
+.service-cover-card img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .25s ease}
+.service-cover-card:active img{transform:scale(1.05)}
+.service-cover-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#07152512 10%,#071525e8 100%)}
+.service-cover-card b{font-size:16px;font-weight:900;text-shadow:0 2px 8px #0008}
+.service-cover-card small{font-size:10px;color:#e3efff;font-weight:700}
+.service-cover-card.account-cover{border-bottom:4px solid #168bff}
+.service-cover-card.id-cover{border-bottom:4px solid #7bc3ff}
+@media(max-width:650px){.service-cover-grid{gap:9px}.service-cover-card{min-height:142px;padding:12px 7px;border-radius:13px}.service-cover-card b{font-size:13px}.service-cover-card small{font-size:9px}}

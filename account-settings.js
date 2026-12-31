@@ -15,7 +15,7 @@ async function init(){
 $("profileForm").addEventListener("submit",async e=>{
  e.preventDefault();const b=$("profileSave");b.disabled=true;b.textContent="جارٍ الحفظ...";
  try{
-  const payload={full_name:$("fullName").value.trim(),phone:$("phone").value.trim(),wallet_number:$("walletNumber").value.trim()||null};
+  const payload={full_name:$("fullName").value.trim(),phone:$("phone").value.trim()};
   const {data,error}=await supabase.from("profiles").update(payload).eq("id",user.id).select("id").maybeSingle();
   if(error)throw error;
   if(!data)throw new Error("لم يتم العثور على سجل ملفك الشخصي أو أن سياسة RLS لا تسمح بتعديله.");

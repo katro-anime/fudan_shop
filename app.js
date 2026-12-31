@@ -199,17 +199,29 @@ import { supabase } from "./supabase-config.js";
     }catch(e){setMsg(msg,"تعذر إكمال الشراء: "+e.message,true);}
     finally{button.disabled=false;button.textContent="تأكيد الشراء من المحفظة";}
   }
+  function paymentProviderIcon(provider){
+    const name=String(provider||"").toLowerCase().replace(/[ًٌٍَُِّْـ]/g,"").trim();
+    if(/bankak|bank of khartoum|بنكك|بنك الخرطوم/.test(name))return "https://play-lh.googleusercontent.com/Mf7EtInCk8siRRlkB3S70LdHX4ZDL2sAiUKPnCYRqttnMma9qy3A_NciPESHo9yOlToKzhvZ2yQ-_ov9UivQm34=w240-h480";
+    if(/my\s*cashi|mycashi|ماي\s*كاشي/.test(name))return "https://play-lh.googleusercontent.com/fj8RJJi5V3U1k03SXsyjD4OhDTXrS2Vyyof6tJ2GRWITVnWKsyrUdpVKn8lxj1X9ONyaaX46qvjQB98L5LhSUw=w240-h480";
+    if(/fawry|فوري/.test(name))return "https://play-lh.googleusercontent.com/fTEE8i1ZJJvSGG7e6jotjozow34hZwDMhJHJFNFJYta19SUzDGSF04RmB3fRSpRCF7xAEp525Oc8GoZKnBaVEg=w240-h480";
+    if(/cashi|كاشي|كاش/.test(name))return "https://play-lh.googleusercontent.com/kB__2Gmt2HzO5FknAbhgjc0alRx9_oyOTgWglyNBZMSS0WT_i0s0njD_Kf-v89UfeIlZ4NBPgz5sr0-dN69V=w240-h480";
+    return "";
+  }
+  function paymentIconMarkup(provider){
+    const src=paymentProviderIcon(provider);
+    return src?'<img class="payment-provider-icon" src="'+src+'" alt="'+esc(provider||"وسيلة الدفع")+'" loading="lazy">':'<span class="payment-provider-icon payment-provider-icon-fallback" aria-hidden="true">▣</span>';
+  }
   function renderPaymentMethods(accounts){
     const grid=$("paymentMethodsGrid");if(!grid)return;
     if(!accounts.length){grid.innerHTML='<div class="empty-state payment-empty">لا توجد وسائل دفع مفعّلة حالياً. يرجى التواصل مع الدعم الفني.</div>';return;}
-    grid.innerHTML=accounts.map((a,i)=>'<article class="payment-method-card" data-payment-card="'+esc(a.id)+'"><div class="payment-method-top"><span class="payment-provider">'+esc(a.provider||"وسيلة دفع")+'</span><span class="payment-method-mark">'+(i+1)+'</span></div><div class="payment-account-owner">'+esc(a.account_name||"اسم صاحب الحساب غير محدد")+'</div><div class="payment-number-label">رقم الحساب / المحفظة</div><div class="payment-account-number" dir="ltr">'+esc(a.account_number||"لم يضف رقم الحساب")+'</div><div class="payment-card-actions"><button type="button" class="payment-copy-btn" data-copy-payment="'+esc(a.id)+'">نسخ الرقم</button><button type="button" class="payment-use-btn" data-use-payment="'+esc(a.id)+'">استخدم هذه الوسيلة</button></div>'+(a.instructions?'<p class="payment-instructions">'+esc(a.instructions)+'</p>':"")+(Number(a.fee_percent)>0?'<small class="payment-fee">رسوم الخدمة: '+esc(a.fee_percent)+'%</small>':"")+'</article>').join("");
+    grid.innerHTML=accounts.map((a,i)=>'<article class="payment-method-card" data-payment-card="'+esc(a.id)+'"><div class="payment-method-top"><span class="payment-provider-heading">'+paymentIconMarkup(a.provider)+'<span class="payment-provider">'+esc(a.provider||"وسيلة دفع")+'</span></span><span class="payment-method-mark">'+(i+1)+'</span></div><div class="payment-account-owner">'+esc(a.account_name||"اسم صاحب الحساب غير محدد")+'</div><div class="payment-number-label">رقم الحساب / المحفظة</div><div class="payment-account-number" dir="ltr">'+esc(a.account_number||"لم يضف رقم الحساب")+'</div><div class="payment-card-actions"><button type="button" class="payment-copy-btn" data-copy-payment="'+esc(a.id)+'">نسخ الرقم</button><button type="button" class="payment-use-btn" data-use-payment="'+esc(a.id)+'">استخدم هذه الوسيلة</button></div>'+(a.instructions?'<p class="payment-instructions">'+esc(a.instructions)+'</p>':"")+(Number(a.fee_percent)>0?'<small class="payment-fee">رسوم الخدمة: '+esc(a.fee_percent)+'%</small>':"")+'</article>').join("");
   }
   function selectPaymentAccount(accountId){
     const account=window.FUDAN_PAYMENT_ACCOUNTS.find(a=>String(a.id)===String(accountId));
     if(!account)return;
     $("paymentAccount").value=account.id;
     document.querySelectorAll(".payment-method-card").forEach(card=>card.classList.toggle("selected",card.dataset.paymentCard===String(account.id)));
-    $("paymentDetails").innerHTML='<b>'+esc(account.provider)+' · '+esc(account.account_name)+'</b><span>رقم التحويل: <strong dir="ltr">'+esc(account.account_number)+'</strong></span>'+(account.instructions?'<small>'+esc(account.instructions)+'</small>':"")+(Number(account.fee_percent)>0?'<small>رسوم إضافية: '+esc(account.fee_percent)+'%</small>':"");
+    $("paymentDetails").innerHTML='<div class="payment-selected-heading">'+paymentIconMarkup(account.provider)+'<b>'+esc(account.provider)+' · '+esc(account.account_name)+'</b></div><span>رقم التحويل: <strong dir="ltr">'+esc(account.account_number)+'</strong></span>'+(account.instructions?'<small>'+esc(account.instructions)+'</small>':"")+(Number(account.fee_percent)>0?'<small>رسوم إضافية: '+esc(account.fee_percent)+'%</small>':"");
   }
   async function initTopup(){
     const form=$("topupForm");if(!form)return;

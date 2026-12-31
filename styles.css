@@ -363,3 +363,51 @@ body{background:#f6f8fb;color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-ser
 
 .order-items-list{padding:10px 0 2px;border-top:1px solid var(--line);margin-top:10px}.order-item-line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:10px;color:#586980}.order-item-line b{color:var(--blue);white-space:nowrap}.muted-copy{font-size:11px;line-height:1.8;color:var(--muted);margin:7px 0 13px}.form-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin:14px 0}.form-card label{display:block;font-size:11px;font-weight:900;margin:12px 0 6px}.form-card input,.form-card select,.form-card textarea{width:100%;min-height:43px;border:1px solid #dce5ef;border-radius:9px;padding:9px 11px;background:#fbfdff;font:inherit;font-size:11px}.form-card textarea{min-height:85px}.form-card .primary-button{width:100%;margin-top:14px}
 .checkout-terms{display:flex;align-items:flex-start;gap:8px;font-size:10px;color:#66758a;line-height:1.7;margin:12px 0}.checkout-terms input{margin-top:3px;accent-color:var(--blue)}
+
+/* Wallet top-up page and payment account cards */
+.topup-page{padding-bottom:38px}
+.topup-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 25px;margin:10px 0 23px;border-radius:16px;background:linear-gradient(120deg,#0b315c,#168bff);color:#fff;overflow:hidden}
+.topup-intro small,.form-card-heading small{font-size:10px;font-weight:900;letter-spacing:.5px;color:#d7eaff}
+.topup-intro h1{font-size:25px;margin:5px 0}.topup-intro p{font-size:11px;line-height:1.9;color:#e5f1ff;max-width:620px;margin:0}
+.topup-intro-icon{width:75px;height:75px;flex:0 0 75px;border-radius:22px;background:#ffffff20;border:1px solid #ffffff50;display:grid;place-items:center;font-size:43px;transform:rotate(-12deg)}
+.topup-method-section{margin:20px 0 16px}
+.secure-note{font-size:9px;color:#168bff;background:#edf6ff;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.payment-methods-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.payment-method-card{background:#fff;border:1px solid #dfe8f2;border-radius:13px;padding:15px;box-shadow:0 4px 15px #102b4808;transition:border-color .15s,box-shadow .15s}
+.payment-method-card.selected{border:2px solid #168bff;box-shadow:0 5px 18px #168bff20;padding:14px}
+.payment-method-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.payment-provider{display:inline-flex;background:#edf6ff;color:#0876df;border-radius:7px;padding:6px 9px;font-size:10px;font-weight:900}
+.payment-method-mark{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#f1f4f8;color:#718096;font-size:10px;font-weight:900}
+.payment-account-owner{font-size:13px;font-weight:900;margin:13px 0 2px;color:#24374c}
+.payment-number-label{font-size:9px;color:#8492a4}
+.payment-account-number{font-family:Arial,sans-serif;font-size:20px;font-weight:900;letter-spacing:1px;color:#0c315b;margin:5px 0 12px;text-align:left;overflow-wrap:anywhere;user-select:all}
+.payment-card-actions{display:flex;gap:7px}
+.payment-card-actions button{border:0;border-radius:8px;padding:9px 10px;font-family:inherit;font-size:9px;font-weight:900;cursor:pointer}
+.payment-copy-btn{background:#eff5fb;color:#31506e}
+.payment-use-btn{background:#168bff;color:#fff;flex:1}
+.payment-instructions{font-size:9px;line-height:1.8;color:#66788c;margin:10px 0 0;padding-top:8px;border-top:1px solid #edf1f5}
+.payment-fee{display:block;color:#a36a13;font-size:9px;margin-top:8px}
+.payment-empty{grid-column:1/-1;background:#fff;border:1px dashed #cbd9e8;border-radius:12px}
+.topup-form{max-width:760px;margin:20px auto;padding:20px}
+.form-card-heading{margin-bottom:13px}
+.form-card-heading small{color:#168bff}
+.form-card-heading h2{font-size:17px;margin:4px 0}
+.form-card-heading p{font-size:10px;color:#758397;margin:0;line-height:1.8}
+.payment-selected-details{display:grid;gap:7px;padding:12px;border:1px solid #d9eaff;border-radius:10px;background:#f2f8ff;color:#37546f;font-size:10px;line-height:1.7;margin-top:8px}
+.payment-selected-details span{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.payment-selected-details strong{font-family:Arial,sans-serif;font-size:16px;color:#0b315c;letter-spacing:.5px;user-select:all}
+.payment-selected-details small{color:#6e8093}
+.topup-steps{max-width:760px;margin:18px auto}
+.topup-steps ol{padding-right:21px;margin:10px 0;color:#53657a;font-size:10px;line-height:2.1}
+.topup-warning{padding:10px 12px;border-radius:9px;background:#fff8e9;color:#89631e;font-size:10px;line-height:1.8}
+.topup-footer{margin-top:35px}
+.footer-main-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding:8px 0 20px}
+.footer-brand-block p{max-width:390px;color:#738196;font-size:10px;line-height:2}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:10px;color:#63748a}
+.footer-column h3{font-size:12px;color:#24374c;margin:4px 0}
+.footer-column span{color:#8995a5;line-height:1.8}
+.topup-footer .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:12px;color:#8995a5;font-size:9px}
+.topup-footer .footer-bottom a{color:#168bff;font-weight:800}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:760px){.payment-methods-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-main-grid{grid-template-columns:1fr 1fr;gap:18px}.footer-brand-block{grid-column:1/-1}}
+@media(max-width:600px){.topup-intro{padding:18px;min-height:145px}.topup-intro h1{font-size:21px}.topup-intro p{font-size:10px}.topup-intro-icon{width:55px;height:55px;flex-basis:55px;font-size:31px;border-radius:17px}.payment-methods-grid{grid-template-columns:1fr}.payment-method-card{padding:13px}.payment-method-card.selected{padding:12px}.payment-account-number{font-size:22px}.topup-form{padding:15px}.footer-main-grid{grid-template-columns:1fr 1fr;gap:16px}.footer-column{gap:7px}.topup-footer .footer-bottom{flex-wrap:wrap}.topup-footer{padding-bottom:82px}}

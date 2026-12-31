@@ -29,7 +29,7 @@ import { supabase } from "./supabase-config.js";
     if(error)throw error;walletBalance=Number(data?.balance||0);return walletBalance;
   }
   function card(p){
-    return '<article class="shop-product"><a class="shop-product-image" href="game.html?g='+encodeURIComponent(p.game_key)+'"><img loading="lazy" src="'+esc(img(p))+'" alt="'+esc(p.name)+'" onerror="this.src=\'favicon.svg\'"></a><div class="shop-product-body"><span class="product-category">'+esc(groupName[groupOf(p)]||"منتج رقمي")+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||"شحن سريع وآمن عبر FUDAN SHOP.")+'</p><div class="shop-product-bottom"><strong>'+money(p.price)+'</strong><button class="shop-add" data-details="'+esc(p.id)+'">اختر الباقة</button></div></div></article>';
+    return '<article class="shop-product"><a class="shop-product-image" href="game.html?g='+encodeURIComponent(p.game_key)+'&product='+encodeURIComponent(p.id)+'"><img loading="lazy" src="'+esc(img(p))+'" alt="'+esc(p.name)+'" onerror="this.src=\'favicon.svg\'"></a><div class="shop-product-body"><span class="product-category">'+esc(groupName[groupOf(p)]||"منتج رقمي")+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||"شحن سريع وآمن عبر FUDAN SHOP.")+'</p><div class="shop-product-bottom"><strong>'+money(p.price)+'</strong><button class="shop-add" data-details="'+esc(p.id)+'">اختر الباقة</button></div></div></article>';
   }
   function renderHome(){
     const mapping={games:"gameServices",cards:"cardServices",subscriptions:"subscriptionServices",telecom:"telecomServices"};

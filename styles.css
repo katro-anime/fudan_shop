@@ -471,3 +471,67 @@ body{background:#f6f8fb;color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-ser
  .wallet-amount{font-size:10px}
  .wallet-help-note{align-items:flex-start;flex-direction:column;gap:5px}
 }
+
+/* FUDAN SHOP — professional wallet refinements */
+.fudan-wallet{padding-top:20px;padding-bottom:48px}
+.wallet-overview{position:relative;display:grid;grid-template-columns:1fr minmax(210px,290px);gap:18px;align-items:center;padding:27px;border:1px solid #e3ebf5;border-radius:20px;background:linear-gradient(125deg,#092b50 0%,#105a9f 58%,#168bff 100%);color:#fff;box-shadow:0 12px 30px #0b4d8b20;overflow:hidden}
+.wallet-overview:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;left:-85px;top:-145px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.wallet-overview-copy,.wallet-balance-panel,.wallet-action-row{position:relative;z-index:1}
+.wallet-eyebrow{font-size:10px;letter-spacing:1.3px;color:#c5e3ff;font-weight:800}
+.wallet-overview h1{font-size:30px;margin:8px 0 5px;font-weight:900}
+.wallet-overview-copy p{font-size:12px;color:#e0efff;margin:0;line-height:1.9}
+.wallet-balance-panel{background:#ffffff16;border:1px solid #ffffff35;border-radius:15px;padding:17px 19px;backdrop-filter:blur(8px)}
+.wallet-balance-panel span,.wallet-balance-panel small{display:block;color:#e3f1ff;font-size:10px}
+.wallet-balance-panel strong{display:block;font-size:25px;line-height:1.5;margin:6px 0;font-weight:900;direction:ltr;text-align:right}
+.wallet-action-row{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
+.wallet-primary-action,.wallet-secondary-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 16px;border-radius:10px;font-size:11px;font-weight:900}
+.wallet-primary-action{background:#fff;color:#075cae}
+.wallet-secondary-action{border:1px solid #ffffff66;color:#fff;background:#ffffff12}
+.wallet-number-card{display:flex;align-items:center;gap:15px;margin:15px 0;padding:17px 19px;background:#fff;border:1px solid #e4ebf3;border-radius:16px;box-shadow:0 5px 18px #142c4808}
+.wallet-number-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:13px;background:#eaf4ff;color:#168bff;font-size:23px}
+.wallet-number-content{min-width:0;flex:1}
+.wallet-number-content small{font-size:10px;color:#8a96a6}
+.wallet-number-content h2{font-size:13px;margin:1px 0 2px}
+.wallet-number-content strong{display:block;color:#126fc7;font-size:19px;letter-spacing:.7px;font-weight:900}
+.wallet-number-content span{display:block;color:#8993a3;font-size:9px;margin-top:3px}
+.wallet-number-copy{border:1px solid #d6e8fa;background:#f0f7ff;color:#0877df;border-radius:9px;padding:9px 13px;font-size:10px;font-weight:900;white-space:nowrap}
+.wallet-number-copy:disabled{opacity:.55;cursor:not-allowed}
+.wallet-section-card{margin:16px 0;padding:19px;background:#fff;border:1px solid #e6ecf3;border-radius:16px;box-shadow:0 4px 16px #132a4506}
+.wallet-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.wallet-section-heading small{font-size:9px;color:#8b96a5;letter-spacing:1px;font-weight:800}
+.wallet-section-heading h2{font-size:16px;margin:3px 0}
+.wallet-section-heading p{font-size:10px;color:#8993a3;margin:0}
+.wallet-section-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#eef6ff;color:#168bff;font-size:20px}
+.wallet-history-item{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #f0f3f7}
+.wallet-history-item:last-child{border-bottom:0}
+.wallet-history-symbol{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;font-size:19px;font-weight:900}
+.wallet-history-symbol.is-positive{background:#e8f8ef;color:#169b55}
+.wallet-history-symbol.is-negative{background:#fff0f0;color:#d64b4b}
+.wallet-history-info{flex:1;min-width:0}
+.wallet-history-info b{display:block;font-size:11px}
+.wallet-history-info small{display:block;color:#8993a3;font-size:9px;margin-top:3px}
+.wallet-amount{font-size:11px;white-space:nowrap}
+.wallet-amount.is-positive{color:#159653}.wallet-amount.is-negative{color:#d64b4b}
+.wallet-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px 10px;color:#8793a3;gap:6px}
+.wallet-empty>span{font-size:25px;color:#168bff}
+.wallet-empty b{font-size:11px;color:#526174}.wallet-empty small{font-size:9px}
+.wallet-help-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 17px;border-radius:13px;background:#edf6ff;border:1px solid #d8eaff;font-size:10px}
+.wallet-help-note span{color:#687b90;flex:1}.wallet-help-note a{color:#0877df;font-weight:900}
+.wallet-page-message{padding:12px 14px;border-radius:10px;background:#edf7ff;border:1px solid #d5eaff;color:#35658e;font-size:11px;margin:12px 0}
+.wallet-page-message.is-error{background:#fff1f1;border-color:#ffdada;color:#b43d3d}
+@media(max-width:620px){
+ .fudan-wallet{padding-top:13px;padding-bottom:30px}
+ .wallet-overview{grid-template-columns:1fr;gap:14px;padding:21px 18px;border-radius:16px}
+ .wallet-overview h1{font-size:25px}
+ .wallet-balance-panel{max-width:none;padding:13px 15px}
+ .wallet-balance-panel strong{font-size:23px}
+ .wallet-action-row{grid-column:auto}
+ .wallet-primary-action,.wallet-secondary-action{flex:1}
+ .wallet-number-card{gap:10px;padding:13px}
+ .wallet-number-icon{width:40px;height:40px;flex-basis:40px}
+ .wallet-number-content strong{font-size:16px}
+ .wallet-number-copy{padding:8px 10px}
+ .wallet-section-card{padding:14px}
+ .wallet-history-item{gap:8px}
+ .wallet-amount{font-size:10px}
+}

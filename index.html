@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0f" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22%238b5cf6%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22>F</text></svg>" />
+    <title>فودان ستور السودان | شحن ألعاب وخدمات رقمية</title>
+    <meta name="description" content="متجرك السوداني لكل بطاقات الشحن والألعاب والخدمات الرقمية." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="#" aria-label="فودان ستور">
+          <span class="brand-mark">F</span>
+          <span>فودان <b>ستور</b></span>
+        </a>
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+          <a class="active" href="#home">الرئيسية</a>
+          <a href="#products">المتجر</a>
+          <a href="#how">طريقة الطلب</a>
+          <a href="#support">الدعم</a>
+          <a href="#admin" id="adminNav">الإدارة</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-button" id="searchToggle" aria-label="البحث">
+            <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+          </button>
+          <button class="icon-button" id="accountButton" aria-label="الحساب">
+            <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 00-16 0m12-13a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+          <button class="cart-button" id="cartButton" aria-label="سلة المشتريات">
+            <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4L21 7H6m3 13h.01M18 20h.01"/></svg>
+            <span>السلة</span>
+            <b id="cartCount">0</b>
+          </button>
+        </div>
+      </div>
+      <div class="search-wrap" id="searchWrap">
+        <div class="container">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+            <input id="searchInput" type="search" placeholder="ابحث عن لعبة أو خدمة..." />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-glow"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><i></i> توصيل رقمي فوري</span>
+            <h1>كل ما تحتاجه<br/><em>في مكان واحد.</em></h1>
+            <p>بطاقات شحن وألعاب وخدمات رقمية موثوقة، تصل إليك خلال ثوانٍ.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#products">تصفح المتجر <span>←</span></a>
+              <a class="button ghost" href="#how">كيف يعمل؟</a>
+            </div>
+            <div class="stats">
+              <div><strong>+12K</strong><span>عميل سعيد</span></div>
+              <div><strong>4.9</strong><span>تقييم العملاء</span></div>
+              <div><strong>24/7</strong><span>دعم فني</span></div>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="بطاقات ألعاب رقمية">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="game-card card-back">
+              <div class="card-logo">PS</div>
+              <span>PlayStation</span>
+            </div>
+            <div class="game-card card-main">
+              <div class="card-logo pubg">PUBG</div>
+              <div class="card-content">
+                <span>بطاقة UC</span>
+                <strong>3,000</strong>
+              </div>
+            </div>
+            <div class="game-card card-front">
+              <div class="card-logo xbox">XBOX</div>
+              <div class="card-content">
+                <span>بطاقة رصيد</span>
+                <strong>$25</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container feature-grid">
+          <article><span class="feature-icon">⚡</span><div><strong>توصيل فوري</strong><small>خلال ثوانٍ بعد الدفع</small></div></article>
+          <article><span class="feature-icon">🛡️</span><div><strong>دفع آمن</strong><small>حماية كاملة للطلبات</small></div></article>
+          <article><span class="feature-icon">🎧</span><div><strong>دعم متواصل</strong><small>مساعدتك في أي وقت</small></div></article>
+          <article><span class="feature-icon">✓</span><div><strong>منتجات مضمونة</strong><small>مصادر موثوقة فقط</small></div></article>
+        </div>
+      </section>
+
+      <section class="products-section" id="products">
+        <div class="container">
+          <div class="section-heading">
+            <div><span class="eyebrow"><i></i> تسوّق الآن</span><h2>المنتجات الأكثر طلبًا</h2></div>
+            <a class="view-all" href="#products">عرض الكل <span>←</span></a>
+          </div>
+          <div class="categories" id="categories">
+            <button class="active" data-category="الكل">الكل</button>
+            <button data-category="ألعاب">ألعاب</button>
+            <button data-category="بطاقات">بطاقات</button>
+            <button data-category="اشتراكات">اشتراكات</button>
+            <button data-category="خدمات">خدمات رقمية</button>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <section class="how-section" id="how">
+        <div class="container">
+          <div class="section-heading centered">
+            <div><span class="eyebrow"><i></i> سهولة وسرعة</span><h2>أطلبها في ثلاث خطوات</h2></div>
+          </div>
+          <div class="steps">
+            <article><span>01</span><div class="step-icon">🛍️</div><h3>اختر منتجك</h3><p>تصفح الأقسام واختر الباقة المناسبة لك.</p></article>
+            <article><span>02</span><div class="step-icon">💳</div><h3>ادفع بسهولة</h3><p>اختر وسيلة الدفع المناسبة وأكمل الطلب.</p></article>
+            <article><span>03</span><div class="step-icon">🎁</div><h3>استلم فورًا</h3><p>يصلك الكود أو الشحن مباشرة إلى حسابك.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="support">
+        <div class="container cta-inner">
+          <div><span class="eyebrow"><i></i> نحن هنا لمساعدتك</span><h2>هل تحتاج إلى مساعدة؟</h2><p>فريق الدعم متاح على مدار الساعة للإجابة عن استفساراتك.</p></div>
+          <a class="button primary" href="mailto:support@fudan.store">تواصل معنا <span>←</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div><a class="brand" href="#"><span class="brand-mark">F</span><span>فودان <b>ستور</b></span></a><p>وجهتك الأولى للشحن الرقمي والألعاب والخدمات الإلكترونية.</p></div>
+        <div><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#products">المتجر</a><a href="#how">طريقة الطلب</a></div>
+        <div><h4>التصنيفات</h4><a href="#products">بطاقات ألعاب</a><a href="#products">اشتراكات</a><a href="#products">خدمات رقمية</a></div>
+        <div><h4>تابعنا</h4><div class="socials"><a href="#" aria-label="Telegram">ت</a><a href="#" aria-label="Instagram">إن</a><a href="#" aria-label="TikTok">تي</a></div></div>
+      </div>
+      <div class="container copyright"><span>© 2026 فودان ستور. جميع الحقوق محفوظة.</span><span>سياسة الخصوصية · الشروط والأحكام</span></div>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+      <div class="drawer-head"><h3>سلة المشتريات</h3><button class="close-button" id="closeCart" aria-label="إغلاق">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-footer"><div class="total"><span>الإجمالي</span><strong id="cartTotal">$0.00</strong></div><button class="button primary full" id="checkoutButton">إتمام الطلب</button></div>
+    </aside>
+
+    <div class="modal" id="accountModal" role="dialog" aria-modal="true">
+      <button class="close-button modal-close" id="closeAccount" aria-label="إغلاق">×</button>
+      <div class="modal-icon">F</div><h3>مرحبًا بك في فودان ستور</h3><p>سجّل دخولك لمتابعة طلباتك ومزاياك.</p>
+      <form id="loginForm"><label>البريد الإلكتروني<input type="email" autocomplete="email" required placeholder="name@example.com" /></label><label>كلمة المرور<input type="password" autocomplete="current-password" required placeholder="••••••••" /></label><button class="button primary full" type="submit">تسجيل الدخول</button></form>
+    </div>
+
+    <div class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true">
+      <button class="close-button modal-close" id="closeCheckout" aria-label="إغلاق">×</button>
+      <span class="eyebrow"><i></i> تأكيد الطلب</span><h3>إتمام عملية الشراء</h3>
+      <p style="color:#9ea3b2;font-size:12px;margin:0 0 12px">هذه نسخة تجريبية ولا تتم معالجة دفع حقيقي.</p>
+      <form id="checkoutForm">
+        <label>البريد الإلكتروني لإرسال الكود<input type="email" required placeholder="name@example.com" /></label>
+        <label>وسيلة الدفع<select required><option value="">اختر وسيلة الدفع</option><option>محفظة إلكترونية</option><option>بطاقة مصرفية</option><option>عملات رقمية</option></select></label>
+        <div class="checkout-summary"><span>المبلغ الإجمالي</span><strong id="checkoutTotal">$0.00</strong></div>
+        <button class="button primary full" type="submit">تأكيد الدفع</button>
+      </form>
+    </div>
+    <section class="admin-panel" id="admin" aria-label="لوحة الإدارة">
+      <div class="container">
+        <div class="admin-head">
+          <div><span class="eyebrow"><i></i> لوحة التحكم</span><h2>إدارة المتجر</h2></div>
+          <button class="button ghost" id="closeAdmin">العودة للمتجر</button>
+        </div>
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="admin-layout">
+          <aside class="admin-side">
+            <button class="active" data-admin-tab="products">المنتجات</button>
+            <button data-admin-tab="orders">الطلبات</button>
+            <button data-admin-tab="settings">الإعدادات</button>
+          </aside>
+          <div class="admin-content">
+            <div class="admin-toolbar">
+              <h3 id="adminTitle">المنتجات</h3>
+              <button class="button primary" id="addProductButton">+ إضافة منتج</button>
+            </div>
+            <div id="adminTable"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="modal product-modal" id="productModal" role="dialog" aria-modal="true">
+      <button class="close-button modal-close" id="closeProductModal" aria-label="إغلاق">×</button>
+      <h3 id="productModalTitle">إضافة منتج</h3>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <label>اسم المنتج<input id="productName" required placeholder="مثال: شدات ببجي 300 UC" /></label>
+        <label>التصنيف<select id="productCategory" required><option>ألعاب</option><option>بطاقات</option><option>اشتراكات</option><option>خدمات رقمية</option></select></label>
+        <label>السعر بالجنيه السوداني<input id="productPrice" type="number" min="1" step="1" required placeholder="18000" /></label>
+        <label>الشارة<input id="productBadge" placeholder="الأكثر مبيعًا" /></label>
+        <button class="button primary full" type="submit">حفظ المنتج</button>
+      </form>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

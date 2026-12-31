@@ -215,14 +215,20 @@ import { supabase } from "./supabase-config.js";
   function renderPaymentMethods(accounts){
     const grid=$("paymentMethodsGrid");if(!grid)return;
     if(!accounts.length){grid.innerHTML='<div class="empty-state payment-empty">لا توجد وسائل دفع مفعّلة حالياً. يرجى التواصل مع الدعم الفني.</div>';return;}
-    grid.innerHTML=accounts.map((a,i)=>'<article class="payment-method-card" data-payment-card="'+esc(a.id)+'"><div class="payment-method-top"><span class="payment-provider-heading">'+paymentIconMarkup(a.provider)+'<span class="payment-provider">'+esc(a.provider||"وسيلة دفع")+'</span></span><span class="payment-method-mark">'+(i+1)+'</span></div><div class="payment-account-owner">'+esc(a.account_name||"اسم صاحب الحساب غير محدد")+'</div><div class="payment-number-label">رقم الحساب / المحفظة</div><div class="payment-account-number" dir="ltr">'+esc(a.account_number||"لم يضف رقم الحساب")+'</div><div class="payment-card-actions"><button type="button" class="payment-copy-btn" data-copy-payment="'+esc(a.id)+'">نسخ الرقم</button><button type="button" class="payment-use-btn" data-use-payment="'+esc(a.id)+'">استخدم هذه الوسيلة</button></div>'+(a.instructions?'<p class="payment-instructions">'+esc(a.instructions)+'</p>':"")+(Number(a.fee_percent)>0?'<small class="payment-fee">رسوم الخدمة: '+esc(a.fee_percent)+'%</small>':"")+'</article>').join("");
+    grid.innerHTML=accounts.map((a,i)=>'<button type="button" class="payment-method-card" data-select-payment="'+esc(a.id)+'" aria-expanded="false"><span class="payment-method-top"><span class="payment-provider-heading">'+paymentIconMarkup(a.provider)+'<span class="payment-provider">'+esc(a.provider||"وسيلة دفع")+'</span></span><span class="payment-method-mark">اختر</span></span></button>').join("");
   }
   function selectPaymentAccount(accountId){
     const account=window.FUDAN_PAYMENT_ACCOUNTS.find(a=>String(a.id)===String(accountId));
     if(!account)return;
     $("paymentAccount").value=account.id;
-    document.querySelectorAll(".payment-method-card").forEach(card=>card.classList.toggle("selected",card.dataset.paymentCard===String(account.id)));
-    $("paymentDetails").innerHTML='<div class="payment-selected-heading">'+paymentIconMarkup(account.provider)+'<b>'+esc(account.provider)+' · '+esc(account.account_name)+'</b></div><span>رقم التحويل: <strong dir="ltr">'+esc(account.account_number)+'</strong></span>'+(account.instructions?'<small>'+esc(account.instructions)+'</small>':"")+(Number(account.fee_percent)>0?'<small>رسوم إضافية: '+esc(account.fee_percent)+'%</small>':"");
+    document.querySelectorAll(".payment-method-card").forEach(card=>{
+      const active=card.dataset.selectPayment===String(account.id);
+      card.classList.toggle("selected",active);
+      card.setAttribute("aria-expanded",active?"true":"false");
+    });
+    const details=$("paymentDetails");
+    details.innerHTML='<div class="payment-selected-heading">'+paymentIconMarkup(account.provider)+'<b>'+esc(account.provider||"وسيلة الدفع")+'</b></div><div class="payment-account-row"><span>اسم الحساب</span><strong>'+esc(account.account_name||"غير مضاف")+'</strong></div><div class="payment-account-row"><span>رقم الحساب / المحفظة</span><strong class="payment-account-number" dir="ltr">'+esc(account.account_number||"غير مضاف")+'</strong></div>'+(account.account_number?'<button type="button" class="payment-copy-btn" data-copy-payment="'+esc(account.id)+'">نسخ الرقم</button>':"")+(account.instructions?'<p class="payment-instructions">'+esc(account.instructions)+'</p>':"")+(Number(account.fee_percent)>0?'<small class="payment-fee">رسوم الخدمة: '+esc(account.fee_percent)+'%</small>':"");
+    details.hidden=false;
   }
   async function initTopup(){
     const form=$("topupForm");if(!form)return;
@@ -247,10 +253,10 @@ import { supabase } from "./supabase-config.js";
         catch{const temp=document.createElement("textarea");temp.value=String(a.account_number||"");document.body.appendChild(temp);temp.select();document.execCommand("copy");temp.remove();copy.textContent="تم النسخ ✓";setTimeout(()=>copy.textContent="نسخ الرقم",1800);}
         return;
       }
-      const use=e.target.closest("[data-use-payment]");
-      if(use)selectPaymentAccount(use.dataset.usePayment);
+      const choice=e.target.closest("[data-select-payment]");
+      if(choice)selectPaymentAccount(choice.dataset.selectPayment);
     });
-    $("paymentAccount").addEventListener("change",()=>selectPaymentAccount($("paymentAccount").value));
+    $("paymentAccount").addEventListener("change",()=>{if($("paymentAccount").value)selectPaymentAccount($("paymentAccount").value);else $("paymentDetails").hidden=true;});
     $("topupReceipt")?.addEventListener("change",()=>{
       const file=$("topupReceipt").files?.[0],preview=$("receiptPreview");
       if(!preview)return;

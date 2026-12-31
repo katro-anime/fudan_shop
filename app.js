@@ -160,7 +160,7 @@ import { supabase } from "./supabase-config.js";
       }
       addToCart(activeProduct.id,qty,data,note);$("productModal").classList.remove("open");$("cartModal")?.classList.add("open");
     });
-    document.addEventListener("click",e=>{const b=e.target.closest("[data-details]");if(b){e.preventDefault();openProduct(b.dataset.details);}});
+    document.addEventListener("click",e=>{const platform=e.target.closest("[data-platform]");if(platform){const fields=$("detailDeliveryFields");if(fields)fields.dataset.platform=platform.dataset.platform;document.querySelectorAll(".platform-option").forEach(x=>x.classList.toggle("active",x===platform));return;}const b=e.target.closest("[data-details]");if(b){e.preventDefault();openProduct(b.dataset.details);}});
     $("checkoutButton")?.addEventListener("click",checkout);
     if(location.hash==="#cart"){$("cartModal")?.classList.add("open");refreshBalanceLabel();}
   }

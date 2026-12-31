@@ -11,7 +11,7 @@ import { supabase } from "./supabase-config.js";
   let products=[],cart=[],walletBalance=null,activeProduct=null;
   const cartKey="fudan_cart_v2";
   const getCart=()=>{try{const x=JSON.parse(localStorage.getItem(cartKey)||"[]");return Array.isArray(x)?x:[]}catch{return[]}};
-  const saveCart=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));renderCart();};
+  const saveCart=()=>{const safe=cart.map(row=>{const copy={...row};try{const d=JSON.parse(copy.delivery_data||"{}");if(d&&typeof d==="object"&&d.account_type==="account")delete d.password;copy.delivery_data=JSON.stringify(d);}catch{}return copy;});localStorage.setItem(cartKey,JSON.stringify(safe));renderCart();};
   const product=id=>products.find(p=>String(p.id)===String(id));
   const img=p=>asset(p.image_url||service(p.game_key)?.image);
   const setMsg=(el,msg,bad=false)=>{if(!el)return;el.textContent=msg;el.hidden=false;el.dataset.type=bad?"error":"success";};
@@ -64,17 +64,26 @@ import { supabase } from "./supabase-config.js";
     const params=new URLSearchParams(location.search),key=params.get("g"),group=params.get("group"),single=params.get("product");
     const s=service(key),heading=$("serviceTitle"),desc=$("serviceDescription"),grid=$("productsGrid");
     if(heading)heading.textContent=s?.name||groupName[group]||"متجر FUDAN SHOP";
-    if(desc)desc.textContent=s?"اختر العرض المناسب، أدخل بيانات اللاعب، ثم أضفه إلى السلة.":"تصفح المنتجات واختر ما يناسبك.";
-    let active=s?s.group:(group||"all"),selected=s;
+    if(desc)desc.textContent=s?"اختر طريقة الشحن أولاً، ثم اختر الباقة المناسبة.":"تصفح المنتجات واختر ما يناسبك.";
+    let active=s?s.group:(group||"all"),selected=s,mode="all";
     const filters=$("serviceFilters");
     const groups=[["all","الكل"],["games","شحن الألعاب"],["cards","بطاقات الألعاب"],["subscriptions","الاشتراكات"],["telecom","خدمات أخرى"]];
     const draw=()=>{
-      if(filters)filters.innerHTML=groups.map(([k,label])=>'<button class="'+(active===k?"active":"")+'" data-filter="'+k+'">'+label+'</button>').join("");
+      const groupButtons=groups.map(([k,label])=>'<button class="'+(active===k?"active":"")+'" data-filter="'+k+'">'+label+'</button>').join("");
+      const gameModes=selected&&selected.group==="games"?'<div class="service-mode-switch"><button class="'+(mode==="account"?"active":"")+'" data-mode="account">الشحن عبر الحساب</button><button class="'+(mode==="player_id"?"active":"")+'" data-mode="player_id">الشحن عبر ID</button><button class="'+(mode==="all"?"active":"")+'" data-mode="all">عرض الكل</button></div>':"";
+      if(filters)filters.innerHTML=groupButtons+gameModes;
       let list=products.filter(p=>selected?p.game_key===selected.key:(active==="all"||groupOf(p)===active));
+      if(selected&&selected.group==="games"&&mode==="account")list=list.filter(p=>["account_only","account_credentials"].includes(p.delivery_method));
+      if(selected&&selected.group==="games"&&mode==="player_id")list=list.filter(p=>p.delivery_method==="player_id");
       if(single)list=list.filter(p=>String(p.id)===single);
-      if(grid)grid.innerHTML=list.map(card).join("")||'<div class="empty-state">لا توجد باقات متاحة في هذا القسم حالياً.</div>';
+      if(grid)grid.innerHTML=list.map(card).join("")||'<div class="empty-state">'+(selected&&selected.group==="games"?(mode==="account"?"لا توجد باقات شحن عبر الحساب لهذه اللعبة حالياً.":"لا توجد باقات شحن عبر ID لهذه اللعبة حالياً."):"لا توجد باقات متاحة في هذا القسم حالياً.")+'</div>';
     };
-    filters?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;active=b.dataset.filter;selected=null;draw();});
+    filters?.addEventListener("click",e=>{
+      const modeButton=e.target.closest("[data-mode]");
+      if(modeButton){mode=modeButton.dataset.mode;draw();return;}
+      const b=e.target.closest("[data-filter]");if(!b)return;
+      active=b.dataset.filter;selected=null;mode="all";draw();
+    });
     draw();
     const search=$("serviceSearch"),results=$("searchResults");
     search?.addEventListener("input",()=>{
@@ -85,18 +94,28 @@ import { supabase } from "./supabase-config.js";
     });
     if(single){const p=product(single);if(p)openProduct(p.id);}
   }
+  function isAccountMethod(m){return ["account_only","account_credentials"].includes(m);}
   function openProduct(id){
     const p=product(id);if(!p)return;activeProduct=p;
     const modal=$("productModal");if(!modal){addToCart(id);return;}
     $("detailImage").src=img(p);$("detailName").textContent=p.name;$("detailDescription").textContent=p.description||"خدمة رقمية من FUDAN SHOP.";
     $("detailPrice").textContent=money(p.price);$("detailMethod").textContent=methodLabel(p.delivery_method);
-    $("detailQuantity").value=1;$("detailDelivery").value="";$("detailNote").value="";
-    const deliveryLabel=$("detailDelivery")?.closest("label");
-    if(deliveryLabel)deliveryLabel.hidden=["auto","redeem_code"].includes(p.delivery_method);
-    $("detailDelivery").placeholder=methodLabel(p.delivery_method);
+    $("detailQuantity").value=1;$("detailNote").value="";
+    const fields=$("detailDeliveryFields"),deliveryLabel=$("detailDelivery")?.closest("label");
+    if(fields){
+      if(isAccountMethod(p.delivery_method)){
+        fields.innerHTML='<div class="delivery-fields"><label>نوع الحساب</label><div class="platforms"><button type="button" class="platform-option active" data-platform="facebook">Facebook</button><button type="button" class="platform-option" data-platform="google">Google</button><button type="button" class="platform-option" data-platform="twitter">X / Twitter</button></div><label>البريد الإلكتروني أو رقم الهاتف<input id="accountEmail" type="text" autocomplete="username" placeholder="بيانات تسجيل الدخول"></label><label>كلمة مرور الحساب<input id="accountPassword" type="password" autocomplete="off" placeholder="أدخل كلمة المرور"></label><label>رقم هاتف للتواصل<input id="accountContact" type="tel" placeholder="رقم التواصل"></label></div>';
+        fields.dataset.platform="facebook";
+      }else if(p.delivery_method==="player_id"){
+        fields.innerHTML='<div class="delivery-fields"><label>Player ID / UID<input id="playerIdInput" type="text" placeholder="أدخل معرف اللاعب"></label><label>رقم هاتف للتواصل<input id="accountContact" type="tel" placeholder="رقم التواصل"></label></div>';
+      }else{
+        fields.innerHTML='<label class="delivery-fields">'+esc(methodLabel(p.delivery_method))+'<input id="detailDelivery" placeholder="'+esc(methodLabel(p.delivery_method))+'"></label>';
+      }
+    }
+    if(deliveryLabel)deliveryLabel.hidden=true;
     $("productModal").classList.add("open");
   }
-  function methodLabel(m){return ({player_id:"معرّف اللاعب / Player ID",phone:"رقم الهاتف",email:"البريد الإلكتروني",redeem_code:"كود رقمي",account_only:"اسم الحساب",account_credentials:"بيانات الحساب المطلوبة",auto:"تسليم تلقائي"}[m]||"بيانات التسليم");}
+  function methodLabel(m){return ({player_id:"معرّف اللاعب / Player ID",phone:"رقم الهاتف",email:"البريد الإلكتروني",redeem_code:"البريد الإلكتروني لاستلام الكود",account_only:"الشحن عبر الحساب",account_credentials:"الشحن عبر الحساب",auto:"تسليم تلقائي"}[m]||"بيانات التسليم");}
   function addToCart(id,qty=1,delivery="",note=""){
     const p=product(id);if(!p)return;
     const row=cart.find(x=>String(x.id)===String(id)&&x.delivery_data===delivery);
@@ -107,19 +126,38 @@ import { supabase } from "./supabase-config.js";
     const count=cart.reduce((n,x)=>n+x.quantity,0);
     document.querySelectorAll("[data-cart-count]").forEach(el=>el.textContent=count);
     const rows=$("cartRows"),total=$("cartTotal");if(!rows||!total)return;
-    rows.innerHTML=cart.length?cart.map((x,i)=>{const p=product(x.id);if(!p)return"";return '<div class="cart-line"><div class="cart-line-head"><img src="'+esc(img(p))+'" alt=""><div><b>'+esc(p.name)+'</b><strong>'+money(p.price*x.quantity)+'</strong></div><button data-remove="'+i+'" aria-label="حذف">×</button></div><div class="cart-qty"><button data-qty="-1" data-index="'+i+'">−</button><span>'+x.quantity+'</span><button data-qty="1" data-index="'+i+'">+</button></div><label>بيانات التسليم المطلوبة ('+esc(methodLabel(p.delivery_method))+')<input data-delivery="'+i+'" value="'+esc(x.delivery_data||"")+'" placeholder="أدخل البيانات المطلوبة"></label></div>';}).join(""):'<div class="empty-state">سلة المشتريات فارغة. ابدأ التسوق الآن.</div>';
+    rows.innerHTML=cart.length?cart.map((x,i)=>{
+      const p=product(x.id);if(!p)return"";
+      let summary=x.delivery_data||"",account=isAccountMethod(p.delivery_method);
+      if(account){try{const d=JSON.parse(summary);summary=[d.platform,d.email,d.contact_phone].filter(Boolean).join(" · ");}catch{}}
+      const readonly=account?' readonly aria-label="بيانات الحساب"':"";
+      return '<div class="cart-line"><div class="cart-line-head"><img src="'+esc(img(p))+'" alt=""><div><b>'+esc(p.name)+'</b><strong>'+money(p.price*x.quantity)+'</strong></div><button data-remove="'+i+'" aria-label="حذف">×</button></div><div class="cart-qty"><button data-qty="-1" data-index="'+i+'">−</button><span>'+x.quantity+'</span><button data-qty="1" data-index="'+i+'">+</button></div><label>بيانات التسليم ('+esc(methodLabel(p.delivery_method))+')<input data-delivery="'+i+'" value="'+esc(summary)+'"'+readonly+' placeholder="أدخل البيانات المطلوبة"></label></div>';
+    }).join(""):'<div class="empty-state">سلة المشتريات فارغة. ابدأ التسوق الآن.</div>';
     total.textContent=money(cart.reduce((n,x)=>n+(product(x.id)?.price||0)*x.quantity,0));
     rows.querySelectorAll("[data-qty]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.index);cart[i].quantity=Math.max(1,cart[i].quantity+Number(b.dataset.qty));saveCart();});
     rows.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart.splice(Number(b.dataset.remove),1);saveCart();});
-    rows.querySelectorAll("[data-delivery]").forEach(el=>el.onchange=()=>{cart[Number(el.dataset.delivery)].delivery_data=el.value.trim();saveCart();});
+    rows.querySelectorAll("[data-delivery]").forEach(el=>{if(!el.readOnly)el.onchange=()=>{cart[Number(el.dataset.delivery)].delivery_data=el.value.trim();saveCart();};});
   }
   function setupModals(){
     document.querySelectorAll("[data-open-cart]").forEach(b=>b.addEventListener("click",()=>{$("cartModal")?.classList.add("open");refreshBalanceLabel();}));
     document.querySelectorAll("[data-close-modal]").forEach(b=>b.addEventListener("click",()=>{b.closest(".modal-backdrop")?.classList.remove("open");}));
     document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open");}));
     $("detailAddButton")?.addEventListener("click",()=>{
-      const qty=Math.max(1,Math.min(99,Number($("detailQuantity").value)||1)),data=$("detailDelivery").value.trim(),note=$("detailNote").value.trim();
-      if(!data&&activeProduct.delivery_method!=="redeem_code"&&activeProduct.delivery_method!=="auto"){setMsg($("detailMessage"),"أدخل بيانات التسليم المطلوبة قبل الإضافة.",true);return;}
+      const qty=Math.max(1,Math.min(99,Number($("detailQuantity").value)||1)),note=$("detailNote").value.trim();
+      let data="";
+      if(isAccountMethod(activeProduct.delivery_method)){
+        const platform=$("detailDeliveryFields").dataset.platform||"";
+        const email=$("accountEmail")?.value.trim()||"",password=$("accountPassword")?.value||"",contact=$("accountContact")?.value.trim()||"";
+        if(!email||!password||!contact){setMsg($("detailMessage"),"أكمل نوع الحساب وبيانات الدخول ورقم التواصل.",true);return;}
+        data=JSON.stringify({account_type:"account",platform,email,password,contact_phone:contact});
+      }else if(activeProduct.delivery_method==="player_id"){
+        const player_id=$("playerIdInput")?.value.trim()||"",contact_phone=$("accountContact")?.value.trim()||"";
+        if(!player_id||!contact_phone){setMsg($("detailMessage"),"أدخل Player ID ورقم هاتف التواصل.",true);return;}
+        data=JSON.stringify({account_type:"player_id",player_id,contact_phone});
+      }else{
+        data=$("detailDelivery")?.value.trim()||"";
+        if(!data&&activeProduct.delivery_method!=="redeem_code"&&activeProduct.delivery_method!=="auto"){setMsg($("detailMessage"),"أدخل بيانات التسليم المطلوبة قبل الإضافة.",true);return;}
+      }
       addToCart(activeProduct.id,qty,data,note);$("productModal").classList.remove("open");$("cartModal")?.classList.add("open");
     });
     document.addEventListener("click",e=>{const b=e.target.closest("[data-details]");if(b){e.preventDefault();openProduct(b.dataset.details);}});
@@ -139,6 +177,7 @@ import { supabase } from "./supabase-config.js";
     try{
       const balance=await getBalance(),needed=cart.reduce((n,x)=>n+(product(x.id)?.price||0)*x.quantity,0);
       if(balance<needed){setMsg(msg,"رصيدك غير كافٍ. رصيدك "+money(balance)+" والمطلوب "+money(needed)+". اشحن محفظتك أولاً.",true);return;}
+      for(const row of cart){const p=product(row.id);if(isAccountMethod(p?.delivery_method)){let d={};try{d=JSON.parse(row.delivery_data||"{}");}catch{}if(!d.password){const password=prompt("أدخل كلمة مرور الشحن للمنتج: "+p.name);if(password===null)return;if(!password.trim()){setMsg(msg,"كلمة المرور مطلوبة لإكمال الشحن عبر الحساب.",true);return;}d.password=password;row.delivery_data=JSON.stringify(d);}}}
       const missing=cart.find(x=>!x.delivery_data&& !["auto","redeem_code"].includes(product(x.id)?.delivery_method));
       if(missing){setMsg(msg,"أكمل بيانات التسليم لكل منتج في السلة.",true);return;}
       button.disabled=true;button.textContent="جارٍ تأكيد الطلب...";

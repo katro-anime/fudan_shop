@@ -158,32 +158,66 @@ import { supabase } from "./supabase-config.js";
     }catch(e){setMsg(msg,"تعذر إكمال الشراء: "+e.message,true);}
     finally{button.disabled=false;button.textContent="تأكيد الشراء من المحفظة";}
   }
+  function renderPaymentMethods(accounts){
+    const grid=$("paymentMethodsGrid");if(!grid)return;
+    if(!accounts.length){grid.innerHTML='<div class="empty-state payment-empty">لا توجد وسائل دفع مفعّلة حالياً. يرجى التواصل مع الدعم الفني.</div>';return;}
+    grid.innerHTML=accounts.map((a,i)=>'<article class="payment-method-card" data-payment-card="'+esc(a.id)+'"><div class="payment-method-top"><span class="payment-provider">'+esc(a.provider||"وسيلة دفع")+'</span><span class="payment-method-mark">'+(i+1)+'</span></div><div class="payment-account-owner">'+esc(a.account_name||"اسم صاحب الحساب غير محدد")+'</div><div class="payment-number-label">رقم الحساب / المحفظة</div><div class="payment-account-number" dir="ltr">'+esc(a.account_number||"لم يضف رقم الحساب")+'</div><div class="payment-card-actions"><button type="button" class="payment-copy-btn" data-copy-payment="'+esc(a.id)+'">نسخ الرقم</button><button type="button" class="payment-use-btn" data-use-payment="'+esc(a.id)+'">استخدم هذه الوسيلة</button></div>'+(a.instructions?'<p class="payment-instructions">'+esc(a.instructions)+'</p>':"")+(Number(a.fee_percent)>0?'<small class="payment-fee">رسوم الخدمة: '+esc(a.fee_percent)+'%</small>':"")+'</article>').join("");
+  }
+  function selectPaymentAccount(accountId){
+    const account=window.FUDAN_PAYMENT_ACCOUNTS.find(a=>String(a.id)===String(accountId));
+    if(!account)return;
+    $("paymentAccount").value=account.id;
+    document.querySelectorAll(".payment-method-card").forEach(card=>card.classList.toggle("selected",card.dataset.paymentCard===String(account.id)));
+    $("paymentDetails").innerHTML='<b>'+esc(account.provider)+' · '+esc(account.account_name)+'</b><span>رقم التحويل: <strong dir="ltr">'+esc(account.account_number)+'</strong></span>'+(account.instructions?'<small>'+esc(account.instructions)+'</small>':"")+(Number(account.fee_percent)>0?'<small>رسوم إضافية: '+esc(account.fee_percent)+'%</small>':"");
+  }
   async function initTopup(){
     const form=$("topupForm");if(!form)return;
-    const {data:{session}}=await supabase.auth.getSession();
+    const {data:{session},error:sessionError}=await supabase.auth.getSession();
+    if(sessionError)throw sessionError;
     if(!session){location.href="login.html?next=mobile-topup.html";return;}
-    const {data,error}=await supabase.from("payment_accounts").select("id,provider,account_name,account_number,instructions,fee_percent").eq("active",true).order("sort_order");
-    if(error)throw error;
+    const {data,error}=await supabase.from("payment_accounts").select("id,provider,account_name,account_number,instructions,fee_percent,active,sort_order").eq("active",true).order("sort_order",{ascending:true});
+    if(error)throw new Error("تعذر تحميل أرقام المحافظ. تحقق من صلاحية قراءة حسابات الدفع في قاعدة البيانات: "+error.message);
     window.FUDAN_PAYMENT_ACCOUNTS=data||[];
-    $("paymentAccount").innerHTML='<option value="">اختر طريقة الدفع</option>'+window.FUDAN_PAYMENT_ACCOUNTS.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.provider)+' — '+esc(a.account_name)+'</option>').join("");
-    $("paymentAccount").addEventListener("change",()=>{const a=window.FUDAN_PAYMENT_ACCOUNTS.find(x=>x.id===$("paymentAccount").value);$("paymentDetails").innerHTML=a?'<b>'+esc(a.provider)+' · '+esc(a.account_name)+'</b><br><strong dir="ltr">'+esc(a.account_number)+'</strong><br>'+esc(a.instructions||"حوّل المبلغ ثم أرسل رقم العملية.")+(Number(a.fee_percent)>0?'<br>الرسوم: '+esc(a.fee_percent)+'%':""):"";});
+    $("paymentAccount").innerHTML='<option value="">اختر وسيلة الدفع من البطاقات أعلاه</option>'+window.FUDAN_PAYMENT_ACCOUNTS.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.provider)+' — '+esc(a.account_name)+'</option>').join("");
+    renderPaymentMethods(window.FUDAN_PAYMENT_ACCOUNTS);
+    $("paymentMethodsGrid")?.addEventListener("click",async e=>{
+      const copy=e.target.closest("[data-copy-payment]");
+      if(copy){
+        const a=window.FUDAN_PAYMENT_ACCOUNTS.find(x=>String(x.id)===copy.dataset.copyPayment);if(!a)return;
+        try{await navigator.clipboard.writeText(String(a.account_number||""));copy.textContent="تم النسخ ✓";setTimeout(()=>copy.textContent="نسخ الرقم",1800);}
+        catch{const temp=document.createElement("textarea");temp.value=String(a.account_number||"");document.body.appendChild(temp);temp.select();document.execCommand("copy");temp.remove();copy.textContent="تم النسخ ✓";setTimeout(()=>copy.textContent="نسخ الرقم",1800);}
+        return;
+      }
+      const use=e.target.closest("[data-use-payment]");
+      if(use)selectPaymentAccount(use.dataset.usePayment);
+    });
+    $("paymentAccount").addEventListener("change",()=>selectPaymentAccount($("paymentAccount").value));
     form.addEventListener("submit",async e=>{
-      e.preventDefault();const account=window.FUDAN_PAYMENT_ACCOUNTS.find(a=>a.id===$("paymentAccount").value);
+      e.preventDefault();
+      const submit=$("topupSubmit"),account=window.FUDAN_PAYMENT_ACCOUNTS.find(a=>String(a.id)===$("paymentAccount").value);
       const amount=Number($("topupAmount").value),reference=$("paymentReference").value.trim();
-      if(!account||amount<=0||!reference){setMsg($("topupMessage"),"أكمل المبلغ وطريقة الدفع ورقم العملية.",true);return;}
-      const {data:{session:current}}=await supabase.auth.getSession();
-      const fee=Number((amount*Number(account.fee_percent||0)/100).toFixed(2));
-      const {error}=await supabase.from("topup_requests").insert({user_id:current.user.id,payment_account_id:account.id,provider:account.provider,amount,fee,reference_number:reference,customer_note:$("topupNote").value.trim(),status:"pending"});
-      if(error){setMsg($("topupMessage"),error.message,true);return;}
-      form.reset();$("paymentDetails").textContent="";setMsg($("topupMessage"),"وصل طلبك بنجاح. سيضاف الرصيد بعد مراجعة الإدارة.");
+      if(!account||amount<=0||!reference){setMsg($("topupMessage"),"اختر وسيلة الدفع وأدخل مبلغاً صحيحاً ورقم العملية.",true);return;}
+      submit.disabled=true;submit.textContent="جارٍ إرسال طلبك...";
+      try{
+        const {data:{session:current},error:authError}=await supabase.auth.getSession();if(authError)throw authError;
+        if(!current){location.href="login.html?next=mobile-topup.html";return;}
+        const fee=Number((amount*Number(account.fee_percent||0)/100).toFixed(2));
+        const {error:insertError}=await supabase.from("topup_requests").insert({user_id:current.user.id,payment_account_id:account.id,provider:account.provider,amount,fee,reference_number:reference,customer_note:$("topupNote").value.trim(),status:"pending"});
+        if(insertError)throw insertError;
+        form.reset();$("paymentAccount").value=account.id;selectPaymentAccount(account.id);
+        setMsg($("topupMessage"),"تم استلام طلب الشحن بنجاح. سيظهر في محفظتك بحالة قيد المراجعة، ويضاف الرصيد بعد اعتماد التحويل.");
+        $("topupMessage").scrollIntoView({behavior:"smooth",block:"center"});
+      }catch(err){setMsg($("topupMessage"),"تعذر إرسال الطلب: "+err.message,true);}
+      finally{submit.disabled=false;submit.textContent="إرسال طلب الشحن";}
     });
   }
   async function init(){
-    await loadProducts();
-    if(document.body.dataset.page==="home")renderHome();
-    if(document.body.dataset.page==="service")renderService();
-    if(document.body.dataset.page==="topup")await initTopup();
+    const page=document.body.dataset.page;
+    if(page==="home"||page==="service")await loadProducts();
+    if(page==="home")renderHome();
+    if(page==="service")renderService();
+    if(page==="topup")await initTopup();
     setupModals();
   }
-  init().catch(e=>{console.error(e);const el=$("productsGrid")||$("gameServices")||$("topupMessage");if(el)setMsg(el,"تعذر تحميل المتجر: "+e.message,true);});
+  init().catch(e=>{console.error(e);const el=document.body.dataset.page==="topup"?$("topupMessage"):($("productsGrid")||$("gameServices"));if(el)setMsg(el,document.body.dataset.page==="topup"?e.message:"تعذر تحميل المتجر: "+e.message,true);});
 })();

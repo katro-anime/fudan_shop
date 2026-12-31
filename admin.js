@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(v||0))+" ج.س";
 const status=(m,bad=false)=>{const n=$("adminStatus");n.textContent=m;n.style.color=bad?"#b42318":"#17633a";};
-let products=[],orders=[],topups=[],paymentAccounts=[],stocks=[],codes=[];
+let products=[],orders=[],topups=[],paymentAccounts=[],stocks=[],codes=[],customers=[],wallets=[];
 const services=window.FUDAN_CATALOG.services;
 async function guard(){
  const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;
@@ -18,7 +18,7 @@ function fillSelects(){
  $("stockProduct").innerHTML=opts;$("codeProduct").innerHTML=opts;
 }
 async function load(){
- const [p,o,t,a,s,c]=await Promise.all([
+ const [p,o,t,a,s,c,u,w]=await Promise.all([
   supabase.from("products").select("*").order("name"),
   supabase.from("orders").select("*").order("created_at",{ascending:false}).limit(100),
   supabase.from("topup_requests").select("*").order("created_at",{ascending:false}).limit(100),
@@ -26,16 +26,20 @@ async function load(){
   supabase.from("inventory_stock").select("*"),
   supabase.from("inventory_codes").select("*").order("id",{ascending:false}).limit(300)
  ]);
- for(const x of [p,o,t,a,s,c])if(x.error)throw x.error;
- products=p.data||[];orders=o.data||[];topups=t.data||[];paymentAccounts=a.data||[];stocks=s.data||[];codes=c.data||[];
- $("statProducts").textContent=products.length;$("statOrders").textContent=orders.length;$("statTopups").textContent=topups.filter(x=>x.status==="pending").length;
- fillSelects();renderProducts();renderOrders();renderTopups();renderPayments();renderStock();renderCodes();
+ for(const x of [p,o,t,a,s,c,u,w])if(x.error)throw x.error;
+ products=p.data||[];orders=o.data||[];topups=t.data||[];paymentAccounts=a.data||[];stocks=s.data||[];codes=c.data||[];customers=u.data||[];wallets=w.data||[];
+ $("statProducts").textContent=products.length;$("statOrders").textContent=orders.length;$("statTopups").textContent=topups.filter(x=>x.status==="pending").length;$("statUsers").textContent=customers.length;$("statWallets").textContent=money(wallets.reduce((n,x)=>n+Number(x.balance||0),0));
+ fillSelects();renderProducts();renderOrders();renderTopups();renderPayments();renderStock();renderCodes();renderCustomers();
+}
+function renderCustomers(){
+ const balances=new Map(wallets.map(w=>[w.user_id,Number(w.balance||0)]));
+ $("adminCustomers").innerHTML=customers.map(c=>'<tr><td>'+esc(c.full_name||c.id)+'</td><td>'+esc(c.phone||"—")+'</td><td>'+esc(c.wallet_number||"—")+'</td><td>'+money(balances.get(c.id)||0)+'</td><td>'+esc(c.role||"customer")+'</td></tr>').join("")||'<tr><td colspan="5">لا يوجد عملاء بعد.</td></tr>';
 }
 function renderProducts(){
  $("adminProducts").innerHTML=products.map(p=>'<tr><td>'+esc(p.name)+'<br><small>'+esc(p.game_key||p.category)+'</small></td><td>'+money(p.price)+'</td><td>'+(p.active?"نشط":"مخفي")+'</td><td><div class="admin-row-actions"><button data-edit-product="'+esc(p.id)+'">تعديل</button><button data-toggle-product="'+esc(p.id)+'">'+(p.active?"إخفاء":"تفعيل")+'</button></div></td></tr>').join("")||'<tr><td colspan="4">لا توجد منتجات.</td></tr>';
 }
 function renderOrders(){
- $("adminOrders").innerHTML=orders.map(o=>'<tr><td>'+esc(o.order_number||String(o.id).slice(0,8))+'</td><td>'+esc(o.user_id)+'</td><td>'+money(o.total)+'</td><td>'+esc(o.status)+'</td><td><div class="admin-row-actions">'+(o.status!=="completed"?'<button data-complete-order="'+esc(o.id)+'">إكمال</button>':'')+(!["cancelled","admin_cancelled","completed"].includes(o.status)?'<button data-cancel-order="'+esc(o.id)+'">إلغاء</button>':'')+'</div></td></tr>').join("")||'<tr><td colspan="5">لا توجد طلبات.</td></tr>';
+ $("adminOrders").innerHTML=orders.map(o=>'<tr><td>'+esc(o.order_number||String(o.id).slice(0,8))+'</td><td>'+esc(customers.find(c=>c.id===o.user_id)?.full_name||o.user_id)+'</td><td>'+money(o.total)+'</td><td>'+esc(o.status)+'</td><td><div class="admin-row-actions">'+(o.status!=="completed"?'<button data-complete-order="'+esc(o.id)+'">إكمال</button>':'')+(!["cancelled","admin_cancelled","completed"].includes(o.status)?'<button data-cancel-order="'+esc(o.id)+'">إلغاء</button>':'')+'</div></td></tr>').join("")||'<tr><td colspan="5">لا توجد طلبات.</td></tr>';
 }
 function renderTopups(){
  $("adminTopups").innerHTML=topups.map(t=>'<tr><td>'+esc(t.user_id)+'</td><td>'+money(t.amount)+'</td><td>'+esc(t.provider)+'</td><td>'+esc(t.reference_number)+'</td><td>'+esc(t.status)+'</td><td><div class="admin-row-actions">'+(t.status==="pending"?'<button data-approve-topup="'+esc(t.id)+'">اعتماد</button><button data-reject-topup="'+esc(t.id)+'">رفض</button>':'—')+'</div></td></tr>').join("")||'<tr><td colspan="6">لا توجد طلبات شحن.</td></tr>';

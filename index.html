@@ -1,94 +1,46 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1677e8">
-  <meta name="description" content="FUDAN SHOP - متجر سوداني لشحن الألعاب والبطاقات والخدمات الرقمية بالجنيه السوداني.">
-  <title>FUDAN SHOP | شحن ألعاب وخدمات رقمية</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#168bff">
+<meta name="description" content="FUDAN SHOP متجر سوداني لشحن الألعاب والبطاقات والاشتراكات الرقمية.">
+<title>FUDAN SHOP | المتجر</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
-  <header class="site-header">
-    <div class="header-row container">
-      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
-      <a class="brand" href="index.html"><span>FUDAN <b>SHOP</b></span></a>
-      <a class="header-contact" href="login.html">حسابي / دخول</a>
-    </div>
-    <div class="container search-container"><label class="search-box"><span>⌕</span><input id="serviceSearch" type="search" placeholder="ابحث عن لعبة أو خدمة..." aria-label="البحث عن خدمة"></label></div>
-  </header>
-
-  <div class="menu-backdrop" id="menuBackdrop"></div>
-  <aside class="side-menu" id="sideMenu">
-    <div class="menu-heading"><strong>القائمة</strong><button id="menuClose" aria-label="إغلاق القائمة">×</button></div>
-    <a href="index.html">الرئيسية <span>‹</span></a>
-    <a href="#games">شحن الألعاب <span>‹</span></a>
-    <a href="#digital">البطاقات والاشتراكات <span>‹</span></a>
-    <a href="mobile-topup.html">شحن الرصيد <span>‹</span></a>
-    <a href="login.html">حسابي وتسجيل الدخول <span>‹</span></a>
-    <a href="contact.html">تواصل معنا <span>‹</span></a>
-  </aside>
-
-  <main class="container home-main">
-    <section class="hero-banner">
-      <div class="hero-copy">
-        <span class="hero-kicker">متجرك الرقمي السوداني</span>
-        <h1>اختيارك الصح<br><em>يبدأ من هنا</em></h1>
-        <p>شحن ألعاب، بطاقات رقمية وخدمات إلكترونية — اطلب بسهولة بالجنيه السوداني.</p>
-        <a class="hero-cta" href="#games">ابدأ التسوق <span>←</span></a>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-glow"></div>
-        <div class="hero-chip chip-fire"><img src="assets/free_fire.png" alt=""><b>FREE<br>FIRE</b></div>
-        <div class="hero-chip chip-pubg"><img src="assets/pubg_mobile.png" alt=""><b>PUBG<br>MOBILE</b></div>
-        <div class="hero-chip chip-football"><img src="assets/efootball.png" alt=""><b>eFOOTBALL</b></div>
-        <div class="hero-chip chip-mobile"><img src="assets/mobileleg.jpg" alt=""><b>MOBILE<br>LEGENDS</b></div>
-      </div>
-      <div class="hero-dots"><i></i><i></i><i></i></div>
-    </section>
-
-    <section class="trust-row">
-      <div><span>⚡</span><b>طلب سهل وسريع</b></div><div><span>🇸🇩</span><b>أسعار بالجنيه السوداني</b></div><div><span>💬</span><b>خدمة عبر واتساب</b></div>
-    </section>
-
-    <div class="catalog-notice">الأسعار المعروضة استرشادية وقابلة للتحديث. أكّد السعر والتوفر عبر واتساب قبل إتمام الطلب.</div>
-    <section class="section-block" id="games">
-      <div class="section-heading"><div><span class="heading-mark"></span><h2>شحن الألعاب</h2></div><small>اكتشف الألعاب ←</small></div>
-      <div class="category-rail" id="gameServices"></div>
-    </section>
-    <section class="section-block" id="digital">
-      <div class="section-heading"><div><span class="heading-mark"></span><h2>البطاقات الرقمية</h2></div><small>بطاقاتك المفضلة</small></div>
-      <div class="category-rail" id="cardServices"></div>
-    </section>
-    <section class="section-block">
-      <div class="section-heading"><div><span class="heading-mark"></span><h2>الاشتراكات والخدمات</h2></div><small>خدمات متنوعة</small></div>
-      <div class="category-rail" id="subscriptionServices"></div>
-    </section>
-    <section class="section-block">
-      <div class="section-heading"><div><span class="heading-mark"></span><h2>خدمات الاتصالات</h2></div><a class="section-link" href="mobile-topup.html">عرض الكل ←</a></div>
-      <div class="category-rail" id="telecomServices"></div>
-    </section>
-
-    <section class="order-callout">
-      <div class="callout-icon">💬</div><div><h2>جاهز تطلب؟</h2><p>أنشئ طلبك من المتجر وتابع حالته من حسابك.</p></div>
-      <a href="login.html">ابدأ التسوق <span>←</span></a>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-main">
-      <a class="brand" href="index.html"><span class="brand-icon">F</span><span>FUDAN <b>SHOP</b></span></a>
-      <p>وجهتك للشحن الرقمي والألعاب والخدمات الإلكترونية في السودان.</p>
-      <div class="footer-links"><a href="login.html">حسابي</a><a href="mobile-topup.html">شحن الرصيد</a><a href="contact.html">تواصل معنا</a><a href="account.html">طلباتي ومحفظتي</a></div>
-    </div>
-    <div class="container footer-bottom"><span>© 2026 FUDAN SHOP</span><span>الطلبات والمحفظة عبر حسابك</span></div>
-  </footer>
-
-  <nav class="bottom-nav" aria-label="التنقل">
-    <a class="active" href="index.html"><span>⌂</span>الرئيسية</a><a href="#games"><span>🎮</span>الألعاب</a><a href="mobile-topup.html"><span>📱</span>الرصيد</a><a href="contact.html"><span>☏</span>تواصل</a>
-  </nav>
-  <a class="floating-whatsapp" href="https://wa.me/249110292075" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">◉</a>
-  <script src="catalog.js"></script><script type="module" src="app.js"></script>
-</body>
-</html>
+<header class="shop-header">
+ <div class="shop-header-top container">
+  <button class="icon-button" id="menuToggle" aria-label="القائمة">☰</button>
+  <a class="brand" href="index.html">FUDAN <b>SHOP</b></a>
+  <a class="account-link" href="account.html">حسابي</a>
+ </div>
+ <div class="container search-wrap">
+  <label class="shop-search"><span>⌕</span><input id="serviceSearch" type="search" placeholder="اكتب اسم اللعبة أو المنتج ..."></label>
+  <div id="searchResults" class="search-results" hidden></div>
+ </div>
+ <div class="shop-nav container"><a class="active" href="index.html">الرئيسية</a><a href="game.html?group=all">المتجر</a><a href="wallet.html">المحفظة</a><a href="account.html">طلباتي</a><a href="contact.html">الدعم الفني</a></div>
+</header>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="side-menu" id="sideMenu"><div class="menu-heading"><b>القائمة</b><button id="menuClose">×</button></div><a href="index.html">الرئيسية</a><a href="game.html?group=all">كل المنتجات</a><a href="wallet.html">المحفظة وشحن الرصيد</a><a href="account.html">حسابي وطلباتي</a><a href="mobile-topup.html">شحن المحفظة</a><a href="contact.html">الدعم الفني</a></aside>
+<main class="container shop-main">
+ <section class="shop-hero"><div><span class="hero-tag">FUDAN SHOP · عالم الألعاب</span><h1>كل احتياجاتك الرقمية<br><em>في مكان واحد</em></h1><p>اشحن ألعابك، اشترِ بطاقاتك واشتراكاتك، وادفع بسهولة من محفظتك.</p><a href="#categories" class="hero-button">ابدأ التسوق ←</a></div><div class="hero-art"><img src="assets/free_fire.png" alt=""><img src="assets/pubg_mobile.png" alt=""><img src="assets/efootball.png" alt=""></div></section>
+ <div class="shop-benefits"><div>⚡ <b>تنفيذ سريع</b><small>تابع حالة طلبك</small></div><div>🔒 <b>شراء آمن</b><small>من محفظتك الخاصة</small></div><div>🇸🇩 <b>بالجنيه السوداني</b><small>طرق دفع محلية</small></div></div>
+ <section class="shop-section" id="categories"><div class="shop-section-title"><div><small>تصفح المتجر</small><h2>التصنيفات</h2></div><a href="game.html?group=all">كل التصنيفات ←</a></div>
+  <div class="category-scroll" id="gameServices"></div>
+  <div class="category-scroll" id="cardServices"></div>
+  <div class="category-scroll" id="subscriptionServices"></div>
+  <div class="category-scroll" id="telecomServices"></div>
+ </section>
+ <section class="shop-section"><div class="shop-section-title"><div><small>اختيارات العملاء</small><h2>الأكثر مبيعاً</h2></div><a href="game.html?group=all">عرض الكل ←</a></div><div class="shop-products-grid" id="featuredProducts"></div></section>
+ <section class="shop-section"><div class="shop-section-title"><div><small>اكتشف المزيد</small><h2>شحن الألعاب</h2></div><a href="game.html?group=games">عرض الكل ←</a></div><div class="shop-products-grid" id="products-games"></div></section>
+ <section class="shop-section"><div class="shop-section-title"><div><small>بطاقات رقمية</small><h2>بطاقات الألعاب والمتاجر</h2></div><a href="game.html?group=cards">عرض الكل ←</a></div><div class="shop-products-grid" id="products-cards"></div></section>
+ <section class="shop-section"><div class="shop-section-title"><div><small>خدمات رقمية</small><h2>الاشتراكات والتطبيقات</h2></div><a href="game.html?group=subscriptions">عرض الكل ←</a></div><div class="shop-products-grid" id="products-subscriptions"></div></section>
+ <section class="wallet-banner"><div><small>محفظتك في FUDAN</small><h2>اشحن رصيدك وتسوق براحتك</h2><p>تابع رصيدك وعملياتك وطلباتك من حساب واحد.</p></div><a href="wallet.html">افتح المحفظة ←</a></section>
+</main>
+<footer class="shop-footer"><div class="container"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><p>متجر سوداني لشحن الألعاب والبطاقات والاشتراكات والخدمات الرقمية.</p><div class="footer-links"><a href="index.html">الرئيسية</a><a href="game.html?group=all">المتجر</a><a href="wallet.html">المحفظة</a><a href="account.html">طلباتي</a><a href="contact.html">الدعم الفني</a></div><div class="footer-copy">© 2026 FUDAN SHOP — جميع الحقوق محفوظة</div></div></footer>
+<nav class="bottom-nav"><a class="active" href="index.html"><span>⌂</span>الرئيسية</a><a href="game.html?group=all"><span>▦</span>المتجر</a><a href="wallet.html"><span>◉</span>المحفظة</a><a href="account.html"><span>♙</span>حسابي</a></nav>
+<button class="cart-fab" data-open-cart>🛒 السلة <span class="cart-count" data-cart-count>0</span></button>
+<a class="floating-whatsapp" href="https://wa.me/249110292075" target="_blank" rel="noopener">◉</a>
+<div class="modal-backdrop" id="productModal"><section class="modal-box product-modal"><button class="modal-close modal-x" data-close-modal>×</button><img id="detailImage" alt=""><div><span class="product-category" id="detailMethod"></span><h2 id="detailName"></h2><p id="detailDescription"></p><strong class="detail-price" id="detailPrice"></strong><label>الكمية<input id="detailQuantity" type="number" min="1" max="99" value="1"></label><label>بيانات التسليم<input id="detailDelivery" placeholder="Player ID أو رقم الهاتف أو البريد"></label><label>ملاحظة<textarea id="detailNote" placeholder="اختياري"></textarea></label><p id="detailMessage" class="notice" hidden></p><button class="primary-button" id="detailAddButton">إضافة إلى السلة</button></div></section></div>
+<div class="modal-backdrop" id="cartModal"><section class="modal-box cart-modal"><div class="modal-head"><h2>سلة المشتريات</h2><button class="modal-close" data-close-modal>×</button></div><div id="cartRows"></div><div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ج.س</strong></div><div class="checkout-balance">رصيد محفظتك: <b id="checkoutBalance">جارٍ التحقق...</b> · <a href="wallet.html">شحن المحفظة</a></div><p id="checkoutMessage" class="notice" hidden></p><button class="primary-button" id="checkoutButton">إتمام الشراء من المحفظة</button></section></div>
+<script src="catalog.js"></script><script type="module" src="app.js"></script>
+</body></html>

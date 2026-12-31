@@ -65,10 +65,18 @@ import { supabase } from "./supabase-config.js";
     const s=service(key),heading=$("serviceTitle"),desc=$("serviceDescription"),grid=$("productsGrid");
     if(heading)heading.textContent=s?.name||groupName[group]||"متجر FUDAN SHOP";
     if(desc)desc.textContent=s?"اختر العرض المناسب، أدخل بيانات اللاعب، ثم أضفه إلى السلة.":"تصفح المنتجات واختر ما يناسبك.";
-    let list=products.filter(p=>s?p.game_key===s.key:(!group||group==="all"||groupOf(p)===group));
-    if(single)list=list.filter(p=>String(p.id)===single);
-    if(grid)grid.innerHTML=list.map(card).join("")||'<div class="empty-state">لا توجد باقات متاحة في هذا القسم حالياً.</div>';
-    if(single&&list[0])openProduct(list[0].id);
+    let active=s?s.group:(group||"all"),selected=s;
+    const filters=$("serviceFilters");
+    const groups=[["all","الكل"],["games","شحن الألعاب"],["cards","بطاقات الألعاب"],["subscriptions","الاشتراكات"],["telecom","خدمات أخرى"]];
+    const draw=()=>{
+      if(filters)filters.innerHTML=groups.map(([k,label])=>'<button class="'+(active===k?"active":"")+'" data-filter="'+k+'">'+label+'</button>').join("");
+      let list=products.filter(p=>selected?p.game_key===selected.key:(active==="all"||groupOf(p)===active));
+      if(single)list=list.filter(p=>String(p.id)===single);
+      if(grid)grid.innerHTML=list.map(card).join("")||'<div class="empty-state">لا توجد باقات متاحة في هذا القسم حالياً.</div>';
+    };
+    filters?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;active=b.dataset.filter;selected=null;draw();});
+    draw();
+    if(single){const p=product(single);if(p)openProduct(p.id);}
   }
   function openProduct(id){
     const p=product(id);if(!p)return;activeProduct=p;

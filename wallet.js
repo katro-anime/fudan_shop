@@ -21,13 +21,19 @@ async function loadWallet(){
  const {data:{session},error:sessionError}=await supabase.auth.getSession();
  if(sessionError)throw sessionError;
  if(!session){location.href="login.html?next=wallet.html";return;}
- const [wallet,topups,transactions]=await Promise.all([
+ const [wallet,profile,topups,transactions]=await Promise.all([
   supabase.from("wallets").select("balance").eq("user_id",session.user.id).maybeSingle(),
+  supabase.from("profiles").select("wallet_number").eq("id",session.user.id).maybeSingle(),
   supabase.from("topup_requests").select("id,provider,amount,fee,reference_number,status,created_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(30),
   supabase.from("wallet_transactions").select("*").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(50)
  ]);
- for(const result of [wallet,topups,transactions])if(result.error)throw result.error;
+ for(const result of [wallet,profile,topups,transactions])if(result.error)throw result.error;
  $("walletBalance").textContent=money(wallet.data?.balance||0);
+ const walletNumber=profile.data?.wallet_number;
+ const numberEl=$("walletNumber"),copyBtn=$("copyWalletNumber"),hint=$("walletNumberHint");
+ if(numberEl)numberEl.textContent=walletNumber!==null&&walletNumber!==undefined&&String(walletNumber).trim()!==""?String(walletNumber):"لم يُعيّن رقم المحفظة بعد";
+ if(copyBtn){copyBtn.disabled=walletNumber===null||walletNumber===undefined||String(walletNumber).trim()==="";copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(String(walletNumber));copyBtn.textContent="تم النسخ ✓";setTimeout(()=>copyBtn.textContent="نسخ الرقم",1600);}catch{if(hint)hint.textContent="تعذر النسخ تلقائياً، يمكنك تحديد الرقم ونسخه.";}};}
+ if(hint&&copyBtn.disabled)hint.textContent="لم يضف حسابك رقم محفظة بعد. تواصل مع الدعم لتحديث بيانات الحساب.";
  renderRows($("walletTransactions"),transactions.data||[],"transaction");
  renderRows($("walletTopups"),topups.data||[],"topup");
 }

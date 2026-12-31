@@ -73,7 +73,7 @@ import { supabase } from "./supabase-config.js";
     const groups=[["all","الكل"],["games","شحن الألعاب"],["cards","بطاقات الألعاب"],["subscriptions","الاشتراكات"],["telecom","خدمات أخرى"]];
     const draw=()=>{
       const groupButtons=selected?"":groups.map(([k,label])=>'<button class="'+(active===k?"active":"")+'" data-filter="'+k+'">'+label+'</button>').join("");
-      const gameModes=selected&&selected.group==="games"?'<div class="service-mode-switch"><div class="service-method-card '+(mode==="account"?"active":"")+'" data-mode="account" role="button" tabindex="0"><b>الشحن عبر الحساب</b><small>باقات الشحن باستخدام بيانات الحساب</small></div><div class="service-method-card '+(mode==="player_id"?"active":"")+'" data-mode="player_id" role="button" tabindex="0"><b>الشحن عبر ID</b><small>باقات الشحن باستخدام معرف اللاعب</small></div></div>':"";
+      const gameModes=selected&&selected.group==="games"?'<div class="service-cover-grid"><button type="button" class="service-cover-card account-cover" data-mode="account"><img src="'+esc(asset(selected.image))+'" alt=""><span class="service-cover-shade"></span><b>الشحن عبر الحساب</b><small>اضغط لعرض الخدمات والباقات</small></button><button type="button" class="service-cover-card id-cover" data-mode="player_id"><img src="'+esc(asset(selected.image))+'" alt=""><span class="service-cover-shade"></span><b>الشحن عبر ID</b><small>اضغط لعرض الخدمات والباقات</small></button></div>':"";
       if(filters)filters.innerHTML=groupButtons+gameModes;
       let list=products.filter(p=>selected?p.game_key===selected.key:(active==="all"||groupOf(p)===active));
       if(selected&&selected.group==="games"&&mode==="account")list=list.filter(p=>["account_only","account_credentials"].includes(p.delivery_method));

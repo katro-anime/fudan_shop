@@ -1,1 +1,46 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#168bff"><title>شحن المحفظة | FUDAN SHOP</title><link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body data-page="topup"><header class="shop-header"><div class="shop-header-top container"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><a class="account-link" href="wallet.html">محفظتي</a></div><div class="shop-nav container"><a href="index.html">الرئيسية</a><a href="game.html?group=all">المتجر</a><a class="active" href="wallet.html">المحفظة</a><a href="account.html">حسابي</a></div></header><main class="container shop-main"><div class="breadcrumbs"><a href="index.html">الرئيسية</a> / <a href="wallet.html">المحفظة</a> / شحن الرصيد</div><section class="shop-page-heading"><small>WALLET TOP UP</small><h1>شحن المحفظة</h1><p>حوّل المبلغ إلى حساب الدفع، ثم أرسل رقم العملية لمراجعة الطلب وإضافة الرصيد.</p></section><div class="notice">تأكد من اسم صاحب الحساب ورقم التحويل قبل الدفع. لا ترسل كلمة مرورك أو بيانات بطاقتك.</div><form class="form-card" id="topupForm"><label for="topupAmount">مبلغ الشحن بالجنيه السوداني</label><input id="topupAmount" type="number" min="1" step="1" required placeholder="مثال: 5000"><label for="paymentAccount">اختر وسيلة الدفع</label><select id="paymentAccount" required><option value="">جارٍ تحميل وسائل الدفع...</option></select><div id="paymentDetails" class="notice">ستظهر تفاصيل التحويل بعد اختيار وسيلة الدفع.</div><label for="paymentReference">رقم العملية / مرجع التحويل</label><input id="paymentReference" required maxlength="120" placeholder="أدخل رقم العملية"><label for="topupNote">ملاحظة (اختياري)</label><textarea id="topupNote" placeholder="أي تفاصيل تساعدنا في مراجعة التحويل"></textarea><button class="primary-button" type="submit">إرسال طلب الشحن</button><p id="topupMessage" class="notice" hidden></p></form><section class="account-card"><h2>بعد إرسال الطلب</h2><p class="muted-copy">سيظهر الطلب في صفحة المحفظة بحالة قيد المراجعة. تتم إضافة الرصيد بعد اعتماد التحويل من الإدارة.</p><a class="primary-button" href="wallet.html">العودة إلى المحفظة</a></section></main><footer class="shop-footer"><div class="container"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><div class="footer-links"><a href="index.html">الرئيسية</a><a href="wallet.html">المحفظة</a><a href="contact.html">الدعم الفني</a></div><div class="footer-copy">© 2026 FUDAN SHOP</div></div></footer><nav class="bottom-nav"><a href="index.html"><span>⌂</span>الرئيسية</a><a href="game.html?group=all"><span>▦</span>المتجر</a><a class="active" href="wallet.html"><span>◉</span>المحفظة</a><a href="account.html"><span>♙</span>حسابي</a></nav><script src="catalog.js"></script><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#168bff">
+<meta name="description" content="اشحن محفظتك في FUDAN SHOP عبر وسائل الدفع المحلية وتابع حالة طلبك.">
+<title>شحن المحفظة | FUDAN SHOP</title>
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="topup">
+<header class="shop-header">
+ <div class="shop-header-top container"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><a class="account-link" href="account.html">حسابي</a></div>
+ <div class="shop-nav container"><a href="index.html">الرئيسية</a><a href="game.html?group=all">المتجر</a><a class="active" href="wallet.html">المحفظة</a><a href="orders.html">طلباتي</a></div>
+</header>
+<main class="container shop-main topup-page">
+ <div class="breadcrumbs"><a href="index.html">الرئيسية</a> / <a href="wallet.html">المحفظة</a> / شحن الرصيد</div>
+ <section class="topup-intro"><div><small>FUDAN WALLET · TOP UP</small><h1>اشحن محفظتك</h1><p>اختر وسيلة الدفع المناسبة، حوّل المبلغ إلى رقم الحساب الظاهر، ثم أرسل رقم العملية لتأكيد الشحن.</p></div><div class="topup-intro-icon">↗</div></section>
+ <section class="topup-method-section">
+  <div class="shop-section-title"><div><small>طرق الدفع المتاحة</small><h2>اختر وسيلة التحويل</h2></div><span class="secure-note">دفع محلي آمن</span></div>
+  <div id="paymentMethodsGrid" class="payment-methods-grid"><div class="empty-state">جارٍ تحميل وسائل الدفع...</div></div>
+ </section>
+ <form class="form-card topup-form" id="topupForm">
+  <div class="form-card-heading"><small>خطوة أخيرة</small><h2>إرسال إثبات التحويل</h2><p>بعد التحويل اكتب المبلغ ورقم العملية كما يظهر في تطبيق الدفع.</p></div>
+  <label for="topupAmount">مبلغ الشحن بالجنيه السوداني</label><input id="topupAmount" type="number" min="1" step="1" required placeholder="مثال: 5000">
+  <label for="paymentAccount">وسيلة الدفع المختارة</label><select id="paymentAccount" required><option value="">اختر وسيلة الدفع من البطاقات أعلاه</option></select>
+  <div id="paymentDetails" class="payment-selected-details"><span>لم تختر وسيلة دفع بعد.</span></div>
+  <label for="paymentReference">رقم العملية / مرجع التحويل</label><input id="paymentReference" required maxlength="120" placeholder="أدخل رقم العملية أو مرجع التحويل">
+  <label for="topupNote">ملاحظة إضافية (اختياري)</label><textarea id="topupNote" maxlength="500" placeholder="مثلاً اسم صاحب التحويل أو أي تفاصيل إضافية"></textarea>
+  <button class="primary-button" id="topupSubmit" type="submit">إرسال طلب الشحن</button>
+  <p id="topupMessage" class="notice" role="status" hidden></p>
+ </form>
+ <section class="topup-steps account-card"><div class="shop-section-title"><div><small>كيف يتم الشحن؟</small><h2>خطوات إضافة الرصيد</h2></div></div><ol><li>اختر وسيلة الدفع واقرأ اسم صاحب الحساب ورقمه.</li><li>حوّل المبلغ المطلوب إلى الحساب الظاهر في البطاقة.</li><li>أدخل المبلغ ورقم العملية ثم أرسل الطلب.</li><li>تراجع الإدارة التحويل، وبعد اعتماده يضاف الرصيد تلقائياً لمحفظتك.</li></ol><p class="topup-warning">لا ترسل كلمة المرور أو رمز التحقق لأي شخص. لا يتم اعتماد الطلب قبل التحقق من التحويل.</p></section>
+</main>
+<footer class="shop-footer topup-footer">
+ <div class="container">
+  <div class="footer-main-grid">
+   <div class="footer-brand-block"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><p>متجرك للخدمات الرقمية وشحن الألعاب والبطاقات والاشتراكات. تسوّق بسهولة وتابع رصيدك وطلباتك من مكان واحد.</p></div>
+   <div class="footer-column"><h3>روابط المتجر</h3><a href="index.html">الرئيسية</a><a href="game.html?group=all">جميع المنتجات</a><a href="wallet.html">محفظتي</a><a href="orders.html">طلباتي</a></div>
+   <div class="footer-column"><h3>خدمة العملاء</h3><a href="mobile-topup.html">شحن المحفظة</a><a href="account.html">حسابي</a><a href="contact.html">الدعم الفني</a><span>نعمل على خدمتك ومتابعة طلباتك.</span></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FUDAN SHOP</span><span>جميع الحقوق محفوظة</span><a href="index.html">العودة إلى المتجر ↑</a></div>
+ </div>
+</footer>
+<nav class="bottom-nav"><a href="index.html"><span>⌂</span>الرئيسية</a><a href="game.html?group=all"><span>▦</span>المتجر</a><a class="active" href="wallet.html"><span>◉</span>المحفظة</a><a href="account.html"><span>♙</span>حسابي</a></nav>
+<script type="module" src="app.js"></script>
+</body></html>

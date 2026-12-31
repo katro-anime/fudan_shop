@@ -101,7 +101,7 @@ import { supabase } from "./supabase-config.js";
     $("detailImage").src=img(p);$("detailName").textContent=p.name;$("detailDescription").textContent=p.description||"خدمة رقمية من FUDAN SHOP.";
     $("detailPrice").textContent=money(p.price);$("detailMethod").textContent=methodLabel(p.delivery_method);
     $("detailQuantity").value=1;$("detailNote").value="";
-    const fields=$("detailDeliveryFields"),deliveryLabel=$("detailDelivery")?.closest("label");
+    const fields=$("detailDeliveryFields");
     if(fields){
       if(isAccountMethod(p.delivery_method)){
         fields.innerHTML='<div class="delivery-fields"><label>نوع الحساب</label><div class="platforms"><button type="button" class="platform-option active" data-platform="facebook">Facebook</button><button type="button" class="platform-option" data-platform="google">Google</button><button type="button" class="platform-option" data-platform="twitter">X / Twitter</button></div><label>البريد الإلكتروني أو رقم الهاتف<input id="accountEmail" type="text" autocomplete="username" placeholder="بيانات تسجيل الدخول"></label><label>كلمة مرور الحساب<input id="accountPassword" type="password" autocomplete="off" placeholder="أدخل كلمة المرور"></label><label>رقم هاتف للتواصل<input id="accountContact" type="tel" placeholder="رقم التواصل"></label></div>';
@@ -112,7 +112,6 @@ import { supabase } from "./supabase-config.js";
         fields.innerHTML='<label class="delivery-fields">'+esc(methodLabel(p.delivery_method))+'<input id="detailDelivery" placeholder="'+esc(methodLabel(p.delivery_method))+'"></label>';
       }
     }
-    if(deliveryLabel)deliveryLabel.hidden=true;
     $("productModal").classList.add("open");
   }
   function methodLabel(m){return ({player_id:"معرّف اللاعب / Player ID",phone:"رقم الهاتف",email:"البريد الإلكتروني",redeem_code:"البريد الإلكتروني لاستلام الكود",account_only:"الشحن عبر الحساب",account_credentials:"الشحن عبر الحساب",auto:"تسليم تلقائي"}[m]||"بيانات التسليم");}
@@ -128,9 +127,9 @@ import { supabase } from "./supabase-config.js";
     const rows=$("cartRows"),total=$("cartTotal");if(!rows||!total)return;
     rows.innerHTML=cart.length?cart.map((x,i)=>{
       const p=product(x.id);if(!p)return"";
-      let summary=x.delivery_data||"",account=isAccountMethod(p.delivery_method);
+      let summary=x.delivery_data||"",account=isAccountMethod(p.delivery_method),structured=account||p.delivery_method==="player_id";
       if(account){try{const d=JSON.parse(summary);summary=[d.platform,d.email,d.contact_phone].filter(Boolean).join(" · ");}catch{}}
-      const readonly=account?' readonly aria-label="بيانات الحساب"':"";
+      const readonly=structured?' readonly aria-label="بيانات التسليم"':"";
       return '<div class="cart-line"><div class="cart-line-head"><img src="'+esc(img(p))+'" alt=""><div><b>'+esc(p.name)+'</b><strong>'+money(p.price*x.quantity)+'</strong></div><button data-remove="'+i+'" aria-label="حذف">×</button></div><div class="cart-qty"><button data-qty="-1" data-index="'+i+'">−</button><span>'+x.quantity+'</span><button data-qty="1" data-index="'+i+'">+</button></div><label>بيانات التسليم ('+esc(methodLabel(p.delivery_method))+')<input data-delivery="'+i+'" value="'+esc(summary)+'"'+readonly+' placeholder="أدخل البيانات المطلوبة"></label></div>';
     }).join(""):'<div class="empty-state">سلة المشتريات فارغة. ابدأ التسوق الآن.</div>';
     total.textContent=money(cart.reduce((n,x)=>n+(product(x.id)?.price||0)*x.quantity,0));

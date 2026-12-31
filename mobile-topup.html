@@ -22,7 +22,7 @@
  <form class="form-card topup-form" id="topupForm">
   <div class="form-card-heading"><small>خطوة أخيرة</small><h2>إرسال إثبات التحويل</h2><p>بعد التحويل اكتب المبلغ ورقم العملية كما يظهر في تطبيق الدفع.</p></div>
   <label for="topupAmount">مبلغ الشحن بالجنيه السوداني</label><input id="topupAmount" type="number" min="1" step="1" required placeholder="مثال: 5000">
-  <label for="paymentAccount">وسيلة الدفع المختارة</label><select id="paymentAccount" required><option value="">اختر وسيلة الدفع من البطاقات أعلاه</option></select>
+  <select id="paymentAccount" class="visually-hidden" aria-label="وسيلة الدفع المختارة" required><option value="">اختر وسيلة الدفع من البطاقات أعلاه</option></select>
   <div id="paymentDetails" class="payment-selected-details"><span>لم تختر وسيلة دفع بعد.</span></div>
   <label for="paymentReference">رقم العملية / مرجع التحويل</label><input id="paymentReference" required maxlength="120" placeholder="أدخل رقم العملية أو مرجع التحويل">
   <label for="topupNote">ملاحظة إضافية (اختياري)</label><textarea id="topupNote" maxlength="500" placeholder="مثلاً اسم صاحب التحويل أو أي تفاصيل إضافية"></textarea>

@@ -79,7 +79,7 @@ import { supabase } from "./supabase-config.js";
       if(selected&&selected.group==="games"&&mode==="account")list=list.filter(p=>["account_only","account_credentials"].includes(p.delivery_method));
       if(selected&&selected.group==="games"&&mode==="player_id")list=list.filter(p=>p.delivery_method==="player_id");
       if(single)list=list.filter(p=>String(p.id)===single);
-      if(grid)grid.innerHTML=(selected&&selected.group==="games"?'<div class="gem-packages-heading">عدد الجواهر</div>'+list.map(gamePackageCard).join(""):list.map(card).join(""))||'<div class="empty-state">'+(selected&&selected.group==="games"?(mode==="account"?"لا توجد باقات شحن عبر الحساب لهذه اللعبة حالياً.":"لا توجد باقات شحن عبر ID لهذه اللعبة حالياً."):"لا توجد باقات متاحة في هذا القسم حالياً.")+'</div>';
+      if(grid){const empty='<div class="empty-state">'+(selected&&selected.group==="games"?(mode==="account"?"لا توجد باقات شحن عبر الحساب لهذه اللعبة حالياً.":"لا توجد باقات شحن عبر ID لهذه اللعبة حالياً."):"لا توجد باقات متاحة في هذا القسم حالياً.")+'</div>';grid.innerHTML=selected&&selected.group==="games"?(list.length?'<div class="gem-packages-heading">عدد الجواهر</div>'+list.map(gamePackageCard).join(""):empty):(list.map(card).join("")||empty);}
     };
     filters?.addEventListener("click",e=>{
       const modeButton=e.target.closest("[data-mode]");

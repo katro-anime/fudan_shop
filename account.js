@@ -1,42 +1,29 @@
-import { supabase } from "./supabase-config.js";
+import {supabase} from "./supabase-config.js";
 const $=id=>document.getElementById(id);
-const status=$("accountStatus"),content=$("accountContent");
 const money=v=>new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(v||0))+" ج.س";
-const safe=v=>String(v??"—");
-async function rows(target,items,kind){
- if(!items?.length){target.textContent=kind==="orders"?"لا توجد طلبات حتى الآن.":"لا توجد طلبات شحن.";return;}
- const chunks=[];
- for(const x of items){
-  const date=x.created_at?new Date(x.created_at).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"}):"";
-  const label=x.status||"قيد المراجعة";
-  const amount=money(kind==="orders"?(x.total??0):(x.amount??0));
-  let codes="";
-  if(kind==="orders"&&x.status==="completed"){
-   const {data,error}=await supabase.rpc("get_my_order_codes",{p_order_id:x.id});
-   if(!error&&data?.length)codes='<div class="notice">أكواد التسليم:<br>'+data.map(row=>'<code>'+safe(row.code)+'</code>').join("<br>")+'</div>';
-  }
-  chunks.push('<div class="account-card"><div class="account-row"><span>'+safe(date)+'<br><small>'+safe(label)+'</small></span><strong>'+amount+'</strong></div>'+codes+'</div>');
- }
- target.innerHTML=chunks.join("");
+const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const statusLabel=s=>({pending:"قيد المراجعة",processing:"قيد التنفيذ",completed:"مكتمل",rejected:"مرفوض",cancelled:"ملغي",admin_cancelled:"ملغي من الإدارة",approved:"تم الاعتماد"}[s]||s||"—");
+function renderRows(el,items,kind){
+ if(!items?.length){el.innerHTML='<div class="empty-state">'+(kind==="orders"?"لا توجد طلبات حتى الآن.":"لا توجد طلبات شحن.")+'</div>';return;}
+ el.innerHTML=items.map(x=>'<div class="wallet-history-row"><div><b>'+esc(kind==="orders"?(x.order_number||"طلب متجر"):(x.provider||"طلب شحن"))+'</b><small>'+esc(x.created_at?new Date(x.created_at).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"}):"")+' · '+esc(statusLabel(x.status))+'</small></div><strong>'+money(kind==="orders"?x.total:x.amount)+'</strong></div>').join("");
 }
 async function load(){
- const {data:{session},error:se}=await supabase.auth.getSession();
- if(se)throw se;if(!session){location.href="login.html";return;}
+ const {data:{session},error:ae}=await supabase.auth.getSession();if(ae)throw ae;if(!session){location.href="login.html?next=account.html";return;}
  const user=session.user;
- const [{data:profile,error:pe},{data:wallet,error:we},{data:orders,error:oe},{data:topups,error:te}]=await Promise.all([
-  supabase.from("profiles").select("full_name,phone,wallet_number,role").eq("id",user.id).maybeSingle(),
+ const [p,w,o,t]=await Promise.all([
+  supabase.from("profiles").select("full_name,phone,wallet_number").eq("id",user.id).maybeSingle(),
   supabase.from("wallets").select("balance").eq("user_id",user.id).maybeSingle(),
-  supabase.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30),
-  supabase.from("topup_requests").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(30)
+  supabase.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(5),
+  supabase.from("topup_requests").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(5)
  ]);
- if(pe)throw pe;if(we)throw we;if(oe)throw oe;if(te)throw te;
- $("accountName").textContent=profile?.full_name||user.user_metadata?.full_name||"عميل FUDAN";
+ for(const r of [p,w,o,t])if(r.error)throw r.error;
+ $("accountName").textContent=p.data?.full_name||user.user_metadata?.full_name||"عميل FUDAN";
  $("accountEmail").textContent=user.email||"";
- $("accountPhone").textContent=profile?.phone||user.user_metadata?.phone||"—";
- $("accountWalletNumber").textContent=profile?.wallet_number||"—";
- $("accountBalance").textContent=money(wallet?.balance);
- await rows($("accountOrders"),orders,"orders");await rows($("accountTopups"),topups,"topups");
- status.hidden=true;content.hidden=false;
+ $("accountPhone").textContent=p.data?.phone||user.user_metadata?.phone||"—";
+ $("accountWalletNumber").textContent=p.data?.wallet_number||"—";
+ $("accountBalance").textContent=money(w.data?.balance||0);
+ renderRows($("accountOrders"),o.data,"orders");renderRows($("accountTopups"),t.data,"topups");
+ $("accountStatus").hidden=true;$("accountContent").hidden=false;
 }
-$("logoutButton").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){status.hidden=false;status.textContent=error.message;return;}location.href="login.html";});
-load().catch(e=>{status.hidden=false;status.textContent="تعذر تحميل بيانات الحساب: "+e.message;});
+$("logoutButton")?.addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){$("accountStatus").hidden=false;$("accountStatus").textContent=error.message;return;}location.href="login.html";});
+load().catch(e=>{$("accountStatus").hidden=false;$("accountStatus").textContent="تعذر تحميل بيانات الحساب: "+e.message;});

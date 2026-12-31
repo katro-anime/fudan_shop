@@ -82,7 +82,8 @@ import { supabase } from "./supabase-config.js";
       if(grid){const empty='<div class="empty-state">'+(selected&&selected.group==="games"?(mode==="account"?"لا توجد باقات شحن عبر الحساب لهذه اللعبة حالياً.":"لا توجد باقات شحن عبر ID لهذه اللعبة حالياً."):"لا توجد باقات متاحة في هذا القسم حالياً.")+'</div>';grid.innerHTML=selected&&selected.group==="games"?(mode?(list.length?'<div class="gem-packages-heading">الباقات والأسعار</div>'+list.map(gamePackageCard).join(""):empty):'<div class="empty-state">اختر طريقة الشحن لعرض الباقات والأسعار.</div>'):(list.map(card).join("")||empty);}
     };
     filters?.addEventListener("click",e=>{
-      if(e.target.closest("[data-reset-mode]")){mode="";draw();return;}\n      const modeButton=e.target.closest("[data-mode]");
+      if(e.target.closest("[data-reset-mode]")){mode="";draw();return;}
+      const modeButton=e.target.closest("[data-mode]");
       if(modeButton){mode=modeButton.dataset.mode;draw();return;}
       const b=e.target.closest("[data-filter]");if(!b)return;
       active=b.dataset.filter;selected=null;mode="";draw();

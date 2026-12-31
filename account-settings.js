@@ -18,10 +18,8 @@ $("profileForm").addEventListener("submit",async e=>{
   const payload={full_name:$("fullName").value.trim(),phone:$("phone").value.trim(),wallet_number:$("walletNumber").value.trim()||null};
   const {data,error}=await supabase.from("profiles").update(payload).eq("id",user.id).select("id").maybeSingle();
   if(error)throw error;
-  if(!data)throw new Error("لم يتم العثور على سجل ملفك الشخصي أو أن سياسة RLS لا تسمح بتعديله. أرسل لي نتيجة سياسات جدول profiles لنضبطها بأمان.");
-  const {error:metaError}=await supabase.auth.updateUser({data:{full_name:payload.full_name,phone:payload.phone}});
-  if(metaError)console.warn("Profile saved; auth metadata sync failed",metaError);
-  msg("profileMessage","تم حفظ بياناتك وتحديثها بنجاح.");
+  if(!data)throw new Error("لم يتم العثور على سجل ملفك الشخصي أو أن سياسة RLS لا تسمح بتعديله.");
+  msg("profileMessage","تم حفظ بياناتك بنجاح.");
  }catch(x){msg("profileMessage","تعذر تحديث البيانات: "+x.message,true);}
  finally{b.disabled=false;b.textContent="حفظ وتحديث البيانات";}
 });

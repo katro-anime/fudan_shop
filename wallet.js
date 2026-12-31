@@ -1,22 +1,40 @@
 import {supabase} from "./supabase-config.js";
 const $=id=>document.getElementById(id);
-const money=v=>new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(v||0))+" ج.س";
-const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const statusText=s=>({pending:"قيد المراجعة",approved:"تم الاعتماد",rejected:"مرفوض",completed:"مكتمل",cancelled:"ملغي"}[s]||s||"—");
-function list(el,items,kind){
- if(!items?.length){el.innerHTML='<div class="empty-state">لا توجد عمليات حتى الآن.</div>';return;}
- el.innerHTML=items.map(x=>'<div class="wallet-history-row"><div><b>'+esc(kind==="topup"?(x.provider||"طلب شحن"):((x.description||x.type||x.transaction_type||"حركة محفظة")) )+'</b><small>'+esc(x.created_at?new Date(x.created_at).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"}):"")+' · '+esc(statusText(x.status))+'</small></div><strong class="'+(Number(x.amount)<0?"negative":"")+'">'+money(x.amount)+'</strong></div>').join("");
+const money=value=>new Intl.NumberFormat("en-US",{minimumFractionDigits:0,maximumFractionDigits:2}).format(Number(value)||0)+" ج.س";
+const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const statuses={pending:"قيد المراجعة",approved:"تم الاعتماد",rejected:"مرفوض",completed:"مكتمل",cancelled:"ملغي",admin_cancelled:"ملغي من الإدارة"};
+const date=value=>value?new Intl.DateTimeFormat("ar-SD",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value)):"—";
+function showMessage(message,isError=false){
+ const el=$("walletPageMessage");if(!el)return;
+ el.textContent=message;el.hidden=false;el.classList.toggle("is-error",isError);
 }
-async function load(){
- const {data:{session},error:authError}=await supabase.auth.getSession();if(authError)throw authError;
+function renderRows(element,items,type){
+ if(!items?.length){element.innerHTML='<div class="wallet-empty"><span>⌁</span><b>لا توجد عمليات حتى الآن</b><small>ستظهر هنا تفاصيل حركاتك عند استخدام المحفظة.</small></div>';return;}
+ element.innerHTML=items.map(item=>{
+  const amount=Number(item.amount)||0,positive=amount>0;
+  const title=type==="topup"?(item.provider||"طلب شحن المحفظة"):(item.description||item.type||item.transaction_type||"حركة محفظة");
+  const status=type==="topup"?(statuses[item.status]||item.status||"—"):"عملية مسجلة";
+  return '<article class="wallet-history-item"><span class="wallet-history-symbol '+(positive?"is-positive":"is-negative")+'">'+(positive?"＋":"−")+'</span><div class="wallet-history-info"><b>'+esc(title)+'</b><small>'+esc(date(item.created_at))+' · '+esc(status)+'</small>'+(item.reference_number?'<small>رقم العملية: <span dir="ltr">'+esc(item.reference_number)+'</span></small>':"")+'</div><strong class="wallet-amount '+(positive?"is-positive":"is-negative")+'" dir="ltr">'+(positive?"+":"")+money(amount)+'</strong></article>';
+ }).join("");
+}
+async function loadWallet(){
+ const {data:{session},error:sessionError}=await supabase.auth.getSession();
+ if(sessionError)throw sessionError;
  if(!session){location.href="login.html?next=wallet.html";return;}
- const [w,t,tx]=await Promise.all([
+ const [wallet,topups,transactions]=await Promise.all([
   supabase.from("wallets").select("balance").eq("user_id",session.user.id).maybeSingle(),
-  supabase.from("topup_requests").select("*").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(30),
+  supabase.from("topup_requests").select("id,provider,amount,fee,reference_number,status,created_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(30),
   supabase.from("wallet_transactions").select("*").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(50)
  ]);
- for(const r of [w,t,tx])if(r.error)throw r.error;
- $("walletBalance").textContent=money(w.data?.balance||0);
- list($("walletTransactions"),tx.data,"transaction");list($("walletTopups"),t.data,"topup");
+ for(const result of [wallet,topups,transactions])if(result.error)throw result.error;
+ $("walletBalance").textContent=money(wallet.data?.balance||0);
+ renderRows($("walletTransactions"),transactions.data||[],"transaction");
+ renderRows($("walletTopups"),topups.data||[],"topup");
 }
-load().catch(e=>{$("walletBalance").textContent="تعذر تحميل المحفظة";$("walletTransactions").textContent=e.message;});
+loadWallet().catch(error=>{
+ console.error("FUDAN wallet:",error);
+ $("walletBalance").textContent="تعذر تحميل الرصيد";
+ $("walletTransactions").innerHTML='<div class="wallet-empty"><b>تعذر تحميل حركات المحفظة</b><small>حدّث الصفحة، وإذا استمرت المشكلة تواصل مع الدعم.</small></div>';
+ $("walletTopups").innerHTML='<div class="wallet-empty"><b>تعذر تحميل طلبات الشحن</b><small>يرجى المحاولة مرة أخرى لاحقاً.</small></div>';
+ showMessage("حدث خطأ أثناء تحميل بيانات المحفظة. لم يتم إجراء أي تغيير على رصيدك.",true);
+});

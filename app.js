@@ -129,11 +129,21 @@ import { supabase } from "./supabase-config.js";
 
   function initTopup() {
     const form=$("topupForm");if(!form)return;
+    (async()=>{const {data,error}=await supabase.from("payment_accounts").select("id,provider,account_name,account_number,instructions,fee_percent").eq("active",true).order("sort_order");
+      if(error){setStatus($("topupMessage"),"تعذر تحميل حسابات الدفع: "+error.message,true);return;}
+      window.FUDAN_PAYMENT_ACCOUNTS=data||[];
+      $("paymentAccount").innerHTML='<option value="">اختر حساب التحويل</option>'+window.FUDAN_PAYMENT_ACCOUNTS.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.provider)+' — '+esc(a.account_name)+' ('+esc(a.account_number)+')'+(Number(a.fee_percent)>0?' — رسوم '+a.fee_percent+'%':'')+'</option>').join("");
+      $("paymentAccount").addEventListener("change",()=>{const a=window.FUDAN_PAYMENT_ACCOUNTS.find(x=>x.id===$("paymentAccount").value);$("paymentDetails").textContent=a?[a.account_name,a.account_number,a.instructions].filter(Boolean).join(" — "):"";});
+    })();
     form.addEventListener("submit",async e=>{
       e.preventDefault();const msg=$("topupMessage");
       const {data:{session}}=await supabase.auth.getSession();
       if(!session){location.href="login.html?next=topup";return;}
-      const payload={user_id:session.user.id,amount:Number($("topupAmount").value),payment_method:$("paymentMethod").value,sender_number:$("senderNumber").value.trim(),reference:$("paymentReference").value.trim(),status:"pending"};
+      const accountId=$("paymentAccount").value;
+      const account=window.FUDAN_PAYMENT_ACCOUNTS?.find(x=>x.id===accountId);
+      if(!account){setStatus(msg,"اختر حساب الدفع أولاً.",true);return;}
+      const amount=Number($("topupAmount").value),fee=Number((amount*Number(account.fee_percent||0)/100).toFixed(2));
+      const payload={user_id:session.user.id,payment_account_id:account.id,provider:account.provider,amount,fee,reference_number:$("paymentReference").value.trim(),customer_note:$("topupNote")?.value.trim()||"",status:"pending"};
       const {error}=await supabase.from("topup_requests").insert(payload);
       if(error){setStatus(msg,"تعذر إرسال طلب الشحن: "+error.message,true);return;}
       form.reset();setStatus(msg,"تم إرسال طلب الشحن بنجاح. سيظهر في حسابك بعد مراجعته من الإدارة.");

@@ -1,1 +1,69 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#168bff"><title>محفظتي | FUDAN SHOP</title><link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><header class="shop-header"><div class="shop-header-top container"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><a class="account-link" href="account.html">حسابي</a></div><div class="shop-nav container"><a href="index.html">الرئيسية</a><a href="game.html?group=all">المتجر</a><a class="active" href="wallet.html">المحفظة</a><a href="orders.html">طلباتي</a></div></header><main class="container shop-main wallet-page"><div class="breadcrumbs"><a href="index.html">الرئيسية</a> / محفظتي</div><section class="wallet-hero"><small>FUDAN WALLET</small><h1>محفظتي</h1><p>رصيدك وعملياتك المالية في مكان واحد.</p><div class="wallet-balance" id="walletBalance">جارٍ تحميل الرصيد...</div><div class="wallet-actions"><a href="mobile-topup.html">＋ شحن المحفظة</a><a href="orders.html">عرض طلباتي</a></div></section><section class="account-card"><div class="shop-section-title"><div><small>سجل العمليات</small><h2>حركة المحفظة</h2></div></div><div id="walletTransactions">جارٍ تحميل العمليات...</div></section><section class="account-card"><div class="shop-section-title"><div><small>التحويلات الواردة</small><h2>طلبات شحن المحفظة</h2></div></div><div id="walletTopups">جارٍ تحميل الطلبات...</div></section></main><footer class="shop-footer"><div class="container"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><div class="footer-links"><a href="index.html">الرئيسية</a><a href="account.html">حسابي</a><a href="contact.html">الدعم الفني</a></div><div class="footer-copy">© 2026 FUDAN SHOP</div></div></footer><nav class="bottom-nav"><a href="index.html"><span>⌂</span>الرئيسية</a><a href="game.html?group=all"><span>▦</span>المتجر</a><a class="active" href="wallet.html"><span>◉</span>المحفظة</a><a href="account.html"><span>♙</span>حسابي</a></nav><script type="module" src="wallet.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#168bff">
+<meta name="description" content="محفظتك في FUDAN SHOP: الرصيد وحركات المحفظة وطلبات الشحن.">
+<title>محفظتي | FUDAN SHOP</title>
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="shop-header">
+ <div class="shop-header-top container">
+  <button class="icon-button" id="walletMenuToggle" aria-label="القائمة">☰</button>
+  <a class="brand" href="index.html">FUDAN <b>SHOP</b></a>
+  <a class="account-link" href="account.html">حسابي</a>
+ </div>
+ <div class="shop-nav container">
+  <a href="index.html">الرئيسية</a><a href="game.html?group=all">المتجر</a>
+  <a class="active" href="wallet.html">المحفظة</a><a href="orders.html">طلباتي</a>
+ </div>
+</header>
+<main class="container shop-main fudan-wallet">
+ <div class="breadcrumbs"><a href="index.html">الرئيسية</a> / محفظتي</div>
+ <section class="wallet-overview">
+  <div class="wallet-overview-copy">
+   <span class="wallet-eyebrow">FUDAN SHOP · WALLET</span>
+   <h1>محفظتي</h1>
+   <p>تابع رصيدك وكل عمليات الإيداع والخصم من مكان واحد.</p>
+  </div>
+  <div class="wallet-balance-panel">
+   <span>الرصيد المتاح</span>
+   <strong id="walletBalance" dir="ltr">جارٍ تحميل الرصيد...</strong>
+   <small>الجنيه السوداني</small>
+  </div>
+  <div class="wallet-action-row">
+   <a class="wallet-primary-action" href="mobile-topup.html">＋ شحن المحفظة</a>
+   <a class="wallet-secondary-action" href="game.html?group=all">تصفح المنتجات</a>
+  </div>
+ </section>
+ <div id="walletPageMessage" class="wallet-page-message" role="status" hidden></div>
+ <section class="wallet-section-card">
+  <div class="wallet-section-heading"><div><small>ACCOUNT ACTIVITY</small><h2>حركة المحفظة</h2><p>عمليات الخصم والإضافة التي تمت على رصيدك.</p></div><span class="wallet-section-icon">↕</span></div>
+  <div id="walletTransactions" class="wallet-list"><div class="empty-state">جارٍ تحميل العمليات...</div></div>
+ </section>
+ <section class="wallet-section-card">
+  <div class="wallet-section-heading"><div><small>TOP UP REQUESTS</small><h2>طلبات شحن المحفظة</h2><p>تابع حالة طلبات الشحن التي أرسلتها.</p></div><span class="wallet-section-icon">＋</span></div>
+  <div id="walletTopups" class="wallet-list"><div class="empty-state">جارٍ تحميل الطلبات...</div></div>
+ </section>
+ <div class="wallet-help-note"><b>تحتاج إلى مساعدة؟</b><span>إذا واجهت مشكلة في رصيدك أو إحدى العمليات، تواصل مع الدعم الفني.</span><a href="contact.html">الدعم الفني ←</a></div>
+</main>
+<footer class="shop-footer">
+ <div class="container">
+  <a class="brand" href="index.html">FUDAN <b>SHOP</b></a>
+  <p>متجر للخدمات الرقمية وشحن الألعاب والبطاقات.</p>
+  <div class="footer-links"><a href="index.html">الرئيسية</a><a href="game.html?group=all">المتجر</a><a href="mobile-topup.html">شحن المحفظة</a><a href="contact.html">الدعم الفني</a></div>
+  <div class="footer-copy">© 2026 FUDAN SHOP — جميع الحقوق محفوظة</div>
+ </div>
+</footer>
+<nav class="bottom-nav">
+ <a href="index.html"><span>⌂</span>الرئيسية</a><a href="game.html?group=all"><span>▦</span>المتجر</a>
+ <a class="active" href="wallet.html"><span>◉</span>المحفظة</a><a href="account.html"><span>♙</span>حسابي</a>
+</nav>
+<script type="module" src="wallet.js"></script>
+</body></html>

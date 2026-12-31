@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1677e8">
+  <meta name="robots" content="noindex,nofollow"><title>إدارة الكتالوج التجريبي | FUDAN SHOP</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="admin">
+  <header class="site-header"><div class="header-row container"><a class="brand" href="index.html"><span class="brand-icon">F</span><span>FUDAN <b>SHOP</b></span></a><a class="header-contact" href="index.html">العودة للمتجر</a></div></header>
+  <main class="container admin-shell">
+    <div class="page-intro"><h1>إدارة كتالوج FUDAN SHOP</h1><p>تعديل محلي وتجريبي للمنتجات على هذا الجهاز فقط.</p></div>
+    <div class="admin-banner"><b>تنبيه:</b> لا توجد قاعدة بيانات أو تسجيل دخول. تعديلات هذه الصفحة محفوظة في متصفحك فقط ولا تظهر للزوار الآخرين. صدّر ملف JSON لتسليم تغييرات الأسعار والمنتجات ليتم تحديثها في نسخة الموقع العامة.</div>
+    <div class="admin-stat-row"><div class="admin-stat"><small>عدد المنتجات</small><strong id="adminProductCount">0</strong></div><div class="admin-stat"><small>العملة</small><strong>ج.س</strong></div><div class="admin-stat"><small>حفظ البيانات</small><strong>محلي فقط</strong></div></div>
+    <div class="admin-toolbar"><h2>المنتجات</h2><div><button class="small-button" id="newProduct">+ منتج</button><button class="small-button" id="exportCatalog">تصدير JSON</button><button class="small-button" id="resetCatalog">إعادة الأصل</button></div></div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>المنتج</th><th>الخدمة</th><th>السعر (ج.س)</th><th>إجراءات</th></tr></thead><tbody id="adminProducts"></tbody></table></div>
+    <form class="form-card" id="adminProductForm" hidden>
+      <h2 id="adminFormTitle">إضافة منتج</h2><input id="editProductId" type="hidden">
+      <label for="editName">اسم المنتج</label><input id="editName" required>
+      <label for="editService">الخدمة</label><select id="editService" required></select>
+      <label for="editPrice">السعر بالجنيه السوداني</label><input id="editPrice" type="number" min="1" step="1" required>
+      <label for="editDescription">الوصف</label><textarea id="editDescription"></textarea>
+      <button class="primary-button" type="submit">حفظ محليًا</button><button class="small-button" type="button" id="cancelEdit">إلغاء</button>
+    </form>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>FUDAN SHOP — أدوات كتالوج تجريبية</span><a href="index.html">المتجر</a></div></footer>
+  <script src="catalog.js"></script><script src="app.js"></script>
+</body>
+</html>

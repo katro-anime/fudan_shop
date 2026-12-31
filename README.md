@@ -22,7 +22,7 @@ python3 -m http.server 8000
 
 ## النشر
 
-ملف `.github/workflows/pages.yml` ينشر الموقع على GitHub Pages عند تحديث فرع `main`. رابط المشروع الافتراضي:
+بعد تفعيل GitHub Pages من إعدادات المستودع واختيار **GitHub Actions** كمصدر للنشر، ينشر ملف `.github/workflows/pages.yml` الموقع عند تحديث فرع `main`. رابط المشروع الافتراضي:
 
 `https://katro-anime.github.io/fudan_shop/`
 

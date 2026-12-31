@@ -1,28 +1,14 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1677e8">
-  <meta name="robots" content="noindex,nofollow"><title>إدارة الكتالوج التجريبي | FUDAN SHOP</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body data-page="admin">
-  <header class="site-header"><div class="header-row container"><a class="brand" href="index.html"><span class="brand-icon">F</span><span>FUDAN <b>SHOP</b></span></a><a class="header-contact" href="index.html">العودة للمتجر</a></div></header>
-  <main class="container admin-shell">
-    <div class="page-intro"><h1>إدارة كتالوج FUDAN SHOP</h1><p>تعديل محلي وتجريبي للمنتجات على هذا الجهاز فقط.</p></div>
-    <div class="admin-banner"><b>تنبيه:</b> لا توجد قاعدة بيانات أو تسجيل دخول. تعديلات هذه الصفحة محفوظة في متصفحك فقط ولا تظهر للزوار الآخرين. صدّر ملف JSON لتسليم تغييرات الأسعار والمنتجات ليتم تحديثها في نسخة الموقع العامة.</div>
-    <div class="admin-stat-row"><div class="admin-stat"><small>عدد المنتجات</small><strong id="adminProductCount">0</strong></div><div class="admin-stat"><small>العملة</small><strong>ج.س</strong></div><div class="admin-stat"><small>حفظ البيانات</small><strong>محلي فقط</strong></div></div>
-    <div class="admin-toolbar"><h2>المنتجات</h2><div><button class="small-button" id="newProduct">+ منتج</button><button class="small-button" id="exportCatalog">تصدير JSON</button><button class="small-button" id="resetCatalog">إعادة الأصل</button></div></div>
-    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>المنتج</th><th>الخدمة</th><th>السعر (ج.س)</th><th>إجراءات</th></tr></thead><tbody id="adminProducts"></tbody></table></div>
-    <form class="form-card" id="adminProductForm" hidden>
-      <h2 id="adminFormTitle">إضافة منتج</h2><input id="editProductId" type="hidden">
-      <label for="editName">اسم المنتج</label><input id="editName" required>
-      <label for="editService">الخدمة</label><select id="editService" required></select>
-      <label for="editPrice">السعر بالجنيه السوداني</label><input id="editPrice" type="number" min="1" step="1" required>
-      <label for="editDescription">الوصف</label><textarea id="editDescription"></textarea>
-      <button class="primary-button" type="submit">حفظ محليًا</button><button class="small-button" type="button" id="cancelEdit">إلغاء</button>
-    </form>
-  </main>
-  <footer class="site-footer"><div class="container footer-bottom"><span>FUDAN SHOP — أدوات كتالوج تجريبية</span><a href="index.html">المتجر</a></div></footer>
-  <script src="catalog.js"></script><script src="app.js"></script>
-</body>
-</html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1677e8"><meta name="robots" content="noindex,nofollow"><title>لوحة الإدارة | FUDAN SHOP</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"><style>
+.admin-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:16px 0}.admin-section h2{font-size:17px;margin:0 0 12px}.admin-message{padding:10px;border-radius:9px;background:#eff7ff;margin:10px 0;font-size:12px}.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-form-grid label{display:grid;gap:5px;font-size:11px;font-weight:800}.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}.admin-form-grid textarea{min-height:70px}.admin-wide{grid-column:1/-1}.admin-row-actions{display:flex;gap:5px;flex-wrap:wrap}.admin-row-actions button{border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 9px;font-size:10px}.admin-table{min-width:680px}.admin-login{max-width:500px;margin:25px auto}.admin-login input{width:100%;height:42px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:7px 0}@media(max-width:600px){.admin-form-grid{grid-template-columns:1fr}}
+</style></head>
+<body><header class="site-header"><div class="header-row container"><a class="brand" href="index.html"><span class="brand-icon">F</span><span>FUDAN <b>SHOP</b></span></a><div><a class="header-contact" href="index.html">المتجر</a> <button class="small-button" id="adminLogout">خروج</button></div></div></header>
+<main class="container admin-shell"><section class="page-intro"><h1>لوحة إدارة FUDAN SHOP</h1><p>إدارة المنتجات والطلبات وطلبات شحن المحافظ من قاعدة البيانات.</p></section>
+<div id="adminStatus" class="admin-message">جارٍ التحقق من صلاحيات الحساب...</div>
+<div id="adminContent" hidden>
+<div class="admin-stat-row"><div class="admin-stat"><small>المنتجات</small><strong id="statProducts">0</strong></div><div class="admin-stat"><small>الطلبات</small><strong id="statOrders">0</strong></div><div class="admin-stat"><small>طلبات الشحن المعلقة</small><strong id="statTopups">0</strong></div></div>
+<section class="admin-section"><h2>إضافة / تعديل منتج</h2><form id="productForm" class="admin-form-grid"><input id="productId" type="hidden"><label>اسم المنتج<input id="productName" required maxlength="160"></label><label>القسم<select id="productService" required></select></label><label>السعر بالجنيه السوداني<input id="productPrice" type="number" min="1" step="1" required></label><label>صورة المنتج (رابط أو اسم ملف)<input id="productImage" placeholder="freefire.jpg"></label><label>طريقة التسليم<select id="deliveryMethod"><option value="player_id">Player ID / رقم</option><option value="auto">تسليم تلقائي</option><option value="account_only">حساب</option><option value="account_credentials">بيانات حساب</option><option value="email">بريد إلكتروني</option><option value="phone">رقم هاتف</option><option value="redeem_code">كود</option></select></label><label>الوصف<textarea id="productDescription"></textarea></label><div class="admin-wide"><button class="primary-button" type="submit">حفظ المنتج</button> <button class="small-button" type="button" id="productReset">تفريغ</button></div></form><p id="productMessage" class="admin-message" hidden></p></section>
+<section class="admin-section"><h2>المنتجات</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>المنتج</th><th>السعر</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="adminProducts"></tbody></table></div></section>
+<section class="admin-section"><h2>الطلبات</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="adminOrders"></tbody></table></div></section>
+<section class="admin-section"><h2>طلبات شحن المحفظة</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>العميل</th><th>المبلغ</th><th>طريقة الدفع</th><th>المرجع</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="adminTopups"></tbody></table></div></section>
+</div></main><footer class="site-footer"><div class="container footer-bottom"><span>FUDAN SHOP</span><a href="index.html">العودة للمتجر</a></div></footer><script src="catalog.js"></script><script type="module" src="admin.js"></script></body></html>

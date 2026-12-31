@@ -66,8 +66,11 @@ $("paymentAccountForm").addEventListener("submit",async e=>{
  const {error}=await q;if(error){status("تعذر حفظ حساب الدفع: "+error.message,true);return;}resetPayment();await load();status("تم حفظ حساب الدفع.");
 });
 $("stockForm").addEventListener("submit",async e=>{
- e.preventDefault();const {error}=await supabase.from("inventory_stock").upsert({product_id:$("stockProduct").value,quantity_available:Number($("stockQuantity").value)},{onConflict:"product_id"});
- if(error){status("تعذر تحديث المخزون: "+error.message,true);return;}await load();status("تم تحديث الكمية.");
+ e.preventDefault();const product_id=$("stockProduct").value,quantity_available=Number($("stockQuantity").value);
+ const {data:existing,error:findError}=await supabase.from("inventory_stock").select("id").eq("product_id",product_id).maybeSingle();
+ if(findError)throw findError;
+ const result=existing?await supabase.from("inventory_stock").update({quantity_available}).eq("product_id",product_id):await supabase.from("inventory_stock").insert({product_id,quantity_available});
+ if(result.error){status("تعذر تحديث المخزون: "+result.error.message,true);return;}await load();status("تم تحديث الكمية دون تغيير المحجوز أو المسلّم.");
 });
 $("codeForm").addEventListener("submit",async e=>{
  e.preventDefault();const {error}=await supabase.from("inventory_codes").insert({product_id:$("codeProduct").value,code:$("inventoryCode").value.trim(),status:"available"});

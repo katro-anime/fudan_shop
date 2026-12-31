@@ -6,7 +6,7 @@
 <title>شحن المحفظة | FUDAN SHOP</title>
 <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261231-black-blue">
-</head>
+<style>.receipt-hint{display:block;color:#64748b;font-size:12px;margin-top:-5px}.receipt-preview{margin:10px 0}.receipt-preview img{max-width:180px;max-height:180px;border-radius:12px;border:1px solid #dbe5f0}.topup-terms{display:flex!important;align-items:center;gap:10px;margin:14px 0;font-size:13px;font-weight:700}.topup-terms input{width:18px;height:18px;accent-color:#168bff;flex:none}.topup-terms a{color:#168bff;text-decoration:underline}</style></head>
 <body data-page="topup">
 <header class="shop-header">
  <div class="shop-header-top container"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><a class="account-link" href="account.html">حسابي</a></div>
@@ -25,6 +25,8 @@
   <select id="paymentAccount" class="visually-hidden" aria-label="وسيلة الدفع المختارة" required><option value="">اختر وسيلة الدفع من البطاقات أعلاه</option></select>
   <div id="paymentDetails" class="payment-selected-details"><span>لم تختر وسيلة دفع بعد.</span></div>
   <label for="paymentReference">رقم العملية / مرجع التحويل</label><input id="paymentReference" required maxlength="120" placeholder="أدخل رقم العملية أو مرجع التحويل">
+  <label for="topupReceipt">صورة إشعار التحويل</label><input id="topupReceipt" type="file" accept="image/jpeg,image/png,image/webp" required><small class="receipt-hint">ارفع صورة واضحة للإشعار بصيغة JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت.</small><div id="receiptPreview" class="receipt-preview" hidden></div>
+  <label class="topup-terms"><input id="topupTerms" type="checkbox" required><span>أوافق على <a href="terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> وأؤكد أن بيانات التحويل المرسلة صحيحة.</span></label>
   <label for="topupNote">ملاحظة إضافية (اختياري)</label><textarea id="topupNote" maxlength="500" placeholder="مثلاً اسم صاحب التحويل أو أي تفاصيل إضافية"></textarea>
   <button class="primary-button" id="topupSubmit" type="submit">إرسال طلب الشحن</button>
   <p id="topupMessage" class="notice" role="status" hidden></p>

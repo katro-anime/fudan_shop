@@ -1,0 +1,45 @@
+name: Deploy FUDAN push notifications
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Configure Supabase secrets and deploy function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: kymzqyeqligmkbpilwzm
+          PUSH_VAPID_PUBLIC_KEY: ${{ secrets.PUSH_VAPID_PUBLIC_KEY }}
+          PUSH_VAPID_PRIVATE_KEY: ${{ secrets.PUSH_VAPID_PRIVATE_KEY }}
+          PUSH_VAPID_SUBJECT: ${{ secrets.PUSH_VAPID_SUBJECT }}
+          PUSH_WEBHOOK_SECRET: ${{ secrets.PUSH_WEBHOOK_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_ACCESS_TOKEN"
+          test -n "$PUSH_VAPID_PUBLIC_KEY"
+          test -n "$PUSH_VAPID_PRIVATE_KEY"
+          test -n "$PUSH_VAPID_SUBJECT"
+          test -n "$PUSH_WEBHOOK_SECRET"
+
+          supabase login --token "$SUPABASE_ACCESS_TOKEN"
+          supabase secrets set \
+            "PUSH_VAPID_PUBLIC_KEY=$PUSH_VAPID_PUBLIC_KEY" \
+            "PUSH_VAPID_PRIVATE_KEY=$PUSH_VAPID_PRIVATE_KEY" \
+            "PUSH_VAPID_SUBJECT=$PUSH_VAPID_SUBJECT" \
+            "PUSH_WEBHOOK_SECRET=$PUSH_WEBHOOK_SECRET" \
+            --project-ref "$SUPABASE_PROJECT_REF"
+
+          supabase functions deploy send-push \
+            --project-ref "$SUPABASE_PROJECT_REF" \
+            --no-verify-jwt

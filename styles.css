@@ -1067,48 +1067,17 @@ body{background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans
 }
 
 
-/* Final hamburger priority: keep menu control above account, search and nav */
+
+/* Hamburger button alone: highest layer; leave search and navigation unchanged */
 @media (max-width:650px){
   .shop-header{
     position:sticky !important;
     top:0 !important;
-    z-index:9000 !important;
-    isolation:isolate !important;
-    overflow:visible !important;
-  }
-  .shop-header-top{
-    position:relative !important;
-    z-index:9003 !important;
-    isolation:isolate !important;
+    z-index:2147483646 !important;
   }
   .shop-header-top #menuToggle{
     position:relative !important;
-    z-index:9010 !important;
-    order:0 !important;
-    grid-column:1 !important;
-    grid-row:1 !important;
-    align-self:center !important;
-    pointer-events:auto !important;
-    visibility:visible !important;
-    opacity:1 !important;
-  }
-  .shop-header-top .account-link,
-  .shop-header-top .brand{
-    position:relative !important;
-    z-index:9004 !important;
-  }
-  .shop-header > .search-wrap{
-    position:relative !important;
-    z-index:9001 !important;
-    margin-top:0 !important;
-    transform:none !important;
-  }
-  .shop-header > .search-wrap .shop-search{
-    position:relative !important;
-    z-index:9001 !important;
-  }
-  .shop-header > .shop-nav{
-    position:relative !important;
-    z-index:9001 !important;
+    z-index:2147483647 !important;
+    isolation:isolate !important;
   }
 }

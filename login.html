@@ -5,7 +5,7 @@
 <title>تسجيل الدخول وإنشاء حساب | FUDAN SHOP</title>
 <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20270101-email-password-otp-3">
+<link rel="stylesheet" href="styles.css?v=20270101-oauth-1">
 <style>
 .auth-wrap{width:min(470px,calc(100% - 26px));margin:28px auto 90px}
 .auth-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 8px 26px #142b470a}
@@ -23,6 +23,11 @@
 .auth-message[data-type="success"]{background:#effaf3;color:#187344}
 .otp-number{direction:ltr;text-align:center;letter-spacing:9px;font-size:23px!important;font-weight:900}
 .otp-email{direction:ltr;unicode-bidi:plaintext;font-weight:900;color:#168bff;overflow-wrap:anywhere}
+.social-buttons{display:grid;gap:9px;margin:15px 0}
+.social-button{height:44px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#202938;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.social-button:disabled{opacity:.6}
+.social-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin:12px 0}
+.social-divider:before,.social-divider:after{content:"";height:1px;background:var(--line);flex:1}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -31,17 +36,19 @@
 <main class="auth-wrap"><section class="auth-card">
 <div id="authMessage" class="auth-message" role="status" hidden></div>
 <div id="loginPanel"><h1>تسجيل الدخول</h1><p class="auth-sub">ادخل إلى حسابك باستخدام بريدك الإلكتروني وكلمة المرور. لن تحتاج إلى رمز عند تسجيل الدخول.</p>
+<div class="social-buttons"><button class="social-button" type="button" data-oauth-provider="google">المتابعة باستخدام Google</button><button class="social-button" type="button" data-oauth-provider="facebook">المتابعة باستخدام Facebook</button></div><div class="social-divider">أو بالبريد الإلكتروني</div>
 <form class="auth-form" id="loginForm"><label>البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="email" required></label><label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="auth-submit" id="loginButton">تسجيل الدخول</button></form>
 <button class="auth-switch" id="forgotPassword" type="button">نسيت كلمة المرور؟</button><br><button class="auth-switch" id="showSignup" type="button">ليس لديك حساب؟ أنشئ حساباً جديداً</button></div>
-<div id="signupPanel" hidden><h1>إنشاء حساب جديد</h1><p class="auth-sub">أدخل بياناتك وكلمة المرور. سنرسل رمزاً إلى بريدك لتأكيد الحساب.</p>
-<form class="auth-form" id="signupForm"><label>الاسم الكامل<input id="signupName" type="text" autocomplete="name" required maxlength="100"></label><label>رقم الهاتف<input id="signupPhone" type="tel" autocomplete="tel" required maxlength="30"></label><label>البريد الإلكتروني<input id="signupEmail" type="email" autocomplete="email" required></label><label>كلمة المرور<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required></label><label>تأكيد كلمة المرور<input id="signupPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></label><button class="auth-submit" id="signupButton">إنشاء الحساب وإرسال رمز التأكيد</button></form>
+<div id="signupPanel" hidden><h1>إنشاء حساب جديد</h1><p class="auth-sub">أدخل بياناتك وكلمة المرور. سنرسل رسالة إلى بريدك لتأكيد الحساب.</p>
+<div class="social-buttons"><button class="social-button" type="button" data-oauth-provider="google">التسجيل باستخدام Google</button><button class="social-button" type="button" data-oauth-provider="facebook">التسجيل باستخدام Facebook</button></div><div class="social-divider">أو بالبريد الإلكتروني</div>
+<form class="auth-form" id="signupForm"><label>الاسم الكامل<input id="signupName" type="text" autocomplete="name" required maxlength="100"></label><label>رقم الهاتف<input id="signupPhone" type="tel" autocomplete="tel" required maxlength="30"></label><label>البريد الإلكتروني<input id="signupEmail" type="email" autocomplete="email" required></label><label>كلمة المرور<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required></label><label>تأكيد كلمة المرور<input id="signupPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></label><button class="auth-submit" id="signupButton">إنشاء الحساب وإرسال التأكيد</button></form>
 <button class="auth-switch" id="showLogin" type="button">لديك حساب؟ تسجيل الدخول</button></div>
-<div id="signupOtpPanel" hidden><h1>تأكيد البريد الإلكتروني</h1><p class="auth-sub">أدخل رمز التأكيد الذي أرسلناه إلى <span class="otp-email" id="signupOtpEmail"></span>.</p>
+<div id="signupOtpPanel" hidden><h1>تأكيد البريد الإلكتروني</h1><p class="auth-sub">أكمل تأكيد بريدك الإلكتروني باستخدام الرسالة التي وصلتك إلى <span class="otp-email" id="signupOtpEmail"></span>.</p>
 <form class="auth-form" id="signupOtpForm"><label>رمز التأكيد<input class="otp-number" id="signupOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></label><button class="auth-submit" id="verifySignupOtp">تأكيد الحساب</button></form>
-<button class="auth-switch" id="resendSignupOtp" type="button">إعادة إرسال الرمز</button><br><button class="auth-back" id="backToSignup" type="button">العودة إلى التسجيل</button></div>
+<button class="auth-switch" id="resendSignupOtp" type="button">إعادة إرسال رسالة التأكيد</button><br><button class="auth-back" id="backToSignup" type="button">العودة إلى التسجيل</button></div>
 <div id="newPasswordPanel" hidden><h1>تعيين كلمة مرور جديدة</h1><p class="auth-sub">أدخل كلمة المرور الجديدة لحسابك.</p>
 <form class="auth-form" id="newPasswordForm"><label>كلمة المرور الجديدة<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label>تأكيد كلمة المرور<input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></label><button class="auth-submit" id="saveNewPassword">حفظ كلمة المرور</button></form><button class="auth-switch" id="backToLogin" type="button">العودة لتسجيل الدخول</button></div>
 </section></main>
 <footer class="shop-footer"><div class="container"><a class="brand" href="index.html">FUDAN <b>SHOP</b></a><div class="footer-copy">© 2027 FUDAN SHOP</div></div></footer>
-<script type="module" src="auth.js?v=20270101-email-password-otp-3"></script>
+<script type="module" src="auth.js?v=20270101-oauth-1"></script>
 </body></html>

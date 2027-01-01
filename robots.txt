@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://katro-anime.github.io/fudan_shop/sitemap.xml

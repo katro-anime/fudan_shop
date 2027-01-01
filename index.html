@@ -20,7 +20,7 @@
  <div class="shop-nav container"><a class="active" href="index.html">الرئيسية</a><a href="game.html?group=all">المتجر</a><a href="wallet.html">المحفظة</a><a href="account.html">طلباتي</a><a href="contact.html">الدعم الفني</a></div>
 </header>
 <div class="menu-backdrop" id="menuBackdrop"></div>
-<aside class="side-menu" id="sideMenu"><div class="menu-heading"><b>القائمة</b><button id="menuClose">×</button></div><a href="index.html">الرئيسية</a><a href="game.html?group=all">كل المنتجات</a><a href="wallet.html">المحفظة وشحن الرصيد</a><a href="account.html">حسابي وطلباتي</a><a href="mobile-topup.html">شحن المحفظة</a><a href="contact.html">الدعم الفني</a></aside>
+<aside class="side-menu" id="sideMenu"><div class="menu-heading"><b>القائمة</b><button id="menuClose">×</button></div><a href="index.html">الرئيسية</a><a href="game.html?group=all">كل المنتجات</a><a href="wallet.html">المحفظة وشحن الرصيد</a><a href="account.html">حسابي وطلباتي</a><a href="admin.html" id="adminMenuLink" hidden>لوحة الإدارة</a><a href="mobile-topup.html">شحن المحفظة</a><a href="contact.html">الدعم الفني</a></aside>
 <main class="container shop-main">
  <section class="fudan-katro-slider" aria-label="عروض المتجر">
  <div class="fudan-slider-track" id="fudanSliderTrack">
@@ -51,6 +51,19 @@
 <div class="modal-backdrop" id="productModal"><section class="modal-box product-modal"><button class="modal-close modal-x" data-close-modal>×</button><img id="detailImage" alt=""><div><span class="product-category" id="detailMethod"></span><h2 id="detailName"></h2><p id="detailDescription"></p><strong class="detail-price" id="detailPrice"></strong><label>الكمية<input id="detailQuantity" type="number" min="1" max="99" value="1"></label><label>بيانات التسليم<input id="detailDelivery" placeholder="Player ID أو رقم الهاتف أو البريد"></label><label>ملاحظة<textarea id="detailNote" placeholder="اختياري"></textarea></label><p id="detailMessage" class="notice" hidden></p><button class="primary-button" id="detailAddButton">إضافة إلى السلة</button></div></section></div>
 <div class="modal-backdrop" id="cartModal"><section class="modal-box cart-modal"><div class="modal-head"><h2>سلة المشتريات</h2><button class="modal-close" data-close-modal>×</button></div><div id="cartRows"></div><div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ج.س</strong></div><div class="checkout-balance">رصيد محفظتك: <b id="checkoutBalance">جارٍ التحقق...</b> · <a href="wallet.html">شحن المحفظة</a></div><label class="checkout-terms"><input id="checkoutTerms" type="checkbox"> أوافق على شروط الطلب والتسليم وسياسة المتجر.</label><p id="checkoutMessage" class="notice" hidden></p><button class="primary-button" id="checkoutButton">إتمام الشراء من المحفظة</button></section></div>
 <script src="catalog.js"></script><script type="module" src="app.js?v=20261231-jsfix-3"></script>
+<script type="module">
+import { supabase } from "./supabase-config.js";
+(async()=>{
+  const link=document.getElementById("adminMenuLink");
+  if(!link)return;
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(!session)return;
+    const {data,error}=await supabase.from("profiles").select("role").eq("id",session.user.id).maybeSingle();
+    if(!error && String(data?.role||"").toLowerCase()==="admin") link.hidden=false;
+  }catch(error){console.error("FUDAN admin menu check failed:",error);}
+})();
+</script>
 <script>
 (()=>{const track=document.getElementById('fudanSliderTrack'),dots=[...document.querySelectorAll('#fudanSliderDots button')];if(!track)return;let index=0,timer;const show=n=>{index=(n+3)%3;track.style.transform='translateX('+(-index*100)+'%)';dots.forEach((d,i)=>d.classList.toggle('active',i===index));};const start=()=>{clearInterval(timer);timer=setInterval(()=>show(index+1),5500)};document.getElementById('fudanSliderPrev').addEventListener('click',()=>{show(index+1);start()});document.getElementById('fudanSliderNext').addEventListener('click',()=>{show(index-1);start()});dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start()}));start();})();
 </script>

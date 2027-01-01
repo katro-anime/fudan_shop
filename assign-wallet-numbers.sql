@@ -8,14 +8,13 @@ security definer
 set search_path = public
 as $$
 declare
-  candidate bigint;
+  candidate text;
 begin
-  if new.wallet_number is null then
-    -- Serialize number allocation to avoid two simultaneous signups receiving the same number.
+  if new.wallet_number is null or btrim(new.wallet_number) = '' then
     perform pg_advisory_xact_lock(72419031);
 
     loop
-      candidate := floor(random() * 9000000000)::bigint + 1000000000;
+      candidate := (floor(random() * 9000000000)::bigint + 1000000000)::text;
       exit when not exists (
         select 1 from public.profiles p
         where p.wallet_number = candidate
@@ -39,15 +38,16 @@ execute function public.fudan_assign_wallet_number();
 do $$
 declare
   r record;
-  candidate bigint;
+  candidate text;
 begin
   perform pg_advisory_xact_lock(72419031);
 
   for r in
-    select id from public.profiles where wallet_number is null
+    select id from public.profiles
+    where wallet_number is null or btrim(wallet_number) = ''
   loop
     loop
-      candidate := floor(random() * 9000000000)::bigint + 1000000000;
+      candidate := (floor(random() * 9000000000)::bigint + 1000000000)::text;
       exit when not exists (
         select 1 from public.profiles p
         where p.wallet_number = candidate
@@ -56,7 +56,7 @@ begin
 
     update public.profiles
     set wallet_number = candidate
-    where id = r.id and wallet_number is null;
+    where id = r.id and (wallet_number is null or btrim(wallet_number) = '');
   end loop;
 end;
 $$;

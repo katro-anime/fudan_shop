@@ -15,7 +15,13 @@ import { supabase } from "./supabase-config.js";
   const product=id=>products.find(p=>String(p.id)===String(id));
   const img=p=>asset(p.image_url||service(p.game_key)?.image);
   const setMsg=(el,msg,bad=false)=>{if(!el)return;el.textContent=msg;el.hidden=false;el.dataset.type=bad?"error":"success";};
-  const groupOf=p=>p.category||service(p.game_key)?.group||"games";
+  const validGroups=["games","cards","subscriptions","telecom"];
+  // The catalog service is the source of truth; product.category is only a fallback.
+  const groupOf=p=>{
+    const catalogGroup=service(p.game_key)?.group;
+    if(validGroups.includes(catalogGroup))return catalogGroup;
+    return validGroups.includes(p.category)?p.category:"";
+  };
   async function loadProducts(){
     const {data,error}=await supabase.from("products").select("id,name,description,category,game_key,image_url,price,active,delivery_method").eq("active",true).order("name");
     if(error)throw error;
@@ -41,8 +47,6 @@ import { supabase } from "./supabase-config.js";
         return '<a class="shop-category" href="game.html?g='+encodeURIComponent(s.key)+'"><span class="shop-category-img"><img src="'+esc(asset(s.image))+'" alt="'+esc(s.name)+'" onerror="this.style.opacity=0"></span><b>'+esc(s.name)+'</b><small>'+count+' منتجات</small></a>';
       }).join("");
     }
-    const featured=$("featuredProducts");
-    if(featured)featured.innerHTML=products.slice(0,8).map(card).join("")||'<p class="empty-state">لا توجد منتجات متاحة حالياً.</p>';
     for(const g of ["games","cards","subscriptions","telecom"]){
       const target=$("products-"+g);if(target)target.innerHTML=products.filter(p=>groupOf(p)===g).slice(0,8).map(card).join("")||'<p class="empty-state">لا توجد منتجات في هذا القسم.</p>';
     }
@@ -51,7 +55,7 @@ import { supabase } from "./supabase-config.js";
       const q=search.value.trim().toLowerCase();
       if(!results)return;
       if(!q){results.hidden=true;return;}
-      const matches=products.filter(p=>(p.name+" "+p.description+" "+p.game_key).toLowerCase().includes(q)).slice(0,8);
+      const matches=products.filter(p=>groupOf(p)&&(p.name+" "+p.description+" "+p.game_key).toLowerCase().includes(q)).slice(0,8);
       results.innerHTML=matches.length?matches.map(p=>'<button class="search-result" data-details="'+esc(p.id)+'"><img src="'+esc(img(p))+'" alt=""><span>'+esc(p.name)+'<small>'+money(p.price)+'</small></span></button>').join(""):'<div class="empty-state">لا توجد نتائج مطابقة.</div>';
       results.hidden=false;
     });

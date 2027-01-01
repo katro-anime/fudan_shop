@@ -290,8 +290,11 @@ import { supabase } from "./supabase-config.js";
         const {error:insertError}=await supabase.from("topup_requests").insert({user_id:current.user.id,payment_account_id:account.id,provider:account.provider,amount,fee,reference_number:reference,customer_note:$("topupNote").value.trim(),receipt_path:uploadedPath,terms_accepted:true,terms_accepted_at:new Date().toISOString(),status:"pending"});
         if(insertError)throw insertError;
         form.reset();$("paymentAccount").value=account.id;selectPaymentAccount(account.id);$("receiptPreview").hidden=true;$("receiptPreview").innerHTML="";
-        setMsg($("topupMessage"),"تم استلام طلب الشحن وإرفاق إشعار التحويل. سيظهر الطلب قيد المراجعة، ويضاف الرصيد بعد اعتماد التحويل.");
-        $("topupMessage").scrollIntoView({behavior:"smooth",block:"center"});
+        setMsg($("topupMessage"),"تم استلام طلب الشحن بنجاح. جارٍ تحويلك إلى صفحة طلباتك...");
+        submit.disabled=true;
+        submit.textContent="تم إرسال الطلب";
+        setTimeout(()=>{location.href="orders.html?topup=sent";},700);
+
       }catch(err){
         if(uploadedPath)await supabase.storage.from("topup-receipts").remove([uploadedPath]).catch(()=>{});
         setMsg($("topupMessage"),"تعذر إرسال الطلب: "+err.message,true);

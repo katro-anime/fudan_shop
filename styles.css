@@ -984,3 +984,15 @@ body{background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans
   .fudan-slide-art{width:34%}
   .bottom-nav a{font-size:8px}
 }
+
+
+/* Keep the hamburger row clearly above the search field on mobile */
+@media(max-width:650px){
+  .shop-header-top{position:relative;z-index:3;display:flex;align-items:center;min-height:60px;height:auto;padding-top:5px;padding-bottom:5px}
+  .shop-header-top #menuToggle{position:relative;z-index:4;display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;min-width:42px;margin:0;order:0}
+  .shop-header-top .brand{position:relative;z-index:3;flex:1;min-width:0;text-align:center;order:1}
+  .shop-header-top .account-link{position:relative;z-index:3;flex:0 0 auto;order:2}
+  .shop-header .search-wrap{position:relative;z-index:1;clear:both;margin-top:0;padding-top:0;padding-bottom:12px}
+  .shop-header .shop-search{position:relative;z-index:1;width:100%;margin:0}
+  .shop-header .search-results{z-index:5}
+}

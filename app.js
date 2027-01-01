@@ -293,7 +293,7 @@ import { supabase } from "./supabase-config.js";
         setMsg($("topupMessage"),"تم استلام طلب الشحن بنجاح. جارٍ تحويلك إلى صفحة طلباتك...");
         submit.disabled=true;
         submit.textContent="تم إرسال الطلب";
-        setTimeout(()=>{location.href="orders.html?topup=sent";},700);
+        window.location.replace(new URL("orders.html?topup=sent",window.location.href).href);
 
       }catch(err){
         if(uploadedPath)await supabase.storage.from("topup-receipts").remove([uploadedPath]).catch(()=>{});

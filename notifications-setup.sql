@@ -71,13 +71,13 @@ begin
   end loop;
  end if;
  return new;
-end; $;
+ end; $$;
 drop trigger if exists fudan_topup_push_trigger on public.topup_requests;
 create trigger fudan_topup_push_trigger after insert or update of status on public.topup_requests
 for each row execute function public.fudan_notify_topup_changes();
 
 create or replace function public.fudan_notify_wallet_changes()
-returns trigger language plpgsql security definer set search_path=public as $
+returns trigger language plpgsql security definer set search_path=public as $$
 declare admin_id uuid;
 begin
  if new.balance is distinct from old.balance then
@@ -87,7 +87,7 @@ begin
   end loop;
  end if;
  return new;
-end; $;
+ end; $$;
 drop trigger if exists fudan_wallet_push_trigger on public.wallets;
 create trigger fudan_wallet_push_trigger after update of balance on public.wallets
 for each row execute function public.fudan_notify_wallet_changes();

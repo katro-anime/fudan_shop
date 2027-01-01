@@ -79,7 +79,7 @@ import { supabase } from "./supabase-config.js";
       const groupButtons=selected?"":groups.map(([k,label])=>'<button class="'+(active===k?"active":"")+'" data-filter="'+k+'">'+label+'</button>').join("");
       const gameModes=selected&&selected.group==="games"&&!mode?'<div class="service-cover-grid"><button type="button" class="service-cover-card account-cover" data-mode="account"><img src="'+esc(asset(selected.image))+'" alt=""><span class="service-cover-shade"></span><b>الشحن عبر الحساب</b><small>اضغط لعرض الخدمات والباقات</small></button><button type="button" class="service-cover-card id-cover" data-mode="player_id"><img src="'+esc(asset(selected.image))+'" alt=""><span class="service-cover-shade"></span><b>الشحن عبر ID</b><small>اضغط لعرض الخدمات والباقات</small></button></div>':"";
       if(filters)filters.innerHTML=groupButtons+(selected&&selected.group==="games"&&mode?'<button type="button" class="service-mode-back" data-reset-mode>‹ العودة لاختيار طريقة الشحن</button>':"")+gameModes;
-      let list=products.filter(p=>selected?p.game_key===selected.key:(active==="all"||groupOf(p)===active));
+      let list=products.filter(p=>groupOf(p)&&(selected?p.game_key===selected.key:(active==="all"||groupOf(p)===active)));
       if(selected&&selected.group==="games"&&mode==="account")list=list.filter(p=>["account_only","account_credentials"].includes(p.delivery_method));
       if(selected&&selected.group==="games"&&mode==="player_id")list=list.filter(p=>p.delivery_method==="player_id");
       if(single)list=list.filter(p=>String(p.id)===single);
@@ -97,7 +97,7 @@ import { supabase } from "./supabase-config.js";
     search?.addEventListener("input",()=>{
       const q=search.value.trim().toLowerCase();if(!results)return;
       if(!q){results.hidden=true;return;}
-      const matches=products.filter(p=>(p.name+" "+p.description+" "+p.game_key).toLowerCase().includes(q)).slice(0,8);
+      const matches=products.filter(p=>groupOf(p)&&(p.name+" "+p.description+" "+p.game_key).toLowerCase().includes(q)).slice(0,8);
       results.innerHTML=matches.map(p=>'<button class="search-result" data-details="'+esc(p.id)+'"><img src="'+esc(img(p))+'" alt=""><span>'+esc(p.name)+'<small>'+money(p.price)+'</small></span></button>').join("")||'<div class="empty-state">لا توجد نتائج مطابقة.</div>';results.hidden=false;
     });
     if(single){const p=product(single);if(p)openProduct(p.id);}

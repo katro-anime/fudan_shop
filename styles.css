@@ -1081,3 +1081,12 @@ body{background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans
     isolation:isolate !important;
   }
 }
+
+
+/* Menu drawer must overlay the header controls and every page element when opened. */
+.menu-backdrop{z-index:2147483646 !important}
+.side-menu{z-index:2147483647 !important}
+@media(max-width:650px){
+  .shop-header{z-index:1000 !important}
+  .shop-header-top #menuToggle{z-index:1001 !important}
+}

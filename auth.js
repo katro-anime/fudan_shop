@@ -1,10 +1,6 @@
 import {supabase} from "./supabase-config.js";
 
 const $=id=>document.getElementById(id);
-let pendingEmail="";
-let pendingMode="login";
-let pendingSignupData={};
-
 const show=(message,type="info")=>{
   const el=$("authMessage");
   if(!el)return;
@@ -12,87 +8,100 @@ const show=(message,type="info")=>{
   el.dataset.type=type;
   el.hidden=false;
 };
+const clearMessage=()=>{const el=$("authMessage");if(el)el.hidden=true;};
 const nextPage=()=>{
   const p=new URLSearchParams(location.search).get("next")||"account.html";
   return /^[a-z0-9_-]+\.html(?:#[a-z0-9_-]+)?$/i.test(p)?p:"account.html";
 };
+const emailValue=id=>$(id).value.trim().toLowerCase();
 function friendly(error){
   const m=error?.message||"حدث خطأ غير متوقع.";
-  if(/already registered|already been registered|user already exists/i.test(m))return"هذا البريد مسجل بالفعل. انتقل إلى تسجيل الدخول.";
+  if(/already registered|already been registered|user already exists/i.test(m))return"هذا البريد مسجل بالفعل. سجّل الدخول أو استخدم «نسيت كلمة المرور».";
+  if(/invalid login credentials/i.test(m))return"البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+  if(/email not confirmed/i.test(m))return"يجب تأكيد بريدك الإلكتروني أولاً. افتح رسالة التأكيد التي وصلتك.";
+  if(/password.*(at least|short|characters)/i.test(m))return"كلمة المرور قصيرة. استخدم كلمة مرور أطول.";
   if(/rate limit|too many requests/i.test(m))return"تم إرسال طلبات كثيرة. انتظر قليلاً ثم حاول مجدداً.";
-  if(/invalid.*otp|token has expired|otp.*expired/i.test(m))return"رمز التحقق غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً.";
-  if(/email not confirmed/i.test(m))return"أكمل تأكيد بريدك الإلكتروني باستخدام الرمز المرسل.";
   return m;
 }
-async function redirect(){
+function busy(button,on,label){
+  if(on){button.dataset.oldText=button.textContent;button.disabled=true;button.textContent=label;}
+  else{button.disabled=false;button.textContent=button.dataset.oldText||button.textContent;}
+}
+function showPanel(name){
+  ["loginPanel","signupPanel","resetRequestPanel","newPasswordPanel"].forEach(id=>$(id).hidden=id!==name);
+  clearMessage();
+}
+async function redirectIfLoggedIn(){
   const {data:{session}}=await supabase.auth.getSession();
-  if(session)location.replace(nextPage());
+  const recovery=new URLSearchParams(location.search).get("mode")==="recovery";
+  if(session&&!recovery)location.replace(nextPage());
 }
-function showOtp(){
-  $("loginPanel").hidden=true;
-  $("signupPanel").hidden=true;
-  $("otpPanel").hidden=false;
-  $("otpEmail").textContent=pendingEmail;
-  $("otpCode").value="";
-  $("otpCode").focus();
-}
-async function sendCode(mode){
-  const button=$(mode==="signup"?"signupButton":"loginButton");
-  pendingMode=mode;
-  pendingEmail=$(mode==="signup"? "signupEmail":"loginEmail").value.trim().toLowerCase();
-  if(!pendingEmail){show("أدخل البريد الإلكتروني أولاً.","error");return;}
-  if(mode==="signup"){
-    pendingSignupData={
-      full_name:$("signupName").value.trim(),
-      phone:$("signupPhone").value.trim()
-    };
-    if(!pendingSignupData.full_name||!pendingSignupData.phone){
-      show("أكمل الاسم الكامل ورقم الهاتف.","error");return;
-    }
-  }
-  button.disabled=true;
-  const old=button.textContent;
-  button.textContent="جارٍ إرسال رمز التحقق...";
+$("loginForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=$("loginButton");busy(button,true,"جارٍ تسجيل الدخول...");
   try{
-    const {error}=await supabase.auth.signInWithOtp({
-      email:pendingEmail,
+    const {error}=await supabase.auth.signInWithPassword({email:emailValue("loginEmail"),password:$("loginPassword").value});
+    if(error)throw error;
+    location.replace(nextPage());
+  }catch(error){show(friendly(error),"error");}
+  finally{busy(button,false);}
+});
+$("signupForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=$("signupButton");
+  const password=$("signupPassword").value;
+  if(password.length<8){show("اجعل كلمة المرور 8 أحرف على الأقل.","error");return;}
+  if(password!==$("signupPasswordConfirm").value){show("كلمتا المرور غير متطابقتين.","error");return;}
+  busy(button,true,"جارٍ إنشاء الحساب...");
+  try{
+    const email=emailValue("signupEmail");
+    const {data,error}=await supabase.auth.signUp({
+      email,password,
       options:{
-        shouldCreateUser:mode==="signup",
-        ...(mode==="signup"?{data:pendingSignupData}:{})
+        data:{full_name:$("signupName").value.trim(),phone:$("signupPhone").value.trim()},
+        emailRedirectTo:new URL("login.html",location.href).href
       }
     });
     if(error)throw error;
-    show("أرسلنا رمز تحقق إلى بريدك الإلكتروني. أدخل الرمز المكوّن من 6 أرقام لإكمال العملية.","success");
-    showOtp();
+    if(data.session)location.replace(nextPage());
+    else{
+      show("تم إنشاء الحساب. أرسلنا رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة واضغط رابط التأكيد، ثم ارجع لتسجيل الدخول بكلمة المرور.","success");
+      $("loginEmail").value=email;
+      showPanel("loginPanel");
+      show("تم إنشاء الحساب. أرسلنا رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة واضغط رابط التأكيد، ثم سجّل الدخول بكلمة المرور.","success");
+    }
   }catch(error){show(friendly(error),"error");}
-  finally{button.disabled=false;button.textContent=old;}
-}
-$("loginForm")?.addEventListener("submit",e=>{e.preventDefault();sendCode("login");});
-$("signupForm")?.addEventListener("submit",e=>{e.preventDefault();sendCode("signup");});
-$("otpForm")?.addEventListener("submit",async e=>{
-  e.preventDefault();
-  const button=$("verifyOtpButton");
-  const token=$("otpCode").value.replace(/\s/g,"");
-  if(!/^\d{6}$/.test(token)){show("أدخل رمز التحقق المكوّن من 6 أرقام.","error");return;}
-  button.disabled=true;button.textContent="جارٍ التحقق...";
+  finally{busy(button,false);}
+});
+$("forgotPassword")?.addEventListener("click",async()=>{
+  const email=emailValue("loginEmail");
+  if(!email){show("اكتب بريدك الإلكتروني أولاً، ثم اضغط نسيت كلمة المرور.","error");return;}
   try{
-    const {data,error}=await supabase.auth.verifyOtp({email:pendingEmail,token,type:"email"});
+    const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:new URL("login.html?mode=recovery",location.href).href});
     if(error)throw error;
-    if(!data.session)throw new Error("تم التحقق، لكن لم يتم إنشاء جلسة دخول. حاول تسجيل الدخول مرة أخرى.");
-    location.replace(nextPage());
+    show("أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.","success");
   }catch(error){show(friendly(error),"error");}
-  finally{button.disabled=false;button.textContent="تأكيد الرمز وتسجيل الدخول";}
 });
-$("resendOtp")?.addEventListener("click",()=>sendCode(pendingMode));
-$("backToAuth")?.addEventListener("click",()=>{
-  $("otpPanel").hidden=true;
-  $(pendingMode==="signup"?"signupPanel":"loginPanel").hidden=false;
-  $("authMessage").hidden=true;
+$("newPasswordForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const password=$("newPassword").value;
+  if(password.length<8){show("اجعل كلمة المرور 8 أحرف على الأقل.","error");return;}
+  if(password!==$("newPasswordConfirm").value){show("كلمتا المرور غير متطابقتين.","error");return;}
+  const button=$("saveNewPassword");busy(button,true,"جارٍ حفظ كلمة المرور...");
+  try{
+    const {error}=await supabase.auth.updateUser({password});
+    if(error)throw error;
+    show("تم تحديث كلمة المرور. يمكنك الآن تسجيل الدخول.","success");
+    $("loginEmail").value=new URLSearchParams(location.search).get("email")||$("loginEmail").value;
+    showPanel("loginPanel");
+  }catch(error){show(friendly(error),"error");}
+  finally{busy(button,false);}
 });
-$("showSignup")?.addEventListener("click",()=>{
-  $("loginPanel").hidden=true;$("signupPanel").hidden=false;$("authMessage").hidden=true;
+$("showSignup")?.addEventListener("click",()=>showPanel("signupPanel"));
+$("showLogin")?.addEventListener("click",()=>showPanel("loginPanel"));
+$("backToLogin")?.addEventListener("click",()=>showPanel("loginPanel"));
+supabase.auth.onAuthStateChange((event)=>{
+  if(event==="PASSWORD_RECOVERY")showPanel("newPasswordPanel");
 });
-$("showLogin")?.addEventListener("click",()=>{
-  $("signupPanel").hidden=true;$("loginPanel").hidden=false;$("authMessage").hidden=true;
-});
-redirect();
+if(new URLSearchParams(location.search).get("mode")==="recovery")showPanel("newPasswordPanel");
+redirectIfLoggedIn();

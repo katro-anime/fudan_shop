@@ -30,15 +30,20 @@ begin
     return new;
   end if;
 
-  perform net.http_post(
-    url := 'https://kymzqyeqligmkbpilwzm.supabase.co/functions/v1/send-push',
-    headers := jsonb_build_object(
-      'Content-Type', 'application/json',
-      'x-webhook-secret', v_secret
-    ),
-    body := jsonb_build_object('record', to_jsonb(new)),
-    timeout_milliseconds := 10000
-  );
+  begin
+    perform net.http_post(
+      url := 'https://kymzqyeqligmkbpilwzm.supabase.co/functions/v1/send-push',
+      headers := jsonb_build_object(
+        'Content-Type', 'application/json',
+        'x-webhook-secret', v_secret
+      ),
+      body := jsonb_build_object('record', to_jsonb(new)),
+      timeout_milliseconds := 10000
+    );
+  exception when others then
+    -- Do not block checkout, wallet updates, or top-up requests if push dispatch fails.
+    raise warning 'FUDAN push dispatch failed: %', sqlerrm;
+  end;
 
   return new;
 end;

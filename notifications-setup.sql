@@ -66,21 +66,46 @@ begin
   end loop;
  elsif new.status is distinct from old.status then
   perform public.fudan_emit_notification(new.user_id,'تحديث طلب شحن المحفظة','تم تحديث حالة طلب الشحن إلى: '||coalesce(new.status,'غير محدد'),'wallet.html');
+  for admin_id in select id from public.profiles where role='admin' loop
+   perform public.fudan_emit_notification(admin_id,'تحديث طلب شحن محفظة','تم تغيير حالة طلب شحن محفظة في المتجر إلى: '||coalesce(new.status,'غير محدد'),'admin.html');
+  end loop;
  end if;
  return new;
-end; $$;
+end; $;
 drop trigger if exists fudan_topup_push_trigger on public.topup_requests;
 create trigger fudan_topup_push_trigger after insert or update of status on public.topup_requests
 for each row execute function public.fudan_notify_topup_changes();
 
 create or replace function public.fudan_notify_wallet_changes()
-returns trigger language plpgsql security definer set search_path=public as $$
+returns trigger language plpgsql security definer set search_path=public as $
+declare admin_id uuid;
 begin
  if new.balance is distinct from old.balance then
   perform public.fudan_emit_notification(new.user_id,'تحديث رصيد المحفظة','رصيد محفظتك الآن: '||to_char(coalesce(new.balance,0),'FM999,999,999,990')||' ج.س','wallet.html');
+  for admin_id in select id from public.profiles where role='admin' and id<>new.user_id loop
+   perform public.fudan_emit_notification(admin_id,'تغيير رصيد محفظة','تم تغيير رصيد محفظة أحد العملاء في FUDAN SHOP.','admin.html');
+  end loop;
  end if;
  return new;
-end; $$;
+end; $;
 drop trigger if exists fudan_wallet_push_trigger on public.wallets;
 create trigger fudan_wallet_push_trigger after update of balance on public.wallets
 for each row execute function public.fudan_notify_wallet_changes();
+
+
+-- Notify every admin when a new customer profile is created.
+create or replace function public.fudan_notify_new_customer()
+returns trigger language plpgsql security definer set search_path=public as $$
+declare admin_id uuid;
+begin
+ if coalesce(new.role,'customer')<>'admin' then
+  for admin_id in select id from public.profiles where role='admin' loop
+   perform public.fudan_emit_notification(admin_id,'عميل جديد في FUDAN SHOP','انضم عميل جديد إلى المتجر.','admin.html');
+  end loop;
+ end if;
+ return new;
+end; $$;
+drop trigger if exists fudan_new_customer_push_trigger on public.profiles;
+create trigger fudan_new_customer_push_trigger
+after insert on public.profiles
+for each row execute function public.fudan_notify_new_customer();

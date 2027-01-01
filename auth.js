@@ -16,7 +16,7 @@ function friendly(error){
   const m=error?.message||"حدث خطأ غير متوقع.";
   if(/already registered|already been registered|user already exists/i.test(m))return"هذا البريد مسجل بالفعل. سجّل الدخول أو استخدم «نسيت كلمة المرور».";
   if(/invalid login credentials/i.test(m))return"البريد الإلكتروني أو كلمة المرور غير صحيحة.";
-  if(/email not confirmed/i.test(m))return"بريدك غير مؤكد بعد. أدخل رمز التأكيد الذي وصلك عند إنشاء الحساب.";
+  if(/email not confirmed/i.test(m))return"بريدك غير مؤكد بعد. افتح رسالة التأكيد التي وصلتك إلى بريدك الإلكتروني.";
   if(/token.*(invalid|expired)|otp.*(invalid|expired)/i.test(m))return"رمز التأكيد غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً.";
   if(/password.*(at least|short|characters)/i.test(m))return"كلمة المرور قصيرة. استخدم 8 أحرف على الأقل.";
   if(/rate limit|too many requests/i.test(m))return"طلبات كثيرة. انتظر قليلاً ثم حاول مجدداً.";
@@ -35,6 +35,19 @@ async function redirectIfLoggedIn(){
   const recovery=new URLSearchParams(location.search).get("mode")==="recovery";
   if(session&&!recovery)location.replace(nextPage());
 }
+async function socialLogin(provider,button){
+  busy(button,true,"جارٍ التحويل...");
+  try{
+    const {error}=await supabase.auth.signInWithOAuth({
+      provider,
+      options:{redirectTo:new URL("login.html",location.href).href}
+    });
+    if(error)throw error;
+  }catch(error){busy(button,false);show(friendly(error),"error");}
+}
+document.querySelectorAll("[data-oauth-provider]").forEach(button=>{
+  button.addEventListener("click",()=>socialLogin(button.dataset.oauthProvider,button));
+});
 $("loginForm")?.addEventListener("submit",async e=>{
   e.preventDefault();const button=$("loginButton");busy(button,true,"جارٍ تسجيل الدخول...");
   try{
@@ -48,7 +61,7 @@ $("signupForm")?.addEventListener("submit",async e=>{
   const password=$("signupPassword").value;
   if(password.length<8){show("اجعل كلمة المرور 8 أحرف على الأقل.","error");return;}
   if(password!==$("signupPasswordConfirm").value){show("كلمتا المرور غير متطابقتين.","error");return;}
-  busy(button,true,"جارٍ إنشاء الحساب وإرسال الرمز...");
+  busy(button,true,"جارٍ إنشاء الحساب...");
   try{
     signupEmail=emailValue("signupEmail");
     const {data,error}=await supabase.auth.signUp({
@@ -58,13 +71,13 @@ $("signupForm")?.addEventListener("submit",async e=>{
     if(error)throw error;
     if(data.session){
       await supabase.auth.signOut({scope:"local"});
-      show("تم إنشاء الحساب، لكن إعداد تأكيد البريد في Supabase غير مفعّل. فعّل Confirm email ثم جرّب مجدداً.","error");
+      show("تم إنشاء الحساب، لكن تأكيد البريد غير مفعّل في Supabase. راجع إعداد Confirm email.","error");
       return;
     }
     $("signupOtpEmail").textContent=signupEmail;
     $("signupOtpCode").value="";
     showPanel("signupOtpPanel");
-    show("أرسلنا رمز تأكيد إلى بريدك الإلكتروني. أدخل الرمز لإكمال إنشاء الحساب.","success");
+    show("تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. اتبع طريقة التأكيد الموجودة في الرسالة لإكمال التسجيل.","success");
     $("signupOtpCode").focus();
   }catch(error){show(friendly(error),"error");}
   finally{busy(button,false);}
@@ -90,7 +103,7 @@ $("resendSignupOtp")?.addEventListener("click",async()=>{
   const button=$("resendSignupOtp");busy(button,true,"جارٍ إعادة الإرسال...");
   try{
     const {error}=await supabase.auth.resend({type:"signup",email:signupEmail});
-    if(error)throw error;show("تم إرسال رمز تأكيد جديد إلى بريدك الإلكتروني.","success");
+    if(error)throw error;show("تم إرسال رسالة تأكيد جديدة إلى بريدك الإلكتروني.","success");
   }catch(error){show(friendly(error),"error");}
   finally{busy(button,false);}
 });
